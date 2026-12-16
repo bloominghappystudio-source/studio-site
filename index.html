@@ -534,7 +534,7 @@ document.getElementById('cx').onclick=hide;
  window.openNews=()=>{NV.hidden=false;list();document.getElementById('nb').focus();conn()};
  setTimeout(conn,0);
 }
-{const WPS=[{n:'티노네 방앗간',m:[['12월 · 일러스트','tn12a'],['12월 · 하트섬 그림','tn12b']],np:1},{n:'받아냥',m:[['12월 · 일러스트','bn12a'],['12월 · 하트섬 그림','bn12b']],np:1},{n:'초랑이야기',m:[['12월 · 일러스트','cr12a'],['12월 · 하트섬 그림','cr12b']],np:1},{n:'해피',m:[['12월 · 일러스트','hp12a'],['12월 · 하트섬 그림','hp12b']],np:1},{n:'묘성재',m:[['12월 · 일러스트','my12a'],['12월 · 하트섬 그림','my12b']],np:1},{n:'피니',m:[['12월 · 일러스트','pn12'],['12월 · 하트섬 그림','pn12b']],np:1}];
+{const WPS=[{n:'티노네 방앗간',m:[['12월 ver.A','tn12a'],['12월 ver.B','tn12b']],np:1},{n:'받아냥',m:[['12월 ver.A','bn12a'],['12월 ver.B','bn12b']],np:1},{n:'초랑이야기',m:[['12월 ver.A','cr12a'],['12월 ver.B','cr12b']],np:1},{n:'해피',m:[['12월 ver.A','hp12a'],['12월 ver.B','hp12b']],np:1},{n:'묘성재',m:[['12월 ver.A','my12a'],['12월 ver.B','my12b']],np:1},{n:'피니',m:[['12월 ver.A','pn12'],['12월 ver.B','pn12b']],np:1}];
  const V=document.getElementById('wpv'),Lst=document.getElementById('wpl'),D=document.getElementById('wpd'),T=document.getElementById('wpt'),M=document.getElementById('wpm');
  let dl=null,lv=0,cur=null;try{window.claude&&claude.use&&claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
  function row(th,txt,fn){const li=document.createElement('li'),b=document.createElement('button');b.type='button';
@@ -551,7 +551,7 @@ document.getElementById('cx').onclick=hide;
     try{const bl=await (await fetch(f)).blob();await dl.save({filename:n.replace(/\s/g,'_')+'_'+lb+'.jpg',data:bl});M.textContent='저장했어요'}
     catch(er){M.textContent=er&&er.code==='declined'?'':'지금은 저장이 안 돼요. 그림을 길게 눌러 저장해 주세요'}});c.append(a)});}
  window.openWP=list;window.openWPWork=i=>{V.hidden=false;months(WPS[i]);document.getElementById('wpb').focus()};
- const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=[...new Set(w.m.map(x=>x[0].split(' · ')[0]))].join(' · ')+' 배경화면';b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
+ const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=[...new Set(w.m.map(x=>x[0].split(' ver')[0]))].join(' · ')+' 배경화면';b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
  document.getElementById('wpb').onclick=()=>{if(lv===2)months(cur);else if(lv===1)list();else V.hidden=true};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)document.getElementById('wpb').click()});
 }
