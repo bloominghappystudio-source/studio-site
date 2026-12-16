@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피어나는기쁨.STUDIO | 캐릭터 · 애니메이션 · 게임 · 앱 스튜디오</title>
+<meta name="description" content="피어나는기쁨 스튜디오(Bloom Happy.Studio) — AI로 캐릭터를 만들고 애니메이션 초랑이야기, 게임 쫀떡 대소동·티노네 방앗간, 앱 받아냥·해피핏, 사주·타로 묘성재, 스티커와 무료 배경화면을 만들어요. 캐릭터·이모티콘·애니메이션 작업 의뢰 받아요.">
+<meta name="keywords" content="피어나는기쁨,피어나는기쁨 스튜디오,Bloom Happy Studio,초랑이야기,쫀떡 대소동,티노네 방앗간,받아냥,해피핏,묘성재,캐릭터 제작,이모티콘 제작,애니메이션 외주,무료 배경화면">
+<link rel="canonical" href="https://bloominghappy.studio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피어나는기쁨.STUDIO">
+<meta property="og:title" content="피어나는기쁨.STUDIO — 상상이 피어나는 곳">
+<meta property="og:description" content="캐릭터 · 애니메이션 · 게임 · 앱 · 사주타로 · 스티커 · 무료 배경화면. 캐릭터·애니메이션 작업 의뢰 받아요.">
+<meta property="og:url" content="https://bloominghappy.studio/">
+<meta property="og:image" content="https://bloominghappy.studio/og.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"피어나는기쁨.STUDIO","alternateName":["피어나는기쁨 스튜디오","Bloom Happy.Studio"],"url":"https://bloominghappy.studio/","logo":"https://bloominghappy.studio/og.jpg","email":"bloominghappy.studio@gmail.com","sameAs":["https://www.instagram.com/bloomhappy.studio","https://www.youtube.com/@bloomhappy.studio","https://www.threads.com/@bloomhappy.studio"]}</script>
+<meta name="claude:search" content="바다 위 하트 모양 섬 그림을 누르면 캐릭터마다 카드가 열리는 피어나는기쁨 스튜디오 홈페이지예요. 애니메이션 영상, 게임, 앱, 사주·타로, 스티커, 배경화면, 작업 의뢰로 이어지는 아이콘이 나와요. 손그림 느낌의 일러스트 섬 지도 같은 회사 소개 사이트예요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Single+Day&family=Gamja+Flower&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1d1d;--cream:#FDF4EB;--sea:#87D0FC;--beige:#E6DDCC;--drawer:#FBF1E2}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none} button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* 위 막대 */
+.bar{position:fixed;inset:0 0 auto 0;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.5vw,48px);z-index:20;pointer-events:none}
+.bar>*{pointer-events:auto}
+.burger{width:44px;height:44px;display:grid;place-items:center}
+.burger i{display:block;width:22px;height:2.5px;background:var(--ink);border-radius:2px;box-shadow:0 7px 0 var(--ink),0 -7px 0 var(--ink)}
+.logo{position:absolute;left:50%;transform:translateX(-50%);font:clamp(24px,2.6vw,32px) "Single Day",sans-serif;color:#FFD23F;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;letter-spacing:.02em;white-space:nowrap}
+.icons{display:flex;gap:10px;position:relative}
+.icons button{width:40px;height:40px;display:grid;place-items:center}
+.mailpop{position:absolute;right:-6px;top:48px;display:flex;align-items:center;gap:10px;white-space:nowrap;background:#fff;border:2.5px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink);padding:10px 12px 10px 16px;font:18px "Gamja Flower",sans-serif;z-index:20}
+.mailpop[hidden]{display:none}
+.icons .mailpop a{width:auto;height:auto;display:inline}
+.icons .mailpop button{display:block;width:auto;height:auto;font:16px "Single Day",sans-serif;background:#FFD23F;border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+.icons a{width:40px;height:40px;display:grid;place-items:center}
+.icons svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 섬 */
+.island{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(var(--cream) 0 var(--line,8%),#7ACDFD var(--line,8%) 100%)}
+.stage{position:absolute}
+.seabg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media (max-width:719px){.seabg{object-position:0 0}}
+.isle{position:absolute;left:19.271%;top:13.542%;width:61.198%;height:79.167%;animation:bob 6s ease-in-out infinite;transform-origin:50% 60%}
+.isle img{position:absolute;inset:0;width:100%;height:100%}
+.shadow{position:absolute;left:24%;top:80%;width:52%;height:9%;border-radius:50%;background:rgba(40,120,190,.22);filter:blur(10px);animation:shd 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-1.6%) rotate(.6deg)}}
+@keyframes shd{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.94);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.isle,.shadow{animation:none}}
+.hs{position:absolute;border-radius:40%;cursor:pointer}
+.hs:focus-visible{outline:3px dashed var(--ink);outline-offset:4px}
+/* 아래 띠 */
+footer{position:relative;background:var(--beige);padding:56px clamp(18px,3.5vw,48px) 40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+footer::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px;background:var(--beige);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q10 6 22 10 T48 9 T76 12 T104 8 T132 11 T160 7 T186 11 T200 9 V20 H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q10 6 22 10 T48 9 T76 12 T104 8 T132 11 T160 7 T186 11 T200 9 V20 H0Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.by{display:flex;align-items:center;gap:8px;font:20px "Single Day",sans-serif;padding-right:28px;border-right:1.5px solid #9a917f;white-space:nowrap}
+.by b{font:20px "Single Day",sans-serif;color:#FFD23F;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.by small{font:11px/1.1 "Single Day",sans-serif;display:block;letter-spacing:.08em}
+.about{flex:1;min-width:260px;font-size:16px;line-height:1.65;color:#3c3830}
+.sns{display:flex;align-items:center;gap:14px}
+.sns a{width:30px;height:30px;display:grid;place-items:center}
+.sns svg{width:22px;height:22px;fill:var(--ink)}
+.sns a.pill{width:auto;height:auto;display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font:15px "Single Day",sans-serif;letter-spacing:.04em;white-space:nowrap;margin-left:12px}
+.sns a.pill:hover{background:var(--ink);color:var(--beige)}
+/* 서랍 메뉴 */
+.drawer{position:fixed;inset:0 auto 0 0;width:min(340px,86vw);background:var(--drawer);z-index:40;transform:translateX(-105%);transition:transform .45s cubic-bezier(.6,0,.2,1);padding:24px 30px;display:flex;flex-direction:column}
+.drawer::after{content:"";position:absolute;top:0;right:-14px;width:16px;height:100%;background:var(--drawer);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H4 Q9 12 5 25 T7 52 T4 80 T8 108 T5 136 T8 164 T5 200 H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H4 Q9 12 5 25 T7 52 T4 80 T8 108 T5 136 T8 164 T5 200 H0Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.drawer.on{transform:none}
+.dtop{display:flex;justify-content:space-between;align-items:center;height:44px}
+.dtop .x{width:40px;height:40px;font-size:26px;line-height:1}
+.dtop .mini{font:18px "Single Day",sans-serif;color:#FFD23F;-webkit-text-stroke:1.3px var(--ink);paint-order:stroke fill}
+.drawer nav{display:flex;flex-direction:column;gap:6px;margin-top:28px}
+.drawer nav a{font:25px "Single Day",sans-serif;width:max-content;padding:2px 0}
+.drawer nav a:hover{transform:rotate(-3deg)}
+.peek{position:absolute;left:-6px;bottom:120px;width:90px;transform:rotate(12deg)}
+.lab{margin-top:auto;font:24px "Single Day",sans-serif;display:flex;align-items:center;gap:8px}
+.lab img{width:34px}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.3s;z-index:30}
+.dim.on{opacity:1;pointer-events:auto}
+@media(max-width:720px){.by{border:0;padding:0}.about{min-width:100%}}
+/* 섬 누르면 나오는 카드 */
+.hs:hover{background:rgba(255,255,255,.18)}
+.pop{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(29,29,29,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+.pop.on{opacity:1;pointer-events:auto}
+.card{position:relative;width:min(400px,100%);max-height:94vh;overflow:auto;background:var(--cream);border:2.5px solid var(--ink);border-radius:28px;padding:58px 22px 24px;box-shadow:0 8px 0 var(--ink);transform:translateY(18px) scale(.96);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.pop.on .card{transform:none}
+.card .x{position:absolute;right:10px;top:8px;width:44px;height:44px;font-size:24px;border:0;background:none}
+.zoom{width:100%;border:2px solid var(--ink);border-radius:20px;background:#7ACDFD url(isle.webp) no-repeat;margin-bottom:14px}
+.card .tag{display:inline-block;font:15px "Single Day",sans-serif;background:#FFD23F;border:2px solid var(--ink);border-radius:999px;padding:1px 12px}
+.card h2{font:30px "Single Day",sans-serif;margin:8px 0 2px;color:#FFD23F;-webkit-text-stroke:1.6px var(--ink);paint-order:stroke fill}
+.card p{font-size:18px;line-height:1.55;color:#3c3830}
+.card .go{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:16px;border:2.5px solid var(--ink);border-radius:999px;background:#FFD23F;font:20px "Single Day",sans-serif}
+.card .go:hover{background:var(--ink);color:#FFD23F}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+.ics{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;margin-top:16px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:5px;width:70px;font:14px/1.15 "Single Day",sans-serif;text-align:center}
+.ic i{width:60px;height:60px;border:2.5px solid var(--ink);border-radius:20px;display:grid;place-items:center;background:#fff;box-shadow:0 4px 0 var(--ink);transition:transform .15s}
+.ic:hover i{transform:translateY(-3px) rotate(-4deg)}
+.ic:active i{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.ic svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic svg.f{fill:var(--ink);stroke:none}
+.card .tag,.ic span,.tbc small{display:none}
+.vid{width:100%;margin-bottom:4px}
+.ics.many{gap:12px 6px}.ics.many .ic i{width:45px;height:45px;border-radius:15px}.ics.many .ic svg{width:24px;height:24px}
+.vbox{position:relative;display:block;aspect-ratio:16/9;border:2.5px solid var(--ink);border-radius:18px;overflow:hidden;background:#000}
+.vbox img,.vbox iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vbox b{position:absolute;left:50%;top:50%;width:64px;height:46px;margin:-23px 0 0 -32px;border-radius:14px;background:#ff0033;box-shadow:0 3px 0 var(--ink)}
+.vbox b::after{content:"";position:absolute;left:26px;top:13px;border:10px solid transparent;border-left:16px solid #fff;border-right:0}
+.vlab{margin:14px 0 6px!important;font:18px "Single Day",sans-serif!important;color:var(--ink)!important}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mv a{display:block;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.mv img{width:100%;height:100%;object-fit:cover;display:block}
+.ic{width:auto}
+.intro{display:none;margin-top:14px;font-size:18px;line-height:1.6;color:#3c3830;white-space:pre-line}
+.intro.on{display:block}
+.wpv{position:fixed;inset:0;z-index:60;background:var(--cream);overflow:auto;display:flex;flex-direction:column}
+.wpv[hidden]{display:none}
+.wph{position:sticky;top:0;display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--cream);border-bottom:2px solid var(--ink);z-index:1}
+.wph button{width:44px;height:44px;border:0;display:grid;place-items:center;font-size:28px;line-height:1}
+.wph h2{margin:0;font:28px "Single Day",sans-serif;color:#FFD23F;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.wpl{list-style:none;margin:0 auto;padding:18px 16px 40px;width:100%;max-width:560px;display:flex;flex-direction:column;gap:14px}
+.wpl button{width:100%;display:flex;align-items:center;gap:16px;padding:10px 16px 10px 10px;background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);text-align:left;font:24px "Single Day",sans-serif;color:var(--ink)}
+.wpl img{width:62px;aspect-ratio:1320/2868;object-fit:cover;border:2px solid var(--ink);border-radius:12px;flex:none}
+.wpl span{flex:1}
+.wpl b{font-size:26px}
+.wpd{margin:0 auto;padding:20px 16px 44px;width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.wpd[hidden],.wpl[hidden]{display:none}
+.wpd img{width:min(62vw,280px);aspect-ratio:1320/2868;object-fit:cover;border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink)}
+.wpd .pc{width:min(92vw,520px);aspect-ratio:16/9;border-radius:16px}
+.wpd .ics{margin-top:4px}
+.wmsg{min-height:24px;font:18px "Gamja Flower",sans-serif;color:#3c3830;text-align:center}
+.nv .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;border-bottom:2px dashed #d9cfbd;scrollbar-width:none}
+.nv .chips button{flex:none;font:19px "Single Day",sans-serif;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;min-height:40px}
+.nv .chips button[aria-pressed=true]{background:#FFD23F}
+.nl{list-style:none;margin:0 auto;padding:16px 14px 40px;width:100%;max-width:640px;display:grid;gap:14px}
+.nl button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink);padding:12px}
+.nl img{width:84px;height:84px;object-fit:cover;border-radius:14px;border:2px solid var(--ink);flex:none}
+.nl .tx{flex:1;display:flex;flex-direction:column;gap:4px}
+.ntag{align-self:flex-start;font:14px "Single Day",sans-serif;background:#FFD23F;border:1.5px solid var(--ink);border-radius:999px;padding:0 10px}
+.nl strong{font:21px/1.3 "Single Day",sans-serif;color:var(--ink)}
+.nl time,.npost time{font-size:14px;color:#6b6457}
+.nempty{text-align:center;color:#6b6457;font:20px "Gamja Flower",sans-serif;padding:40px 0}
+.npost{margin:0 auto;padding:20px 18px 50px;width:100%;max-width:640px;display:flex;flex-direction:column;gap:12px}
+.npost h3{margin:0;font:28px/1.3 "Single Day",sans-serif}
+.npost img{width:100%;border-radius:18px;border:2.5px solid var(--ink)}
+.npost .bd{white-space:pre-wrap;font-size:17px;line-height:1.75;color:#2d2a25;overflow-wrap:anywhere}
+.nfab{position:fixed;right:18px;bottom:22px;z-index:2;font:20px "Single Day",sans-serif;background:#FFD23F;border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);padding:10px 20px;min-height:48px}
+.nform{margin:0 auto;padding:18px;width:100%;max-width:640px;display:flex;flex-direction:column;gap:12px}
+.nform label{font:18px "Single Day",sans-serif;display:flex;flex-direction:column;gap:6px}
+.nform input,.nform select,.nform textarea{font:16px/1.6 sans-serif;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.nform textarea{min-height:240px}
+.nrow{display:flex;gap:10px;flex-wrap:wrap}
+.nrow button{font:19px "Single Day",sans-serif;padding:8px 20px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;min-height:46px}
+.nrow .go2{background:#FFD23F}
+.nform[hidden],.npost[hidden],#nlv[hidden],.nfab[hidden]{display:none}
+.fpick{align-self:flex-start;font:18px "Single Day",sans-serif;padding:8px 18px;border:2.5px dashed var(--ink);border-radius:999px;background:#fff;cursor:pointer}
+.fpick input{position:absolute;width:1px;height:1px;opacity:0}
+.wps{display:flex;justify-content:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.wp{display:flex;flex-direction:column;align-items:center;gap:8px}
+.wp img{width:110px;aspect-ratio:1320/2868;object-fit:cover;border:2.5px solid var(--ink);border-radius:16px}
+.wp .ics{margin-top:0;gap:8px}
+.wp .ic i{width:40px;height:40px;border-radius:13px;box-shadow:0 3px 0 var(--ink)}
+.wp .ic svg{width:22px;height:22px}
+.qm{display:grid;place-items:center}
+.qm b{display:grid;place-items:center;width:clamp(30px,3.2vw,48px);aspect-ratio:1;border:2.5px solid var(--ink);border-radius:50%;background:#FFD23F;font:clamp(20px,2.3vw,34px)/1 "Single Day",sans-serif;box-shadow:0 4px 0 var(--ink);animation:qb 2.2s ease-in-out infinite}
+@keyframes qb{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22%) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.qm b{animation:none}}
+.tbc{margin-top:14px;text-align:center;font:30px "Single Day",sans-serif;letter-spacing:.04em}
+.tbc small{display:block;font:18px/1.5 "Gamja Flower",sans-serif;color:#3c3830;letter-spacing:0}
+.tbc span{display:inline-block;animation:dt 1.4s steps(4) infinite;width:1.6em;text-align:left;overflow:hidden;vertical-align:bottom}
+@keyframes dt{0%{width:0}100%{width:1.6em}}
+
+/* ── 웹 기준 다듬기 ── */
+.topnav{display:none}
+@media(min-width:900px){
+ .bar{height:76px;background:rgba(253,244,235,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(29,29,29,.08)}
+ .burger{display:none}
+ .logo{position:static;transform:none}
+ .topnav{display:flex;gap:6px;margin-left:auto;margin-right:18px}
+ .topnav a{font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;transition:background .2s}
+ .topnav a:hover{background:#FFE58A}
+}
+.sec{padding:clamp(64px,8vw,112px) clamp(18px,4vw,48px)}
+.sec.alt{background:#FFF9F1}
+.wrap{max-width:1180px;margin:0 auto}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.st{font:clamp(30px,3.4vw,42px)/1.1 "Single Day",sans-serif;color:var(--ink)}
+.sd{margin-top:8px;color:#6b6457;font-size:16px}
+.more{font-weight:600;font-size:15px;padding:10px 18px;border:1.5px solid var(--ink);border-radius:999px;min-height:44px}
+.more:hover{background:var(--ink);color:#fff}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.wc{display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -14px rgba(80,60,20,.25);transition:transform .25s,box-shadow .25s}
+.wc:hover{transform:translateY(-4px);box-shadow:0 18px 40px -16px rgba(80,60,20,.35)}
+@media(max-width:600px){.wgrid{grid-template-columns:1fr 1fr;gap:12px}.wc{border-radius:16px}.wc .tx{padding:10px 12px 14px}.wc b{font-size:19px}.wc span{font-size:12.5px}.wpgrid{grid-template-columns:1fr 1fr}}
+.wc .th{aspect-ratio:3/2;background:#7ACDFD url(isle.webp) no-repeat}
+.wc .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px}
+.wc b{font:24px/1.2 "Single Day",sans-serif}
+.wc span{font-size:14px;color:#6b6457}
+.wc .tg{align-self:flex-start;font-size:12px;font-weight:600;color:#8a6d00;background:#FFF1B8;border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.nc{display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px -16px rgba(80,60,20,.25)}
+.nc img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.nc .tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.nc strong{font-size:18px;line-height:1.4}
+.nc time{font-size:13px;color:#8b8478}
+.nhint{grid-column:1/-1;text-align:center;color:#8b8478;padding:36px 0;border:1.5px dashed #e2d6c2;border-radius:20px}
+.wpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.wpc{display:flex;flex-direction:column;gap:10px;text-align:left}
+.wpc img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;box-shadow:0 10px 30px -14px rgba(20,20,60,.35)}
+.wpc b{font-weight:700;font-size:15px}
+.wpc span{font-size:13px;color:#8b8478}
+.cta{background:#1F2A44;color:#fff}
+.cta .st{color:#FFD23F}.cta .sd{color:#c9cfdf}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.cc{display:flex;flex-direction:column;gap:8px;text-align:left;padding:26px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;transition:background .2s}
+.cc:hover{background:rgba(255,255,255,.14)}
+.cc b{font:26px "Single Day",sans-serif;color:#fff}
+.cc span{color:#c9cfdf;font-size:15px}
+.cc em{font-style:normal;font-weight:600;color:#FFD23F;margin-top:6px}
+.award{margin-top:28px;color:#9aa3bb;font-size:14px}
+footer .about{font-family:inherit}
+/* 카드 팝업 — 컴퓨터에서 두 칸 */
+@media(min-width:900px){
+ .card{width:min(860px,92vw);display:grid;grid-template-columns:1.15fr 1fr;grid-template-areas:"z t" "z i" "z n";column-gap:28px;align-content:start;padding:28px}
+ .card .zoom{grid-area:z;margin:0;align-self:start}
+ .card h2{grid-area:t;margin-top:6px}
+ .card .ics{grid-area:i;justify-content:flex-start;margin-top:12px}
+ .card .intro{grid-area:n;display:block!important;margin-top:16px}
+ .card .ics>button.ic:first-child{display:none}
+ .card .vid{grid-column:1/-1}
+}
+.card .intro{font-size:15px;line-height:1.75;color:#3c3830;white-space:pre-line}
+/* 소식 페이지 — 컴퓨터에서 왼쪽 카테고리 */
+@media(min-width:900px){
+ .nv #nlv{display:grid;grid-template-columns:240px 1fr;gap:28px;max-width:1180px;margin:0 auto;padding:28px 24px;width:100%}
+ .nv #nlv[hidden]{display:none}
+ .nv .chips{flex-direction:column;overflow:visible;border:0;padding:0;gap:4px}
+ .nv .chips button{border:0;background:none;text-align:left;border-radius:12px;padding:10px 14px;font:600 15px "Pretendard Variable",sans-serif}
+ .nv .chips button[aria-pressed=true]{background:#FFE58A}
+ .nl{max-width:none;padding:0;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+ .nl button{flex-direction:column;align-items:stretch;box-shadow:0 10px 30px -16px rgba(80,60,20,.25);border:0;padding:0;overflow:hidden}
+ .nl img{width:100%;height:auto;aspect-ratio:16/10;border:0;border-radius:0}
+ .nl .tx{padding:14px 16px 18px}
+ .npost,.nform{max-width:760px}
+ .wpl{max-width:900px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+}
+.nl strong{font:600 18px/1.4 "Pretendard Variable",sans-serif}
+.npost h3{font:700 28px/1.35 "Pretendard Variable",sans-serif}
+.ntag{font:600 12px "Pretendard Variable",sans-serif;padding:2px 10px;border:0;background:#FFF1B8;color:#8a6d00}
+.npost .bd{font-size:17px}
+.nempty{font:16px "Pretendard Variable",sans-serif}
+.wph h2{font-size:26px}
+</style>
+</head>
+<body>
+<header class="bar">
+ <button class="burger" id="burger" aria-label="메뉴 열기"><i></i></button>
+ <a class="logo" href="#">피어나는기쁨</a>
+ <nav class="topnav" aria-label="주 메뉴"><a href="#works">섬 친구들</a><a href="#news-sec">새소식</a><a href="#wp-sec">배경화면</a><a href="#work-sec">작업 의뢰</a><a href="#" data-k="11">회사 소개</a></nav>
+ <div class="icons">
+  <button type="button" id="mailb" aria-label="이메일 주소 보기" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></button>
+  <a href="https://www.instagram.com/bloomhappy.studio" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/></svg></a>
+  <div class="mailpop" id="mailpop" hidden><a href="mailto:bloominghappy.studio@gmail.com">bloominghappy.studio@gmail.com</a><button type="button" id="mailcp">복사</button></div>
+ </div>
+</header>
+
+<aside class="drawer" id="drawer" aria-label="메뉴">
+ <div class="dtop"><span class="mini">피어나는기쁨</span><button class="x" id="dx" aria-label="메뉴 닫기">✕</button></div>
+ <nav>
+  <a href="#" data-k="11">피어나는기쁨</a>
+  <a href="#" data-k="0">애니메이션</a>
+  <a href="#" data-k="1">쫀떡 대소동</a>
+  <a href="#" data-k="7">티노네 방앗간</a>
+  <a href="#" data-k="2">받아냥</a>
+  <a href="#" data-k="8">묘성재</a>
+  <a href="#" data-k="3">해피핏</a>
+  <a href="#" data-k="4">스티커</a>
+  <a href="#" data-k="10">배경화면</a>
+  <a href="#" data-k="6">새소식</a>
+  <a href="#" data-k="5">작업 의뢰</a>
+ </nav>
+</aside>
+<div class="dim" id="dim"></div>
+
+<main>
+<div class="island" id="island"><img class="seabg" src="sea.jpg" alt=""><div class="stage" id="stage">
+ <div class="shadow"></div>
+ <div class="isle">
+  <img src="isle.webp" alt="바다 위에 떠 있는 하트 모양 피어나는기쁨 섬에서 친구들이 일하는 그림">
+  <button type="button" class="hs" data-k="0" style="left:19.2%;top:34.9%;width:16.8%;height:15%" aria-label="영상 — 초랑이야기 촬영팀"></button>
+  <button type="button" class="hs" data-k="1" style="left:35.7%;top:43.1%;width:10.6%;height:9.5%" aria-label="쫀떡 대소동 — 우우·이이"></button>
+  <button type="button" class="hs" data-k="7" style="left:46.3%;top:40.4%;width:8.9%;height:11.8%" aria-label="티노네 방앗간 — 티노"></button>
+  <button type="button" class="hs" data-k="2" style="left:55.5%;top:37.2%;width:11.5%;height:10.9%" aria-label="받아냥 — 고양이들"></button>
+  <button type="button" class="hs" data-k="8" style="left:67%;top:40.4%;width:9%;height:13.2%" aria-label="묘성재 — 안내자"></button>
+  <button type="button" class="hs" data-k="3" style="left:76.3%;top:40.8%;width:6%;height:12.3%" aria-label="해피핏 — 피니"></button>
+  <button type="button" class="hs" data-k="10" style="left:23.4%;top:52.2%;width:9.6%;height:11.3%" aria-label="배경화면 — 그림 그리는 고양이"></button>
+  <button type="button" class="hs" data-k="4" style="left:33%;top:53.1%;width:8.3%;height:10.4%" aria-label="스티커 — 하얀 강아지"></button>
+  <button type="button" class="hs" data-k="5" style="left:46.2%;top:53.5%;width:9.9%;height:13.2%" aria-label="작업 의뢰 — 하티와 로지"></button>
+  <button type="button" class="hs" data-k="6" style="left:60.4%;top:52.2%;width:14.2%;height:10.9%" aria-label="소식 — 확성기 고래"></button>
+  <button type="button" class="hs" data-k="11" style="left:43.3%;top:28.6%;width:11.6%;height:11.3%" aria-label="피어나는기쁨 소개 — 빨간 지붕 집"></button>
+  <button type="button" class="hs" data-k="8" style="left:66%;top:27.7%;width:5.4%;height:14%" aria-label="묘성재 — 등대"></button>
+  <button type="button" class="hs qm" data-k="9" style="left:24%;top:13%;width:14%;height:13%" aria-label="호수 위 물음표 — 곧 나올 것"><b>?</b></button>
+ </div>
+</div></div>
+</main>
+
+<section class="wpv" id="wpv" hidden aria-label="배경화면">
+ <div class="wph"><button type="button" id="wpb" aria-label="뒤로">←</button><h2 id="wpt">배경화면</h2></div>
+ <ul class="wpl" id="wpl"></ul>
+ <div class="wpd" id="wpd" hidden><img id="wpi" alt=""><div class="ics" id="wpc"></div><p class="wmsg" id="wpm" role="status"></p><img id="wpp" class="pc" alt=""></div>
+</section>
+
+<section class="wpv nv" id="nv" hidden aria-label="소식">
+ <div class="wph"><button type="button" id="nb" aria-label="뒤로">←</button><h2 id="nt">새소식</h2></div>
+ <div id="nlv"><div class="chips" id="nch" role="toolbar" aria-label="카테고리"></div><ul class="nl" id="nl"></ul></div>
+ <article class="npost" id="np" hidden></article>
+ <form class="nform" id="nf" hidden>
+  <label>카테고리<select id="fc"></select></label>
+  <label>제목<input id="ft" required maxlength="80"></label>
+  <label class="fpick"><span id="fil">사진 고르기</span><input id="fi" type="file" accept="image/*" multiple></label>
+  <label>내용<textarea id="fb" required></textarea></label>
+  <div class="nrow"><button type="submit" class="go2" id="fs">올리기</button><button type="button" id="fx">취소</button></div>
+  <p class="wmsg" id="fm" role="status"></p>
+ </form>
+ <button type="button" class="nfab" id="nw" hidden>글쓰기</button>
+</section>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ct">
+ <div class="card">
+  <button type="button" class="x" id="cx" aria-label="닫기">✕</button>
+  <div class="zoom" id="cz" role="img" aria-label="섬에서 누른 곳을 크게 본 그림"></div>
+  <span class="tag" id="cg"></span>
+  <h2 id="ct"></h2>
+  <div class="ics" id="ci"></div>
+  <p class="intro" id="cin"></p>
+ </div>
+</div>
+
+<section class="sec" id="works" aria-labelledby="t-works">
+ <div class="wrap"><div class="sh"><div><h2 class="st" id="t-works">섬 친구들</h2><p class="sd">섬에 사는 친구들마다 게임·앱·영상이 하나씩 있어요</p></div></div>
+ <div class="wgrid" id="wgrid"></div></div>
+</section>
+<section class="sec alt" id="news-sec" aria-labelledby="t-news">
+ <div class="wrap"><div class="sh"><div><h2 class="st" id="t-news">새소식</h2><p class="sd">피어나는기쁨에서 새로 나온 것들</p></div><button type="button" class="more" id="newsAll">전체 보기 →</button></div>
+ <div class="ngrid" id="nhome"></div></div>
+</section>
+<section class="sec" id="wp-sec" aria-labelledby="t-wp">
+ <div class="wrap"><div class="sh"><div><h2 class="st" id="t-wp">배경화면</h2><p class="sd">매달 새로 그려요 · 아이폰 · 갤럭시 · 컴퓨터</p></div><button type="button" class="more" id="wpAll">전체 보기 →</button></div>
+ <div class="wpgrid" id="wphome"></div></div>
+</section>
+<section class="sec cta" id="work-sec" aria-labelledby="t-work">
+ <div class="wrap"><div class="sh"><div><h2 class="st" id="t-work">작업 의뢰</h2><p class="sd">섬 친구들을 만든 방식 그대로, 내 캐릭터를 만들어 드려요</p></div></div>
+ <div class="cgrid">
+  <a class="cc" href="https://kmong.com/gig/828418" target="_blank" rel="noopener"><b>캐릭터 · 이모티콘</b><span>3면도부터 네이버 OGQ 이모티콘 24개까지</span><em>크몽에서 보기 →</em></a>
+  <a class="cc" href="https://kmong.com/gig/916800" target="_blank" rel="noopener"><b>캐릭터 애니메이션</b><span>15초 · 30초 · 1분, 대본부터 음악까지</span><em>크몽에서 보기 →</em></a>
+  <button type="button" class="cc" id="ccMail"><b>직접 문의</b><span>bloominghappy.studio@gmail.com</span><em>주소 복사 →</em></button>
+ </div>
+ <p class="award">2026 울산광역시 U잼 영상 공모전 AI 부문 장려상</p></div>
+</section>
+
+<footer>
+ <div class="by">by <span><b>피어나는기쁨</b><small>STUDIO</small></span></div>
+ <p class="about"><b style="font-size:19px">상상이 피어나는 곳, 피어나는기쁨</b><br>머릿속 모든 것을 펼쳐서 상상의 나래를 피어나게 하는 회사예요.<br>AI와 함께라면, 머릿속 상상이 내 손안에서 현실이 돼요.<br>bloominghappy.studio@gmail.com · © 피어나는기쁨.STUDIO</p>
+ <div class="sns">
+  <a href="https://www.instagram.com/bloomhappy.studio" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm5.2-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+  <a href="https://www.youtube.com/@bloomhappy.studio" target="_blank" rel="noopener" aria-label="유튜브"><svg viewBox="0 0 24 24"><path d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C17 5 12 5 12 5s-5 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9C7 19 12 19 12 19s5 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3z"/></svg></a>
+  <a href="https://www.threads.com/@bloomhappy.studio" target="_blank" rel="noopener" aria-label="스레드"><svg viewBox="0 0 24 24"><path d="M12.2 22c-5.6 0-9.2-3.7-9.2-10S6.6 2 12.2 2c4.3 0 7.4 2.3 8.6 6.3l-2.2.6C17.7 5.8 15.4 4.2 12.2 4.2 8 4.2 5.3 7.2 5.3 12s2.7 7.8 6.9 7.8c3.3 0 5.6-1.7 5.6-4.4 0-1.6-.8-2.7-2.1-3.3-.3 2.9-2 4.6-4.6 4.6-2.2 0-3.8-1.3-3.8-3.2 0-2.1 1.8-3.4 4.5-3.4.7 0 1.3 0 1.9.1-.2-1.2-1-1.9-2.4-1.9-1 0-1.8.3-2.3 1l-1.7-1.1c.8-1.2 2.2-1.9 4-1.9 2.7 0 4.3 1.6 4.5 4.3 2.3.9 3.7 2.8 3.7 5.4 0 4-3.3 6.6-7.3 6.6zm-.5-9.6c-1.5 0-2.3.6-2.3 1.4 0 .8.8 1.3 1.8 1.3 1.6 0 2.4-1.1 2.6-2.6-.7-.1-1.4-.1-2.1-.1z"/></svg></a>
+  <a class="pill" href="#" id="about">ABOUT US</a>
+ </div>
+</footer>
+
+<script>
+const isl=document.getElementById('island'),stage=document.getElementById('stage');
+function fit(){const W=isl.clientWidth,H=isl.clientHeight;let sw,sh,oy;
+ const s2=Math.max(W*9/16,H);isl.style.setProperty('--line',s2*0.067/H*100+'%');
+ if(W>=720){sw=Math.min(H*0.98*16/9,W/0.64);sh=sw*9/16;oy=H-sh-H*0.01}
+ else{sw=W/0.62;sh=sw*9/16;oy=(H-sh)/2+H*0.03}
+ Object.assign(stage.style,{width:sw+'px',height:sh+'px',left:(W-sw)/2+'px',top:oy+'px'});}
+fit();addEventListener('resize',fit);addEventListener('load',fit);
+const dr=document.getElementById('drawer'),dim=document.getElementById('dim');
+const open=v=>{dr.classList.toggle('on',v);dim.classList.toggle('on',v)};
+document.getElementById('burger').onclick=()=>open(true);
+document.getElementById('dx').onclick=()=>open(false);dim.onclick=()=>open(false);
+const SV={
+ app:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 16.5 12.5 8M15 16.5 11.5 8M8 13.5h8"/></svg>',
+ web:'<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8.5v5l4.5-2.5z"/></svg>',
+ toss:'<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>',
+ info:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 15.5h7"/></svg>',
+ site:'<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg>',
+ mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+ work:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4.5h6V7M3 12.5h18"/></svg>',
+ sticker:'<svg viewBox="0 0 24 24"><path d="M20 13V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7z"/><path d="M13 20v-5a2 2 0 0 1 2-2h5M9 9.5h.01M14.5 9.5h.01"/></svg>',
+ ig:'<svg class="f" viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm5.2-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>',
+ yt:'<svg class="f" viewBox="0 0 24 24"><path d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C17 5 12 5 12 5s-5 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9C7 19 12 19 12 19s5 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3z"/></svg>',
+ th:'<svg class="f" viewBox="0 0 24 24"><path d="M12.2 22c-5.6 0-9.2-3.7-9.2-10S6.6 2 12.2 2c4.3 0 7.4 2.3 8.6 6.3l-2.2.6C17.7 5.8 15.4 4.2 12.2 4.2 8 4.2 5.3 7.2 5.3 12s2.7 7.8 6.9 7.8c3.3 0 5.6-1.7 5.6-4.4 0-1.6-.8-2.7-2.1-3.3-.3 2.9-2 4.6-4.6 4.6-2.2 0-3.8-1.3-3.8-3.2 0-2.1 1.8-3.4 4.5-3.4.7 0 1.3 0 1.9.1-.2-1.2-1-1.9-2.4-1.9-1 0-1.8.3-2.3 1l-1.7-1.1c.8-1.2 2.2-1.9 4-1.9 2.7 0 4.3 1.6 4.5 4.3 2.3.9 3.7 2.8 3.7 5.4 0 4-3.3 6.6-7.3 6.6zm-.5-9.6c-1.5 0-2.3.6-2.3 1.4 0 .8.8 1.3 1.8 1.3 1.6 0 2.4-1.1 2.6-2.6-.7-.1-1.4-.1-2.1-.1z"/></svg>'
+};
+const P=[
+ {g:'영상',t:'초랑이야기',V:1},
+ {g:'게임',t:'쫀떡 대소동',L:[['app','앱스토어','https://apps.apple.com/app/id6824554933'],['web','웹게임','https://playgama.ai/play/54vludtvflzfkv'],['toss','토스','https://tossminiapp.com/s/pmF2eZ4d']]},
+ {g:'앱',t:'받아냥',L:[['app','앱스토어','https://apps.apple.com/app/id6829224958'],['ig','인스타','https://www.instagram.com/bloomhappy.maker']]},
+ {g:'운동장',t:'해피핏',L:[['site','사이트','https://bloominghappyfit.co.kr/start'],['ig','인스타','https://www.instagram.com/bloominghappyfit']]},
+ {g:'스티커',t:'섬 친구들 이모티콘',L:[['sticker','OGQ 스티커 사기','https://ogqmarket.naver.com/creators/bloomhappy_studio'],['work','크몽 캐릭터·이모티콘 의뢰','https://kmong.com/gig/828418']]},
+ {g:'작업 의뢰',t:'하티와 로지',L:[['anim','크몽 애니메이션 의뢰','https://kmong.com/gig/916800']]},
+ {g:'소식',t:'피어나는기쁨 소식',L:[['ig','인스타','https://www.instagram.com/bloomhappy.studio'],['th','스레드','https://www.threads.com/@bloomhappy.studio'],['yt','유튜브','https://www.youtube.com/@bloomhappy.studio']]},
+ {g:'게임',t:'티노네 방앗간',L:[['app','앱스토어','https://apps.apple.com/app/id6836724430']]},
+ {g:'운세·타로',t:'묘성재',L:[['site','사이트','https://myoseongjae.kr'],['ig','인스타','https://www.instagram.com/myoseongjae'],['saju','크몽 사주','https://kmong.com/gig/879265'],['tarot','크몽 타로','https://kmong.com/gig/879268']]},
+ {g:'COMING SOON',t:'',T:' '},
+ {g:'배경화면',t:'무료 배경화면',W:[['wpt_pn12.jpg','피니 12월','pn12',1]]}
+];
+const I=[
+ '초랑이야기는 거북이 초초와 랑랑의 힐링 애니메이션이에요. 시즌1 EP1~6과 쇼츠가 있어요.\nHappy는 AI 버추얼 아티스트예요. 뮤직비디오 「신경쓰여」 「무엇을 위해」를 볼 수 있어요.',
+ '우우와 이이가 몰려오는 쫀떡을 막는 귀여운 액션 게임이에요.\n손가락으로 끌기만 하면 공격은 알아서 나가고, 레벨업할 때마다 능력을 골라 세져요.\n쉬움부터 지옥까지, 5층마다 보스가 나오는 무한 탑, 탕탕이·방방이 옷 갈아입히기. 한 판 1~3분이에요.',
+ '말하면 받아 적는 고양이 노트예요.\n고양이 도우미들이 녹음을 글로 바꿔 주고, 일기도 쓸 수 있어요.',
+ '피니가 있는 PT 회원관리예요.\n회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.',
+ '초초·랑랑, 방방이, 피니가 이모티콘이 됐어요. 네이버 OGQ 마켓에서 만나요.\n내 캐릭터로 이모티콘을 만들고 싶다면 의뢰도 받아요.',
+ '하티와 로지처럼, 내 캐릭터가 움직이는 애니메이션을 만들어 드려요.\n2026 울산광역시 U잼 영상 공모전 AI 부문 장려상',
+ '섬 친구들의 새 그림과 영상이 가장 먼저 올라와요.',
+ '작은 공룡 티노와 친구들이 꾸려 가는 동네 떡 방앗간이에요.\n게임을 꺼 두는 동안에도 떡을 팔고, 손님 공룡 도감을 모으고, 가게를 꾸며요. 천천히 즐기는 힐링 방치형 게임이에요.',
+ '사주와 타로를 웹툰으로 읽어 주는 곳이에요.\n류하 · 희연 · 설휘가 이야기하듯 풀어 주고, 미리보기는 무료예요.'
+];
+SV.anim='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 5l2 4M12 5l2 4M17 5l2 4M10.5 12.5v4l3.5-2z"/></svg>';
+SV.saju='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"/><circle cx="12" cy="7.5" r="1"/><circle cx="12" cy="16.5" r="1"/></svg>';
+SV.tarot='<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="m12 7.5 1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/></svg>';
+SV.down='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
+SV.pc='<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>';
+SV.ph='<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 5h3"/></svg>';
+SV.gx='<svg viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="13" height="19" rx="2"/><circle cx="12" cy="5" r=".6"/></svg>';
+P[11]={g:'소개',t:'피어나는기쁨',O:1,L:[['mail','메일','mailto:bloominghappy.studio@gmail.com'],['ig','인스타','https://www.instagram.com/bloomhappy.studio'],['yt','유튜브','https://www.youtube.com/@bloomhappy.studio'],['th','스레드','https://www.threads.com/@bloomhappy.studio']]};
+I[11]='상상이 피어나는 곳, 피어나는기쁨\n머릿속 모든 것을 펼쳐서 상상의 나래를 피어나게 하는 회사예요.\nAI와 함께라면, 머릿속 상상이 내 손안에서 현실이 돼요.\n\n캐릭터 · 애니메이션 · 게임 · 앱 · 이모티콘을 만들어요.\n2026 울산광역시 U잼 영상 공모전 AI 부문 장려상';
+function icn(k,n,u,dl){const a=document.createElement('a');a.className='ic';a.href=u;if(dl)a.setAttribute('download','');if(!u.startsWith('mailto'))a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',n);
+ const i=document.createElement('i');i.innerHTML=SV[k];const s=document.createElement('span');s.textContent=n;a.append(i,s);return a;}
+const pop=document.getElementById('pop'),cz=document.getElementById('cz');let last=null;
+function crop(k,el,pad){const s=el.style,L=parseFloat(s.left),T=parseFloat(s.top),W=parseFloat(s.width),H=parseFloat(s.height);
+ pad=pad==null?(k===1?.35:.7):pad;const A=1.3743,cx=L+W/2,cy=T+H/2;let w=W*(1+pad*2),h=H*(1+pad*2);
+ if(w/h*A<1.5)w=1.5*h/A;if(w/h*A>1.5)h=w*A/1.5;w=Math.min(w,100);h=Math.min(h,100);
+ const l=Math.max(0,Math.min(100-w,cx-w/2)),t=Math.max(0,Math.min(100-h,cy-h/2));
+ return {aspectRatio:String(w/h*A),backgroundSize:(10000/w)+'% '+(10000/h)+'%',backgroundPosition:(w>=100?0:l/(100-w)*100)+'% '+(h>=100?0:t/(100-h)*100)+'%'}}
+function show(k,el){if(k===10){window.openWP&&openWP();return}if(k===6){window.openNews&&openNews();return}if(!el)el=document.querySelector('.hs[data-k="'+k+'"]');const d=P[k];
+ Object.assign(cz.style,crop(k,el));
+ document.getElementById('cg').textContent=d.g;document.getElementById('ct').textContent=d.t;
+ const ci=document.getElementById('ci');ci.innerHTML='';
+ if(d.T){const x=document.createElement('div');x.className='tbc';x.innerHTML='To be continued<span>…</span>';const sm=document.createElement('small');sm.textContent=d.T;x.append(sm);ci.append(x);}
+ const cin=document.getElementById('cin');cin.classList.remove('on');cin.textContent=I[k]||'';
+ if(d.V){const v=document.createElement('div');v.className='vid';const big=location.hostname.endsWith('bloominghappy.studio');
+  v.innerHTML=(big?'<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/69q-SIJFRCI" title="초랑이야기 시즌1 몰아보기" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'<a class="vbox" href="https://www.youtube.com/watch?v=69q-SIJFRCI" target="_blank" rel="noopener" aria-label="초랑이야기 시즌1 몰아보기 유튜브에서 보기"><img src="cr.jpg" alt=""><b></b></a>')
+  +'<p class="vlab">Happy MV</p><div class="mv"><a href="https://www.youtube.com/watch?v=jpKeZS8sOoQ" target="_blank" rel="noopener" aria-label="Happy 신경쓰여 뮤직비디오"><img src="h1.jpg" alt=""></a><a href="https://www.youtube.com/watch?v=VS6TUqnwFKc" target="_blank" rel="noopener" aria-label="Happy 무엇을 위해 뮤직비디오"><img src="h2.jpg" alt=""></a></div>';ci.append(v);}
+ if(I[k]){const b=document.createElement('button');b.type='button';b.className='ic';b.setAttribute('aria-label',d.t+' 소개글');b.setAttribute('aria-expanded','false');
+  const i=document.createElement('i');i.innerHTML=SV.info;b.append(i);b.onclick=()=>{const on=cin.classList.toggle('on');b.setAttribute('aria-expanded',on)};ci.append(b);if(d.O){cin.classList.add('on');b.setAttribute('aria-expanded','true')}}
+ (d.L||[]).forEach(([k2,n,u])=>ci.append(icn(k2,d.t+' '+n,u)));
+ if(d.W){const g=document.createElement('div');g.className='wps';d.W.forEach(([th,n,id,np])=>{const w=document.createElement('div');w.className='wp';const im=document.createElement('img');im.src=th;im.alt=n+' 배경화면';const r=document.createElement('div');r.className='ics';
+  r.append(icn('ph',n+' 아이폰 배경화면 받기',''+id+'_iphone.jpg',1),icn('gx',n+' 갤럭시 배경화면 받기',''+id+'_galaxy.jpg',1));if(!np)r.append(icn('pc',n+' 컴퓨터 배경화면 받기',''+id+'_pc.jpg',1));w.append(im,r);g.append(w);});ci.append(g);}
+ ci.classList.toggle('many',ci.querySelectorAll(':scope>.ic').length>4);
+ last=el;pop.classList.add('on');document.getElementById('cx').focus();}
+function hide(){pop.classList.remove('on');if(last)last.focus();}
+document.querySelectorAll('.hs').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k,b)));
+document.getElementById('cx').onclick=hide;
+{const WK=[[1,'쫀떡 대소동','게임','몰려오는 쫀떡을 막는 귀여운 액션 게임'],[7,'티노네 방앗간','게임','공룡 친구들이 꾸려 가는 힐링 떡집'],[2,'받아냥','앱','말하면 받아 적는 고양이 노트'],[8,'묘성재','운세 · 타로','웹툰으로 읽는 사주와 타로'],[3,'해피핏','PT 회원관리','피니와 함께하는 회원 기록'],[0,'초랑이야기 · Happy','애니메이션','거북이 초초·랑랑과 버추얼 아티스트 Happy'],[4,'섬 친구들 이모티콘','스티커','네이버 OGQ 마켓에서 만나요'],[5,'하티와 로지','작업 의뢰','내 캐릭터가 움직이는 애니메이션']];
+ const G=document.getElementById('wgrid');WK.forEach(([k,n,tg,ln])=>{const el=document.querySelector('.hs[data-k="'+k+'"]');const b=document.createElement('button');b.type='button';b.className='wc';
+  const th=document.createElement('span');th.className='th';Object.assign(th.style,crop(k,el,.15));th.style.aspectRatio='3/2';
+  const tx=document.createElement('span');tx.className='tx';const t=document.createElement('span');t.className='tg';t.textContent=tg;const bb=document.createElement('b');bb.textContent=n;const sp=document.createElement('span');sp.textContent=ln;tx.append(t,bb,sp);b.append(th,tx);b.onclick=()=>show(k,el);G.append(b)});
+ document.querySelectorAll('.topnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.k){show(+a.dataset.k);return}const t=document.querySelector(a.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth'})}));
+ document.getElementById('newsAll').onclick=()=>openNews();document.getElementById('wpAll').onclick=()=>openWP();
+ document.getElementById('ccMail').onclick=async e=>{const em=e.currentTarget.querySelector('em');try{await navigator.clipboard.writeText('bloominghappy.studio@gmail.com');em.textContent='복사했어요 ✓'}catch(_){em.textContent='bloominghappy.studio@gmail.com'}};}
+{const CATS=['전체','공지 · 출시 소식','캐릭터 만들기','애니메이션 · 영상','스티커 · 이모티콘','게임','앱','운세 · 타로','해피핏','음원','전자책','배경화면 · 무료 자료'];
+ const NV=document.getElementById('nv'),CH=document.getElementById('nch'),NL=document.getElementById('nl'),NP=document.getElementById('np'),NF=document.getElementById('nf'),NLV=document.getElementById('nlv'),NW=document.getElementById('nw'),NT=document.getElementById('nt');
+ let db=null,me=false,posts=[],cat='전체',view='list',curP=null,editId=null,assets=null,sub=false,timer=null;
+ const fc=document.getElementById('fc');CATS.slice(1).forEach(c=>{const o=document.createElement('option');o.textContent=c;fc.append(o)});
+ CATS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=()=>{cat=c;CH.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()};CH.append(b)});
+ const dstr=t=>{const d=new Date(t);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()};
+ const src=id=>id.indexOf('/')>=0?id:'/_blob/'+encodeURIComponent(id);
+ function list(){view='list';NT.textContent='새소식';NLV.hidden=false;NP.hidden=true;NF.hidden=true;NW.hidden=!me;NL.innerHTML='';
+  const ps=posts.filter(p=>cat==='전체'||p.c===cat);
+  if(!ps.length){const li=document.createElement('li');li.className='nempty';li.textContent=db?'아직 올린 소식이 없어요':'소식을 불러오는 중이에요';NL.append(li);return}
+  ps.forEach(p=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
+   if(p.img&&p.img[0]){const im=document.createElement('img');im.src=src(p.img[0]);im.alt='';b.append(im)}
+   const tx=document.createElement('span');tx.className='tx';const tg=document.createElement('span');tg.className='ntag';tg.textContent=p.c||'';const st=document.createElement('strong');st.textContent=p.t||'';const tm=document.createElement('time');tm.textContent=dstr(p.at||0);
+   tx.append(tg,st,tm);b.append(tx);b.onclick=()=>post(p);li.append(b);NL.append(li)})}
+ function post(p){view='post';curP=p;NT.textContent=p.c||'새소식';NLV.hidden=true;NF.hidden=true;NP.hidden=false;NW.hidden=true;NP.innerHTML='';
+  const tg=document.createElement('span');tg.className='ntag';tg.textContent=p.c||'';const h=document.createElement('h3');h.textContent=p.t||'';const tm=document.createElement('time');tm.textContent=dstr(p.at||0);NP.append(tg,h,tm);
+  (p.img||[]).forEach(id=>{const im=document.createElement('img');im.src=src(id);im.alt='';NP.append(im)});
+  const bd=document.createElement('div');bd.className='bd';bd.textContent=p.b||'';NP.append(bd);
+  if(me){const r=document.createElement('div');r.className='nrow';const e=document.createElement('button');e.type='button';e.textContent='고치기';e.onclick=()=>form(p);
+   const x=document.createElement('button');x.type='button';x.textContent='지우기';let sure=false;x.onclick=async()=>{if(!sure){sure=true;x.textContent='한 번 더 누르면 지워져요';return}try{await db.doc('posts/'+p.id).delete();list()}catch(_){x.textContent='지우지 못했어요'}};r.append(e,x);NP.append(r)}
+  NV.scrollTop=0}
+ function form(p){view='form';editId=p?p.id:null;NT.textContent=p?'소식 고치기':'새 소식';NLV.hidden=true;NP.hidden=true;NF.hidden=false;NW.hidden=true;
+  fc.value=p?p.c:(cat==='전체'?'공지 · 출시 소식':cat);document.getElementById('ft').value=p?p.t:'';document.getElementById('fb').value=p?p.b:'';document.getElementById('fi').value='';document.getElementById('fil').textContent=p&&p.img&&p.img.length?'사진 '+p.img.length+'장 (바꾸려면 누르기)':'사진 고르기';document.getElementById('fm').textContent='';NV.scrollTop=0}
+ NF.addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('fm'),bt=document.getElementById('fs');if(!db){m.textContent='지금은 올릴 수 없어요';return}
+  bt.disabled=true;m.textContent='올리는 중이에요';
+  try{const old=editId?posts.find(x=>x.id===editId):null;let img=old&&old.img?old.img.slice():[];
+   const fs=[...document.getElementById('fi').files];if(fs.length){if(!assets)assets=await claude.use('assets');if(!assets)throw 0;img=[];for(const f of fs){const r=await assets.upload(f);img.push(r.id)}}
+   const id=editId||('p'+Date.now());await db.doc('posts/'+id).set({c:fc.value,t:document.getElementById('ft').value.trim(),b:document.getElementById('fb').value,img,at:old?old.at:Date.now()});
+   m.textContent='';cat='전체';CH.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.textContent==='전체'));list()}
+  catch(_){m.textContent='올리지 못했어요. 다시 눌러 주세요'}finally{bt.disabled=false}});
+ document.getElementById('fx').onclick=()=>{curP&&view==='form'&&editId?post(curP):list()};
+ NW.onclick=()=>form(null);
+ document.getElementById('fi').onchange=e=>{const n=e.target.files.length;document.getElementById('fil').textContent=n?'사진 '+n+'장 골랐어요':'사진 고르기'};
+ document.getElementById('nb').onclick=()=>{if(view!=='list'){if(view==='form'&&editId&&curP)post(curP);else list()}else NV.hidden=true};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!NV.hidden)document.getElementById('nb').click()});
+ async function conn(){if(sub)return;sub=true;if(!(window.claude&&claude.use)){try{posts=await (await fetch('posts.json?'+Date.now())).json();posts.sort((a,b)=>(b.at||0)-(a.at||0));db={static:1}}catch(_){posts=[]}if(view==='list'&&!NV.hidden)list();homeNews();return}
+  try{db=await claude.use('db')}catch(_){db=null}
+  if(!db){list();return}
+  try{const u=await claude.use('user');me=!!(u&&await u.isOwner())}catch(_){me=false}
+  timer=setTimeout(()=>{if(!posts.length)list()},10000);
+  db.collection('posts').orderBy('at','desc').onSnapshot(sn=>{clearTimeout(timer);posts=sn.docs.map(d=>Object.assign({id:d.id},d.data()));if(view==='list'&&!NV.hidden)list();homeNews()},()=>{clearTimeout(timer);list()});
+  if(view==='list')list()}
+ function homeNews(){const H=document.getElementById('nhome');if(!H)return;H.innerHTML='';const ps=posts.slice(0,3);
+  if(!ps.length){const d=document.createElement('p');d.className='nhint';d.textContent='곧 첫 소식이 올라와요';H.append(d);return}
+  ps.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='nc';
+   if(p.img&&p.img[0]){const im=document.createElement('img');im.src=src(p.img[0]);im.alt='';b.append(im)}
+   const tx=document.createElement('span');tx.className='tx';const tg=document.createElement('span');tg.className='ntag';tg.textContent=p.c||'';const st=document.createElement('strong');st.textContent=p.t||'';const tm=document.createElement('time');tm.textContent=dstr(p.at||0);tx.append(tg,st,tm);b.append(tx);
+   b.onclick=()=>{NV.hidden=false;post(p);conn()};H.append(b)})}
+ homeNews();
+ window.openNews=()=>{NV.hidden=false;list();document.getElementById('nb').focus();conn()};
+ setTimeout(conn,0);
+}
+{const WPS=[{n:'피니',m:[['12월','pn12']],np:1}];
+ const V=document.getElementById('wpv'),Lst=document.getElementById('wpl'),D=document.getElementById('wpd'),T=document.getElementById('wpt'),M=document.getElementById('wpm');
+ let dl=null,lv=0,cur=null;try{window.claude&&claude.use&&claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
+ function row(th,txt,fn){const li=document.createElement('li'),b=document.createElement('button');b.type='button';
+  const im=document.createElement('img');im.src=th;im.alt='';const sp=document.createElement('span');sp.textContent=txt;const ar=document.createElement('b');ar.textContent='›';
+  b.append(im,sp,ar);b.onclick=fn;li.append(b);Lst.append(li)}
+ function list(){lv=0;T.textContent='배경화면';Lst.innerHTML='';WPS.forEach(w=>row('wpt_'+w.m[0][1]+'.jpg',w.n,()=>months(w)));Lst.hidden=false;D.hidden=true;V.hidden=false;V.scrollTop=0;document.getElementById('wpb').focus()}
+ function months(w){lv=1;cur=w;T.textContent=w.n;Lst.innerHTML='';w.m.forEach(([mo,id])=>row('wpt_'+id+'.jpg',mo,()=>detail(id,w.n+' '+mo+' 배경화면',w.n+' '+mo)));Lst.hidden=false;D.hidden=true;V.scrollTop=0}
+ function detail(id,n,ttl){lv=2;T.textContent=ttl;Lst.hidden=true;D.hidden=false;M.textContent='';V.scrollTop=0;
+  document.getElementById('wpi').src=''+id+'_iphone.jpg';document.getElementById('wpi').alt=n+' 폰 배경화면';
+  const pc=!(cur&&cur.np),wpp=document.getElementById('wpp');wpp.hidden=!pc;if(pc){wpp.src=''+id+'_pc.jpg';wpp.alt=n+' 컴퓨터 배경화면'}
+  const c=document.getElementById('wpc');c.innerHTML='';
+  [['ph','아이폰','iphone'],['gx','갤럭시','galaxy'],['pc','컴퓨터','pc']].filter(x=>pc||x[2]!=='pc').forEach(([ic,lb,sz])=>{const f=''+id+'_'+sz+'.jpg',a=icn(ic,n+' '+lb+' 배경화면 받기',f,1);
+   a.addEventListener('click',async e=>{if(!dl)return;e.preventDefault();M.textContent='';
+    try{const bl=await (await fetch(f)).blob();await dl.save({filename:n.replace(/\s/g,'_')+'_'+lb+'.jpg',data:bl});M.textContent='저장했어요'}
+    catch(er){M.textContent=er&&er.code==='declined'?'':'지금은 저장이 안 돼요. 그림을 길게 눌러 저장해 주세요'}});c.append(a)});}
+ window.openWP=list;window.openWPWork=i=>{V.hidden=false;months(WPS[i]);document.getElementById('wpb').focus()};
+ const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=w.m.map(x=>x[0]).join(' · ');b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
+ document.getElementById('wpb').onclick=()=>{if(lv===2)months(cur);else if(lv===1)list();else V.hidden=true};
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)document.getElementById('wpb').click()});
+}
+document.querySelectorAll('.drawer nav a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(false);const b=document.querySelector('.hs[data-k="'+a.dataset.k+'"]');setTimeout(()=>show(+a.dataset.k,b),250)}));
+{const mb=document.getElementById('mailb'),mp=document.getElementById('mailpop');mb.onclick=e=>{e.stopPropagation();mp.hidden=!mp.hidden;mb.setAttribute('aria-expanded',!mp.hidden)};
+document.addEventListener('click',e=>{if(!mp.hidden&&!mp.contains(e.target)){mp.hidden=true;mb.setAttribute('aria-expanded','false')}});
+document.getElementById('mailcp').onclick=async e=>{e.stopPropagation();try{await navigator.clipboard.writeText('bloominghappy.studio@gmail.com');e.target.textContent='복사됨'}catch(_){e.target.textContent='길게 눌러 복사'}};}pop.addEventListener('click',e=>{if(e.target===pop)hide()});
+document.getElementById('about').onclick=e=>{e.preventDefault();show(11,document.querySelector('.hs[data-k="11"]'))};
+addEventListener('keydown',e=>{if(e.key==='Escape'){open(false);hide()}});
+</script>
+</body>
+</html>
