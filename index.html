@@ -366,7 +366,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
  <div class="ngrid" id="nhome"></div></div>
 </section>
 <section class="sec" id="wp-sec" aria-labelledby="t-wp">
- <div class="wrap"><div class="sh"><div><h2 class="st" id="t-wp">배경화면</h2><p class="sd">매달 새로 그려요 · 아이폰 · 갤럭시 · 컴퓨터</p></div><button type="button" class="more" id="wpAll">전체 보기 →</button></div>
+ <div class="wrap"><div class="sh"><div><h2 class="st" id="t-wp">배경화면</h2><p class="sd">매달 새로 그려요 · 아이폰 · 갤럭시</p></div><button type="button" class="more" id="wpAll">전체 보기 →</button></div>
  <div class="wpgrid" id="wphome"></div></div>
 </section>
 <section class="sec cta" id="work-sec" aria-labelledby="t-work">
@@ -426,7 +426,7 @@ const P=[
  {g:'게임',t:'티노네 방앗간',L:[['app','앱스토어','https://apps.apple.com/app/id6836724430']]},
  {g:'운세·타로',t:'묘성재',L:[['site','사이트','https://myoseongjae.kr'],['ig','인스타','https://www.instagram.com/myoseongjae'],['saju','크몽 사주','https://kmong.com/gig/879265'],['tarot','크몽 타로','https://kmong.com/gig/879268']]},
  {g:'COMING SOON',t:'',T:' '},
- {g:'배경화면',t:'무료 배경화면',W:[['wpt_pn12.jpg','피니 12월','pn12',1]]}
+ {g:'배경화면',t:'무료 배경화면',W:[['wpt_tn12b.jpg','티노네 12월','tn12b',1],['wpt_bn12b.jpg','받아냥 12월','bn12b',1],['wpt_cr12b.jpg','초랑이야기 12월','cr12b',1],['wpt_hp12b.jpg','해피 12월','hp12b',1],['wpt_my12b.jpg','묘성재 12월','my12b',1],['wpt_pn12b.jpg','피니 12월','pn12b',1]]}
 ];
 const I=[
  '초랑이야기는 거북이 초초와 랑랑의 힐링 애니메이션이에요. 시즌1 EP1~6과 쇼츠가 있어요.\nHappy는 AI 버추얼 아티스트예요. 뮤직비디오 「신경쓰여」 「무엇을 위해」를 볼 수 있어요.',
@@ -534,7 +534,7 @@ document.getElementById('cx').onclick=hide;
  window.openNews=()=>{NV.hidden=false;list();document.getElementById('nb').focus();conn()};
  setTimeout(conn,0);
 }
-{const WPS=[{n:'피니',m:[['12월','pn12']],np:1}];
+{const WPS=[{n:'티노네 방앗간',m:[['12월 · 일러스트','tn12a'],['12월 · 하트섬 그림','tn12b']],np:1},{n:'받아냥',m:[['12월 · 일러스트','bn12a'],['12월 · 하트섬 그림','bn12b']],np:1},{n:'초랑이야기',m:[['12월 · 일러스트','cr12a'],['12월 · 하트섬 그림','cr12b']],np:1},{n:'해피',m:[['12월 · 일러스트','hp12a'],['12월 · 하트섬 그림','hp12b']],np:1},{n:'묘성재',m:[['12월 · 일러스트','my12a'],['12월 · 하트섬 그림','my12b']],np:1},{n:'피니',m:[['12월 · 일러스트','pn12'],['12월 · 하트섬 그림','pn12b']],np:1}];
  const V=document.getElementById('wpv'),Lst=document.getElementById('wpl'),D=document.getElementById('wpd'),T=document.getElementById('wpt'),M=document.getElementById('wpm');
  let dl=null,lv=0,cur=null;try{window.claude&&claude.use&&claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
  function row(th,txt,fn){const li=document.createElement('li'),b=document.createElement('button');b.type='button';
@@ -551,7 +551,7 @@ document.getElementById('cx').onclick=hide;
     try{const bl=await (await fetch(f)).blob();await dl.save({filename:n.replace(/\s/g,'_')+'_'+lb+'.jpg',data:bl});M.textContent='저장했어요'}
     catch(er){M.textContent=er&&er.code==='declined'?'':'지금은 저장이 안 돼요. 그림을 길게 눌러 저장해 주세요'}});c.append(a)});}
  window.openWP=list;window.openWPWork=i=>{V.hidden=false;months(WPS[i]);document.getElementById('wpb').focus()};
- const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=w.m.map(x=>x[0]).join(' · ');b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
+ const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=[...new Set(w.m.map(x=>x[0].split(' · ')[0]))].join(' · ')+' 배경화면';b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
  document.getElementById('wpb').onclick=()=>{if(lv===2)months(cur);else if(lv===1)list();else V.hidden=true};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)document.getElementById('wpb').click()});
 }
