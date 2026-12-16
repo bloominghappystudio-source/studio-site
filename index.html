@@ -343,6 +343,27 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
  .wpdt{width:100%}
  .wpdt h3{font-size:20px;text-align:center}.wpdm{text-align:center}
 }
+
+/* 1216 새소식 — 배경화면 창과 같은 구조 (창 + 왼쪽 카테고리 + 목록) */
+.nv .nl{list-style:none;margin:0!important;padding:0!important;max-width:none!important;width:100%;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:30px 20px!important}
+.nv .nl li{display:block}
+.nv .nl button{width:100%;display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;text-align:left;cursor:pointer}
+.nv .nl img{width:100%!important;height:auto!important;aspect-ratio:16/10!important;object-fit:cover;border-radius:14px!important;margin-bottom:12px;box-shadow:0 12px 26px -18px rgba(30,30,50,.6)!important;transition:transform .25s}
+.nv .nl button:hover img{transform:translateY(-3px)}
+.nv .nl .tx{gap:6px}
+.nv .nl strong{font:600 16px/1.45 "Pretendard Variable",Pretendard,sans-serif!important;color:#2C2C2A}
+.nv .nl time{font:400 12.5px "Pretendard Variable",Pretendard,sans-serif;color:#9A938A}
+.nv .ntag{background:#F4F1EC!important;color:#6B655D!important;font:500 11.5px "Pretendard Variable",Pretendard,sans-serif!important;padding:3px 9px!important;border-radius:6px!important}
+.nv .nempty{grid-column:1/-1;padding:80px 0;text-align:center;color:#9A938A;font:400 14px "Pretendard Variable",Pretendard,sans-serif!important}
+.nv .npost{max-width:720px;margin:0 auto;padding:4px 0 40px}
+.nv .npost h3{font:700 26px/1.4 "Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.02em}
+.nv .npost img{border:0!important;border-radius:16px!important}
+.nv .npost .bd{font:400 16px/1.85 "Pretendard Variable",Pretendard,sans-serif!important;color:#3A3631}
+.nv .nform{max-width:640px;margin:0 auto;padding:0}
+.nv .nform input,.nv .nform select,.nv .nform textarea{border:1px solid #E4DED5!important;border-radius:12px}
+.nv .nrow .go2{background:#2C2C2A!important;color:#fff!important;border:0!important}
+.nv .nfab{position:absolute;right:24px;bottom:24px}
+.nv .wpmain{position:relative}
 </style>
 </head>
 <body>
@@ -415,11 +436,15 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
  </div>
 </section>
 
-<section class="wpv nv" id="nv" hidden aria-label="소식">
- <div class="wph"><button type="button" id="nb" aria-label="뒤로">←</button><h2 id="nt">새소식</h2></div>
- <div id="nlv"><div class="chips" id="nch" role="toolbar" aria-label="카테고리"></div><ul class="nl" id="nl"></ul></div>
- <article class="npost" id="np" hidden></article>
- <form class="nform" id="nf" hidden>
+<section class="wpv nv" id="nv" hidden aria-label="새소식">
+ <div class="wpw" role="dialog" aria-modal="true" aria-labelledby="nt">
+  <div class="wph"><button type="button" id="nb" class="wpbk" aria-label="뒤로" hidden>←</button><h2 id="nt">새소식</h2><button type="button" id="nxx" class="wpx" aria-label="닫기">✕</button></div>
+  <div class="wpbody">
+   <nav class="wpcat" id="nch" aria-label="카테고리"></nav>
+   <div class="wpmain" id="nmain">
+    <div id="nlv"><ul class="nl" id="nl"></ul></div>
+    <article class="npost" id="np" hidden></article>
+    <form class="nform" id="nf" hidden>
   <label>카테고리<select id="fc"></select></label>
   <label>제목<input id="ft" required maxlength="80"></label>
   <label class="fpick"><span id="fil">사진 고르기</span><input id="fi" type="file" accept="image/*" multiple></label>
@@ -427,7 +452,10 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
   <div class="nrow"><button type="submit" class="go2" id="fs">올리기</button><button type="button" id="fx">취소</button></div>
   <p class="wmsg" id="fm" role="status"></p>
  </form>
- <button type="button" class="nfab" id="nw" hidden>글쓰기</button>
+    <button type="button" class="nfab" id="nw" hidden>글쓰기</button>
+   </div>
+  </div>
+ </div>
 </section>
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="ct">
@@ -573,22 +601,22 @@ document.getElementById('cx').onclick=hide;
  CATS.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===cat);b.onclick=()=>{cat=c;CH.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));list()};CH.append(b)});
  const dstr=t=>{const d=new Date(t);return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()};
  const src=id=>id.indexOf('/')>=0?id:'/_blob/'+encodeURIComponent(id);
- function list(){view='list';NT.textContent='새소식';NLV.hidden=false;NP.hidden=true;NF.hidden=true;NW.hidden=!me;NL.innerHTML='';
+ function list(){view='list';NT.textContent=cat==='전체'?'새소식':cat;document.getElementById('nb').hidden=true;NLV.hidden=false;NP.hidden=true;NF.hidden=true;NW.hidden=!me;NL.innerHTML='';
   const ps=posts.filter(p=>cat==='전체'||p.c===cat);
   if(!ps.length){const li=document.createElement('li');li.className='nempty';li.textContent=db?'아직 올린 소식이 없어요':'소식을 불러오는 중이에요';NL.append(li);return}
   ps.forEach(p=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
    if(p.img&&p.img[0]){const im=document.createElement('img');im.src=src(p.img[0]);im.alt='';b.append(im)}
    const tx=document.createElement('span');tx.className='tx';const tg=document.createElement('span');tg.className='ntag';tg.textContent=p.c||'';const st=document.createElement('strong');st.textContent=p.t||'';const tm=document.createElement('time');tm.textContent=dstr(p.at||0);
    tx.append(tg,st,tm);b.append(tx);b.onclick=()=>post(p);li.append(b);NL.append(li)})}
- function post(p){view='post';curP=p;NT.textContent=p.c||'새소식';NLV.hidden=true;NF.hidden=true;NP.hidden=false;NW.hidden=true;NP.innerHTML='';
+ function post(p){view='post';curP=p;document.getElementById('nb').hidden=false;NT.textContent=p.c||'새소식';NLV.hidden=true;NF.hidden=true;NP.hidden=false;NW.hidden=true;NP.innerHTML='';
   const tg=document.createElement('span');tg.className='ntag';tg.textContent=p.c||'';const h=document.createElement('h3');h.textContent=p.t||'';const tm=document.createElement('time');tm.textContent=dstr(p.at||0);NP.append(tg,h,tm);
   (p.img||[]).forEach(id=>{const im=document.createElement('img');im.src=src(id);im.alt='';NP.append(im)});
   const bd=document.createElement('div');bd.className='bd';bd.textContent=p.b||'';NP.append(bd);
   if(me){const r=document.createElement('div');r.className='nrow';const e=document.createElement('button');e.type='button';e.textContent='고치기';e.onclick=()=>form(p);
    const x=document.createElement('button');x.type='button';x.textContent='지우기';let sure=false;x.onclick=async()=>{if(!sure){sure=true;x.textContent='한 번 더 누르면 지워져요';return}try{await db.doc('posts/'+p.id).delete();list()}catch(_){x.textContent='지우지 못했어요'}};r.append(e,x);NP.append(r)}
-  NV.scrollTop=0}
- function form(p){view='form';editId=p?p.id:null;NT.textContent=p?'소식 고치기':'새 소식';NLV.hidden=true;NP.hidden=true;NF.hidden=false;NW.hidden=true;
-  fc.value=p?p.c:(cat==='전체'?'공지 · 출시 소식':cat);document.getElementById('ft').value=p?p.t:'';document.getElementById('fb').value=p?p.b:'';document.getElementById('fi').value='';document.getElementById('fil').textContent=p&&p.img&&p.img.length?'사진 '+p.img.length+'장 (바꾸려면 누르기)':'사진 고르기';document.getElementById('fm').textContent='';NV.scrollTop=0}
+  document.getElementById('nmain').scrollTop=0}
+ function form(p){view='form';document.getElementById('nb').hidden=false;editId=p?p.id:null;NT.textContent=p?'소식 고치기':'새 소식';NLV.hidden=true;NP.hidden=true;NF.hidden=false;NW.hidden=true;
+  fc.value=p?p.c:(cat==='전체'?'공지 · 출시 소식':cat);document.getElementById('ft').value=p?p.t:'';document.getElementById('fb').value=p?p.b:'';document.getElementById('fi').value='';document.getElementById('fil').textContent=p&&p.img&&p.img.length?'사진 '+p.img.length+'장 (바꾸려면 누르기)':'사진 고르기';document.getElementById('fm').textContent='';document.getElementById('nmain').scrollTop=0}
  NF.addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('fm'),bt=document.getElementById('fs');if(!db){m.textContent='지금은 올릴 수 없어요';return}
   bt.disabled=true;m.textContent='올리는 중이에요';
   try{const old=editId?posts.find(x=>x.id===editId):null;let img=old&&old.img?old.img.slice():[];
@@ -599,7 +627,7 @@ document.getElementById('cx').onclick=hide;
  document.getElementById('fx').onclick=()=>{curP&&view==='form'&&editId?post(curP):list()};
  NW.onclick=()=>form(null);
  document.getElementById('fi').onchange=e=>{const n=e.target.files.length;document.getElementById('fil').textContent=n?'사진 '+n+'장 골랐어요':'사진 고르기'};
- document.getElementById('nb').onclick=()=>{if(view!=='list'){if(view==='form'&&editId&&curP)post(curP);else list()}else NV.hidden=true};
+ document.getElementById('nb').onclick=()=>{if(view!=='list'){if(view==='form'&&editId&&curP)post(curP);else list()}else{NV.hidden=true;document.body.style.overflow=''}};
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!NV.hidden)document.getElementById('nb').click()});
  async function conn(){if(sub)return;sub=true;if(!(window.claude&&claude.use)){try{posts=await (await fetch('posts.json?'+Date.now())).json();posts.sort((a,b)=>(b.at||0)-(a.at||0));db={static:1}}catch(_){posts=[]}if(view==='list'&&!NV.hidden)list();homeNews();return}
   try{db=await claude.use('db')}catch(_){db=null}
@@ -615,7 +643,8 @@ document.getElementById('cx').onclick=hide;
    const tx=document.createElement('span');tx.className='tx';const tg=document.createElement('span');tg.className='ntag';tg.textContent=p.c||'';const st=document.createElement('strong');st.textContent=p.t||'';const tm=document.createElement('time');tm.textContent=dstr(p.at||0);tx.append(tg,st,tm);b.append(tx);
    b.onclick=()=>{NV.hidden=false;post(p);conn()};H.append(b)})}
  homeNews();
- window.openNews=()=>{NV.hidden=false;list();document.getElementById('nb').focus();conn()};
+ window.openNews=()=>{NV.hidden=false;document.body.style.overflow='hidden';list();conn()};
+ document.getElementById('nxx').onclick=()=>{NV.hidden=true;document.body.style.overflow=''};NV.addEventListener('click',e=>{if(e.target===NV){NV.hidden=true;document.body.style.overflow=''}});
  setTimeout(conn,0);
 }
 {const WPS=[{n:'쫀떡 대소동',m:[['12월 ver.A','jj12a'],['12월 ver.B','jj12b']],np:1},{n:'티노네 방앗간',m:[['12월 ver.A','tn12a'],['12월 ver.B','tn12b']],np:1},{n:'받아냥',m:[['12월 ver.A','bn12a'],['12월 ver.B','bn12b']],np:1},{n:'초랑이야기',m:[['12월 ver.A','cr12a'],['12월 ver.B','cr12b']],np:1},{n:'해피',m:[['12월 ver.A','hp12a'],['12월 ver.B','hp12b']],np:1},{n:'묘성재',m:[['12월 ver.A','my12a'],['12월 ver.B','my12b']],np:1},{n:'피니',m:[['12월 ver.A','pn12'],['12월 ver.B','pn12b']],np:1}];WPS.sort((a,b)=>a.n.localeCompare(b.n,'ko'));
