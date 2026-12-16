@@ -255,6 +255,7 @@ footer .about{font-family:inherit}
 .wph h2{font-size:26px}
 .logo,.mini{display:flex;align-items:baseline;gap:8px;-webkit-text-stroke:0;color:#2C2C2A}.lk{font:800 clamp(22px,2.3vw,28px) "Nanum Myeongjo",serif;letter-spacing:-.01em}.ls{font:500 clamp(10px,.9vw,12px) "Jost",sans-serif;letter-spacing:.28em;color:#5F5E5A;padding-bottom:2px;border-bottom:2px solid;border-image:linear-gradient(90deg,#f7a1b8,#ffd23f,#9fe0b0,#9cc8ff,#c9a6ff) 1}.mini .lk{font-size:20px}
 @media(max-width:520px){.logo .lk{font-size:20px}.logo .ls{display:none}}
+.dlb{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:700 15px "Pretendard Variable",Pretendard,sans-serif;text-decoration:none;box-shadow:0 3px 0 var(--ink);white-space:nowrap}.dlb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}#wpc,.wp .ics{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -453,7 +454,7 @@ function show(k,el){if(k===10){window.openWP&&openWP();return}if(k===6){window.o
   const i=document.createElement('i');i.innerHTML=SV.info;b.append(i);b.onclick=()=>{const on=cin.classList.toggle('on');b.setAttribute('aria-expanded',on)};ci.append(b);if(d.O){cin.classList.add('on');b.setAttribute('aria-expanded','true')}}
  (d.L||[]).forEach(([k2,n,u])=>ci.append(icn(k2,d.t+' '+n,u)));
  if(d.W){const g=document.createElement('div');g.className='wps';d.W.forEach(([th,n,id,np])=>{const w=document.createElement('div');w.className='wp';const im=document.createElement('img');im.src=th;im.alt=n+' 배경화면';const r=document.createElement('div');r.className='ics';
-  r.append(icn('ph',n+' 아이폰 배경화면 받기',''+id+'_iphone.jpg',1),icn('gx',n+' 갤럭시 배경화면 받기',''+id+'_galaxy.jpg',1));if(!np)r.append(icn('pc',n+' 컴퓨터 배경화면 받기',''+id+'_pc.jpg',1));w.append(im,r);g.append(w);});ci.append(g);}
+  [['아이폰','iphone'],['갤럭시','galaxy']].forEach(([lb,sz])=>{const a=icn('ph',n+' '+lb+' 배경화면 받기',''+id+'_'+sz+'.jpg',1);a.className='dlb';a.textContent=lb+' 다운로드';r.append(a)});if(!np)r.append((()=>{const a=icn('pc',n+' 컴퓨터 배경화면 받기',''+id+'_pc.jpg',1);a.className='dlb';a.textContent='컴퓨터 다운로드';return a})());w.append(im,r);g.append(w);});ci.append(g);}
  ci.classList.toggle('many',ci.querySelectorAll(':scope>.ic').length>4);
  last=el;pop.classList.add('on');document.getElementById('cx').focus();}
 function hide(){pop.classList.remove('on');if(last)last.focus();}
@@ -530,7 +531,7 @@ document.getElementById('cx').onclick=hide;
   document.getElementById('wpi').src=''+id+'_iphone.jpg';document.getElementById('wpi').alt=n+' 폰 배경화면';
   const pc=!(cur&&cur.np),wpp=document.getElementById('wpp');wpp.hidden=!pc;if(pc){wpp.src=''+id+'_pc.jpg';wpp.alt=n+' 컴퓨터 배경화면'}
   const c=document.getElementById('wpc');c.innerHTML='';
-  [['ph','아이폰','iphone'],['gx','갤럭시','galaxy'],['pc','컴퓨터','pc']].filter(x=>pc||x[2]!=='pc').forEach(([ic,lb,sz])=>{const f=''+id+'_'+sz+'.jpg',a=icn(ic,n+' '+lb+' 배경화면 받기',f,1);
+  [['ph','아이폰','iphone'],['gx','갤럭시','galaxy'],['pc','컴퓨터','pc']].filter(x=>pc||x[2]!=='pc').forEach(([ic,lb,sz])=>{const f=''+id+'_'+sz+'.jpg',a=icn(ic,n+' '+lb+' 배경화면 받기',f,1);a.className='dlb';a.textContent=lb+' 다운로드';
    a.addEventListener('click',async e=>{if(!dl)return;e.preventDefault();M.textContent='';
     try{const bl=await (await fetch(f)).blob();await dl.save({filename:n.replace(/\s/g,'_')+'_'+lb+'.jpg',data:bl});M.textContent='저장했어요'}
     catch(er){M.textContent=er&&er.code==='declined'?'':'지금은 저장이 안 돼요. 그림을 길게 눌러 저장해 주세요'}});c.append(a)});}
