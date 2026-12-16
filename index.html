@@ -552,7 +552,7 @@ function show(k,el){if(k===10){window.openWP&&openWP();return}if(k===6){window.o
  if(I[k]){const b=document.createElement('button');b.type='button';b.className='ic';b.setAttribute('aria-label',d.t+' 소개글');b.setAttribute('aria-expanded','false');
   const i=document.createElement('i');i.innerHTML=SV.info;b.append(i);b.onclick=()=>{const on=cin.classList.toggle('on');b.setAttribute('aria-expanded',on)};ci.append(b);if(d.O){cin.classList.add('on');b.setAttribute('aria-expanded','true')}}
  (d.L||[]).forEach(([k2,n,u])=>ci.append(icn(k2,d.t+' '+n,u)));
- if(d.W){const g=document.createElement('div');g.className='wps';d.W.forEach(([th,n,id,np])=>{const w=document.createElement('div');w.className='wp';const im=document.createElement('img');im.src=th;im.alt=n+' 배경화면';const r=document.createElement('div');r.className='ics';
+ if(d.W){const g=document.createElement('div');g.className='wps';d.W.slice().sort((a,b)=>a[1].localeCompare(b[1],'ko')).forEach(([th,n,id,np])=>{const w=document.createElement('div');w.className='wp';const im=document.createElement('img');im.src=th;im.alt=n+' 배경화면';const r=document.createElement('div');r.className='ics';
   [['아이폰','iphone'],['갤럭시','galaxy']].forEach(([lb,sz])=>{const a=icn('ph',n+' '+lb+' 배경화면 받기',''+id+'_'+sz+'.jpg',1);a.className='dlb';a.textContent=lb+' 다운로드';r.append(a)});if(!np)r.append((()=>{const a=icn('pc',n+' 컴퓨터 배경화면 받기',''+id+'_pc.jpg',1);a.className='dlb';a.textContent='컴퓨터 다운로드';return a})());w.append(im,r);g.append(w);});ci.append(g);}
  ci.classList.toggle('many',ci.querySelectorAll(':scope>.ic').length>4);
  last=el;pop.classList.add('on');document.getElementById('cx').focus();}
@@ -618,7 +618,7 @@ document.getElementById('cx').onclick=hide;
  window.openNews=()=>{NV.hidden=false;list();document.getElementById('nb').focus();conn()};
  setTimeout(conn,0);
 }
-{const WPS=[{n:'쫀떡 대소동',m:[['12월 ver.A','jj12a'],['12월 ver.B','jj12b']],np:1},{n:'티노네 방앗간',m:[['12월 ver.A','tn12a'],['12월 ver.B','tn12b']],np:1},{n:'받아냥',m:[['12월 ver.A','bn12a'],['12월 ver.B','bn12b']],np:1},{n:'초랑이야기',m:[['12월 ver.A','cr12a'],['12월 ver.B','cr12b']],np:1},{n:'해피',m:[['12월 ver.A','hp12a'],['12월 ver.B','hp12b']],np:1},{n:'묘성재',m:[['12월 ver.A','my12a'],['12월 ver.B','my12b']],np:1},{n:'피니',m:[['12월 ver.A','pn12'],['12월 ver.B','pn12b']],np:1}];
+{const WPS=[{n:'쫀떡 대소동',m:[['12월 ver.A','jj12a'],['12월 ver.B','jj12b']],np:1},{n:'티노네 방앗간',m:[['12월 ver.A','tn12a'],['12월 ver.B','tn12b']],np:1},{n:'받아냥',m:[['12월 ver.A','bn12a'],['12월 ver.B','bn12b']],np:1},{n:'초랑이야기',m:[['12월 ver.A','cr12a'],['12월 ver.B','cr12b']],np:1},{n:'해피',m:[['12월 ver.A','hp12a'],['12월 ver.B','hp12b']],np:1},{n:'묘성재',m:[['12월 ver.A','my12a'],['12월 ver.B','my12b']],np:1},{n:'피니',m:[['12월 ver.A','pn12'],['12월 ver.B','pn12b']],np:1}];WPS.sort((a,b)=>a.n.localeCompare(b.n,'ko'));
  const V=document.getElementById('wpv'),G=document.getElementById('wpl'),D=document.getElementById('wpd'),T=document.getElementById('wpt'),M=document.getElementById('wpm'),C=document.getElementById('wpcat'),MN=document.getElementById('wpmain'),BK=document.getElementById('wpb');
  const ITEMS=[];WPS.forEach((w,wi)=>w.m.forEach(([mo,id])=>ITEMS.push({w,wi,mo,id})));
  let dl=null,cat=-1,inDetail=false;try{window.claude&&claude.use&&claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
