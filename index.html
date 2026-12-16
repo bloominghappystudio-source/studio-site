@@ -271,6 +271,78 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 .x:focus,.wph button:focus,.nv button:focus{outline:none}.x:focus-visible,.wph button:focus-visible{background:rgba(44,44,42,.08);border-radius:50%}
 .wph,.nv .nh,.nvh{border-bottom:1px solid rgba(44,44,42,.1)!important}
 .qm b{border:0!important;box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
+
+/* 1216 배경화면·소식 화면 세련되게 */
+.wpv,.nv{background:#FBF8F3}
+.wph{padding:12px 16px!important;background:rgba(251,248,243,.92)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(44,44,42,.06)!important}
+.wph button{width:40px;height:40px;font-size:22px;color:#2C2C2A;border-radius:50%}
+.wph h2{font:600 17px "Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.01em;flex:1;text-align:center;margin-right:40px!important}
+.wpl{max-width:1080px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px!important;padding:22px 18px 60px!important}
+@media(min-width:700px){.wpl{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px!important;padding:36px 28px 80px!important}}
+@media(min-width:1000px){.wpl{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.wpl button{flex-direction:column;align-items:stretch;gap:10px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;font:600 14px "Pretendard Variable",Pretendard,sans-serif!important;color:#2C2C2A;letter-spacing:-.01em;transition:transform .25s ease}
+.wpl button:hover{transform:translateY(-4px)}
+.wpl img{width:100%!important;aspect-ratio:9/19.5!important;border-radius:18px!important;box-shadow:0 14px 30px -18px rgba(30,30,50,.55)!important}
+.wpl span{text-align:center}
+.wpl b{display:none}
+.wpd{max-width:560px;padding:28px 18px 60px!important;gap:22px!important}
+.wpd img{width:min(70vw,300px)!important;aspect-ratio:9/19.5!important;border-radius:34px!important;box-shadow:0 30px 60px -28px rgba(30,30,50,.6),0 0 0 8px #fff!important}
+#wpc{gap:10px!important}
+.dlb{min-height:48px!important;padding:0 22px!important;border:0!important;border-radius:14px!important;background:#2C2C2A!important;color:#fff!important;font:600 14px "Pretendard Variable",Pretendard,sans-serif!important;box-shadow:none!important;letter-spacing:-.01em}
+.dlb+.dlb{background:#fff!important;color:#2C2C2A!important;box-shadow:inset 0 0 0 1px rgba(44,44,42,.18)!important}
+.wp img{border-radius:14px!important}
+.wp .dlb{min-height:36px!important;padding:0 12px!important;font-size:12px!important;border-radius:10px!important}
+.nl button{border:0!important;border-radius:18px!important;box-shadow:0 10px 28px -20px rgba(20,20,40,.45)!important}
+.nl img{border-radius:12px!important}
+
+/* 1216 배경화면 창 — 조구만 다운로드 창 구조 참고 (창 + 왼쪽 작품 목록 + 그림 격자 + 상세) */
+.wpv{position:fixed;inset:0;z-index:60;background:rgba(18,22,38,.38)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:28px;overflow:hidden}
+.wpv[hidden]{display:none!important}
+.wpw{width:min(1120px,100%);height:min(780px,100%);background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 40px 90px -30px rgba(0,0,0,.55)}
+.wpw .wph{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:0 64px!important;background:#fff!important;border-bottom:1px solid #EFEBE4!important;backdrop-filter:none}
+.wpw .wph h2{margin:0!important;font:600 16px "Pretendard Variable",Pretendard,sans-serif!important;color:#2C2C2A;text-align:center;flex:none}
+.wpbk,.wpx{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:transparent;font-size:20px;color:#2C2C2A;display:grid;place-items:center;cursor:pointer}
+.wpbk{left:12px}.wpx{right:12px}.wpbk[hidden]{display:none}
+.wpbk:hover,.wpx:hover{background:#F4F1EC}
+.wpbody{flex:1;display:flex;min-height:0}
+.wpcat{flex:none;width:190px;padding:20px 14px;border-right:1px solid #EFEBE4;display:flex;flex-direction:column;gap:2px;overflow:auto;background:#FCFBF9}
+.wpcat button{text-align:left;padding:10px 14px;border:0;border-radius:10px;background:none;font:500 14px "Pretendard Variable",Pretendard,sans-serif;color:#77716A;cursor:pointer;white-space:nowrap}
+.wpcat button:hover{background:#F2EEE8;color:#2C2C2A}
+.wpcat button[aria-pressed="true"]{background:#2C2C2A;color:#fff;font-weight:600}
+.wpmain{flex:1;overflow:auto;padding:26px 28px 40px}
+.wpgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:30px 20px}
+.wpgrid2[hidden],.wpd2[hidden]{display:none!important}
+.wpt2{display:flex;flex-direction:column;gap:4px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.wpt2 img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;margin-bottom:8px;box-shadow:0 12px 26px -18px rgba(30,30,50,.6);transition:transform .25s ease,box-shadow .25s ease}
+.wpt2:hover img{transform:translateY(-4px);box-shadow:0 20px 34px -20px rgba(30,30,50,.7)}
+.wpt2 b{font:600 14px "Pretendard Variable",Pretendard,sans-serif;color:#2C2C2A}
+.wpt2 span{font:400 12.5px "Pretendard Variable",Pretendard,sans-serif;color:#9A938A}
+.wpd2{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:44px;align-items:start;max-width:820px;margin:8px auto 0}
+.wpdi img{width:100%!important;aspect-ratio:1320/2868!important;object-fit:cover;border-radius:30px!important;box-shadow:0 30px 60px -30px rgba(30,30,50,.6)!important}
+.wpdt h3{margin:6px 0 6px;font:700 24px/1.35 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.02em;color:#2C2C2A}
+.wpdm{margin:0 0 22px;font:500 13px "Pretendard Variable",Pretendard,sans-serif;color:#9A938A}
+.wpnote{margin:0 0 26px;padding:16px 18px;border-radius:14px;background:#F8F6F2;font:400 13.5px/1.75 "Pretendard Variable",Pretendard,sans-serif;color:#6B655D}
+.wpfiles{display:flex;flex-direction:column;gap:10px}
+.wpf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:14px;background:#2C2C2A;color:#fff;text-decoration:none;transition:transform .15s}
+.wpf+.wpf{background:#fff;color:#2C2C2A;box-shadow:inset 0 0 0 1px #E4DED5}
+.wpf:active{transform:scale(.99)}
+.wpf span{display:flex;flex-direction:column;gap:3px}
+.wpf b{font:600 15px "Pretendard Variable",Pretendard,sans-serif}
+.wpf small{font:400 12px "Pretendard Variable",Pretendard,sans-serif;opacity:.65}
+@media(max-width:760px){
+ .wpv{padding:0}
+ .wpw{width:100%;height:100%;border-radius:0}
+ .wpbody{flex-direction:column}
+ .wpcat{width:auto;flex-direction:row;gap:6px;padding:12px 16px;border-right:0;border-bottom:1px solid #EFEBE4;overflow-x:auto;scrollbar-width:none;background:#fff}
+ .wpcat::-webkit-scrollbar{display:none}
+ .wpcat button{flex:none;padding:8px 14px;border-radius:999px;background:#F4F1EC}
+ .wpmain{padding:18px 16px 40px}
+ .wpgrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .wpd2{grid-template-columns:1fr;gap:22px;justify-items:center}
+ .wpdi{width:min(68vw,280px)}
+ .wpdt{width:100%}
+ .wpdt h3{font-size:20px;text-align:center}.wpdm{text-align:center}
+}
 </style>
 </head>
 <body>
@@ -326,9 +398,21 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
 </main>
 
 <section class="wpv" id="wpv" hidden aria-label="배경화면">
- <div class="wph"><button type="button" id="wpb" aria-label="뒤로">←</button><h2 id="wpt">배경화면</h2></div>
- <ul class="wpl" id="wpl"></ul>
- <div class="wpd" id="wpd" hidden><img id="wpi" alt=""><div class="ics" id="wpc"></div><p class="wmsg" id="wpm" role="status"></p><img id="wpp" class="pc" alt=""></div>
+ <div class="wpw" role="dialog" aria-modal="true" aria-labelledby="wpt">
+  <div class="wph"><button type="button" id="wpb" class="wpbk" aria-label="뒤로" hidden>←</button><h2 id="wpt">배경화면</h2><button type="button" id="wpx" class="wpx" aria-label="닫기">✕</button></div>
+  <div class="wpbody">
+   <nav class="wpcat" id="wpcat" aria-label="작품"></nav>
+   <div class="wpmain" id="wpmain">
+    <div class="wpgrid2" id="wpl"></div>
+    <div class="wpd2" id="wpd" hidden>
+     <div class="wpdi"><img id="wpi" alt=""></div>
+     <div class="wpdt"><h3 id="wpdn"></h3><p class="wpdm" id="wpdm"></p>
+      <p class="wpnote">잠금화면 시계 자리를 비워 두고 그렸어요.<br>개인 휴대폰 배경화면으로 편하게 써 주세요.<br>인스타그램 안에서 열면 저장이 안 될 수 있어요. 사파리나 크롬에서 열어 주세요.</p>
+      <div class="wpfiles" id="wpc"></div><p class="wmsg" id="wpm" role="status"></p></div>
+    </div>
+   </div>
+  </div>
+ </div>
 </section>
 
 <section class="wpv nv" id="nv" hidden aria-label="소식">
@@ -535,25 +619,29 @@ document.getElementById('cx').onclick=hide;
  setTimeout(conn,0);
 }
 {const WPS=[{n:'티노네 방앗간',m:[['12월 ver.A','tn12a'],['12월 ver.B','tn12b']],np:1},{n:'받아냥',m:[['12월 ver.A','bn12a'],['12월 ver.B','bn12b']],np:1},{n:'초랑이야기',m:[['12월 ver.A','cr12a'],['12월 ver.B','cr12b']],np:1},{n:'해피',m:[['12월 ver.A','hp12a'],['12월 ver.B','hp12b']],np:1},{n:'묘성재',m:[['12월 ver.A','my12a'],['12월 ver.B','my12b']],np:1},{n:'피니',m:[['12월 ver.A','pn12'],['12월 ver.B','pn12b']],np:1}];
- const V=document.getElementById('wpv'),Lst=document.getElementById('wpl'),D=document.getElementById('wpd'),T=document.getElementById('wpt'),M=document.getElementById('wpm');
- let dl=null,lv=0,cur=null;try{window.claude&&claude.use&&claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
- function row(th,txt,fn){const li=document.createElement('li'),b=document.createElement('button');b.type='button';
-  const im=document.createElement('img');im.src=th;im.alt='';const sp=document.createElement('span');sp.textContent=txt;const ar=document.createElement('b');ar.textContent='›';
-  b.append(im,sp,ar);b.onclick=fn;li.append(b);Lst.append(li)}
- function list(){lv=0;T.textContent='배경화면';Lst.innerHTML='';WPS.forEach(w=>row('wpt_'+w.m[0][1]+'.jpg',w.n,()=>months(w)));Lst.hidden=false;D.hidden=true;V.hidden=false;V.scrollTop=0;document.getElementById('wpb').focus()}
- function months(w){lv=1;cur=w;T.textContent=w.n;Lst.innerHTML='';w.m.forEach(([mo,id])=>row('wpt_'+id+'.jpg',mo,()=>detail(id,w.n+' '+mo+' 배경화면',w.n+' '+mo)));Lst.hidden=false;D.hidden=true;V.scrollTop=0}
- function detail(id,n,ttl){lv=2;T.textContent=ttl;Lst.hidden=true;D.hidden=false;M.textContent='';V.scrollTop=0;
-  document.getElementById('wpi').src=''+id+'_iphone.jpg';document.getElementById('wpi').alt=n+' 폰 배경화면';
-  const pc=!(cur&&cur.np),wpp=document.getElementById('wpp');wpp.hidden=!pc;if(pc){wpp.src=''+id+'_pc.jpg';wpp.alt=n+' 컴퓨터 배경화면'}
+ const V=document.getElementById('wpv'),G=document.getElementById('wpl'),D=document.getElementById('wpd'),T=document.getElementById('wpt'),M=document.getElementById('wpm'),C=document.getElementById('wpcat'),MN=document.getElementById('wpmain'),BK=document.getElementById('wpb');
+ const ITEMS=[];WPS.forEach((w,wi)=>w.m.forEach(([mo,id])=>ITEMS.push({w,wi,mo,id})));
+ let dl=null,cat=-1,inDetail=false;try{window.claude&&claude.use&&claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}catch(_){}
+ const DL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
+ function cats(){C.innerHTML='';[['전체',-1]].concat(WPS.map((w,i)=>[w.n,i])).forEach(([n,i])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed',i===cat);b.onclick=()=>{cat=i;grid()};C.append(b)})}
+ function grid(){inDetail=false;BK.hidden=true;T.textContent=cat<0?'배경화면':WPS[cat].n+' 배경화면';cats();G.innerHTML='';
+  ITEMS.filter(x=>cat<0||x.wi===cat).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='wpt2';
+   const im=document.createElement('img');im.src='wpt_'+x.id+'.jpg';im.alt=x.w.n+' '+x.mo+' 배경화면';im.loading='lazy';
+   const nb=document.createElement('b');nb.textContent=x.w.n;const sp=document.createElement('span');sp.textContent=x.mo;b.append(im,nb,sp);b.onclick=()=>detail(x);G.append(b)});
+  G.hidden=false;D.hidden=true;MN.scrollTop=0}
+ function detail(x){inDetail=true;BK.hidden=false;T.textContent=x.w.n;G.hidden=true;D.hidden=false;M.textContent='';MN.scrollTop=0;
+  const n=x.w.n+' '+x.mo+' 배경화면';const I=document.getElementById('wpi');I.src=''+x.id+'_iphone.jpg';I.alt=n;
+  document.getElementById('wpdn').textContent=n;document.getElementById('wpdm').textContent='배경화면 · 아이폰 · 갤럭시';
   const c=document.getElementById('wpc');c.innerHTML='';
-  [['ph','아이폰','iphone'],['gx','갤럭시','galaxy'],['pc','컴퓨터','pc']].filter(x=>pc||x[2]!=='pc').forEach(([ic,lb,sz])=>{const f=''+id+'_'+sz+'.jpg',a=icn(ic,n+' '+lb+' 배경화면 받기',f,1);a.className='dlb';a.textContent=lb+' 다운로드';
-   a.addEventListener('click',async e=>{if(!dl)return;e.preventDefault();M.textContent='';
-    try{const bl=await (await fetch(f)).blob();await dl.save({filename:n.replace(/\s/g,'_')+'_'+lb+'.jpg',data:bl});M.textContent='저장했어요'}
-    catch(er){M.textContent=er&&er.code==='declined'?'':'지금은 저장이 안 돼요. 그림을 길게 눌러 저장해 주세요'}});c.append(a)});}
- window.openWP=list;window.openWPWork=i=>{V.hidden=false;months(WPS[i]);document.getElementById('wpb').focus()};
+  [['아이폰','iphone','1320 × 2868'],['갤럭시','galaxy','1440 × 3120']].forEach(([lb,sz,px])=>{const f=''+x.id+'_'+sz+'.jpg';const a=document.createElement('a');a.className='wpf';a.href=f;a.setAttribute('download',x.w.n.replace(/\s/g,'_')+'_'+x.mo.replace(/\s/g,'_')+'_'+lb+'.jpg');
+   a.innerHTML='<span><b>'+lb+' 다운로드</b><small>'+px+' · JPG</small></span>'+DL;
+   a.addEventListener('click',async e=>{if(!dl)return;e.preventDefault();M.textContent='';try{const bl=await (await fetch(f)).blob();await dl.save({filename:n.replace(/\s/g,'_')+'_'+lb+'.jpg',data:bl});M.textContent='저장했어요'}catch(er){M.textContent=er&&er.code==='declined'?'':'지금은 저장이 안 돼요. 그림을 길게 눌러 저장해 주세요'}});c.append(a)})}
+ function openV(){V.hidden=false;document.body.style.overflow='hidden';grid();document.getElementById('wpx').focus()}
+ function closeV(){V.hidden=true;document.body.style.overflow=''}
+ window.openWP=()=>{cat=-1;openV()};window.openWPWork=i=>{cat=i;openV()};
+ BK.onclick=()=>grid();document.getElementById('wpx').onclick=closeV;V.addEventListener('click',e=>{if(e.target===V)closeV()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden){inDetail?grid():closeV()}});
  const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=[...new Set(w.m.map(x=>x[0].split(' ver')[0]))].join(' · ')+' 배경화면';b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
- document.getElementById('wpb').onclick=()=>{if(lv===2)months(cur);else if(lv===1)list();else V.hidden=true};
- addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden)document.getElementById('wpb').click()});
 }
 document.querySelectorAll('.drawer nav a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(false);const b=document.querySelector('.hs[data-k="'+a.dataset.k+'"]');setTimeout(()=>show(+a.dataset.k,b),250)}));
 {const mb=document.getElementById('mailb'),mp=document.getElementById('mailpop');mb.onclick=e=>{e.stopPropagation();mp.hidden=!mp.hidden;mb.setAttribute('aria-expanded',!mp.hidden)};
