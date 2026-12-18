@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""검색 노출용 개별 페이지를 생성합니다.
+
+- 배경화면: wallpaper/<slug>/index.html
+- 캐릭터:   characters/<slug>/index.html
+- 새소식:   news/<posts.json의 id>/index.html (posts.json을 읽어 자동 생성)
+- 목록:     wallpaper/, characters/, news/ 의 index.html
+- sitemap.xml 을 함께 갱신합니다.
+
+위 폴더들은 이 스크립트가 생성하는 전용 폴더입니다. 직접 파일을 넣지 마세요.
+새 배경화면·캐릭터를 추가할 때는 아래 WALLPAPERS / CHARACTERS 목록에 항목을 추가하세요.
+"""
+import html
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://bloominghappy.studio"
+SITE = "피어나는기쁨.STUDIO"
+
+CHARACTERS = [
+    dict(slug="jjondeok", name="쫀떡 대소동", sub="Jjondeok", img="jjondeok",
+         desc=["떡집 할머니 몰래 떡을 훔쳐 먹는 쫀득한 떡 요정 우우와 이이의 이야기입니다.",
+               "게임, 애니메이션, 굿즈로 만나는 피어나는기쁨.STUDIO의 대표 캐릭터입니다."],
+         links=[("게임 플레이하기", "https://bloominghappy.itch.io/jjondeok")],
+         keywords=["쫀떡"]),
+    dict(slug="tinofamille", name="티노네 방앗간", sub="Tinofamille", img="tino",
+         desc=["티노와 두부떡이 운영하는 방앗간에서 벌어지는 포근한 일상 이야기입니다.",
+               "인스타그램 2D 애니메이션과 유튜브, 게임으로 만나실 수 있습니다."],
+         links=[("인스타그램", "https://www.instagram.com/tinofamille_/")],
+         keywords=["티노"]),
+    dict(slug="badanyang", name="받아냥", sub="Badanyang", img="badanyang",
+         desc=["소원을 들어주는 고양이 받아냥의 웹툰과 굿즈, 이모티콘 이야기입니다.",
+               "카카오 이모티콘 '받아냥의 하트 뿅뿅'과 마플샵 굿즈로 만나실 수 있습니다."],
+         links=[("카카오 이모티콘", "https://e.kakao.com/t/badanyangs-heart-ppeongppeong"),
+                ("굿즈 보러가기", "https://marpple.shop/kr/bloominghappy/products/11996178")],
+         keywords=["받아냥"]),
+    dict(slug="myosungjae", name="묘성재", sub="Myosungjae", img="myosung",
+         desc=["묘성재 안내자와 함께하는 AI 감정일기 서비스입니다.",
+               "하루의 마음을 기록하면 안내자가 따뜻한 편지로 답해 드립니다."],
+         links=[("묘성재 바로가기", "https://myosungjae.bloominghappy.studio")],
+         keywords=["묘성재"]),
+    dict(slug="happyfit", name="해피핏", sub="HappyFit", img="pini",
+         desc=["달리는 토끼 피니와 함께하는 러닝 앱 해피핏입니다.",
+               "피니와 함께 달리며 건강한 습관을 만들어 보세요."],
+         links=[("App Store에서 받기", "https://apps.apple.com/kr/app/id6759820610")],
+         keywords=["해피핏", "피니"]),
+    dict(slug="chorang", name="애니메이션", sub="Chorang & Happy", img="chorang",
+         desc=["초초와 랑랑의 '초랑이야기'와 'Happy' 애니메이션 영상입니다.",
+               "피어나는기쁨.STUDIO가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
+         links=[], keywords=["초랑", "애니메이션"]),
+    dict(slug="hati-roji", name="스티커", sub="Hati & Roji", img="happy",
+         desc=["하티와 로지의 LINE 스티커입니다.",
+               "일상 대화에 포근함을 더하는 스티커로 만나실 수 있습니다."],
+         links=[("LINE 스티커 보러가기", "https://store.line.me/stickershop/product/34291709/ko")],
+         keywords=["스티커", "하티", "로지"]),
+]
+
+WALLPAPERS = [
+    dict(slug="myosungjae-christmas", code="my", title="묘성재의 크리스마스", character="myosungjae"),
+    dict(slug="badanyang-christmas", code="bn", title="받아냥의 크리스마스", character="badanyang"),
+    dict(slug="jjondeok-christmas", code="jj", title="쫀떡 대소동 크리스마스", character="jjondeok"),
+    dict(slug="chorang-christmas", code="cr", title="초랑 크리스마스", character="chorang"),
+    dict(slug="tinofamille-christmas", code="tn", title="티노네 크리스마스", character="tinofamille"),
+    dict(slug="happyfit-christmas", code="pn", title="해피핏 크리스마스", character="happyfit"),
+    dict(slug="happy-christmas", code="hp", title="해피 크리스마스", character="hati-roji"),
+]
+
+CSS = """
+*{box-sizing:border-box}body{margin:0;font-family:'Nanum Myeongjo',serif;color:#3a3230;
+background:linear-gradient(180deg,#a9d7f2 0,#dff2fc 340px,#fdf6ec 100%);min-height:100vh}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.top{max-width:1080px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:14px;
+align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px;letter-spacing:.02em}
+.logo span{font-family:Jost,sans-serif;font-weight:500}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{background:rgba(255,255,255,.75);padding:8px 16px;
+border-radius:999px;font-size:15px}nav a:hover{background:#fff}
+.wrap{max-width:880px;margin:10px auto 60px;padding:0 16px}
+.card{background:#fff8ee;border-radius:28px;padding:34px 30px 40px;
+box-shadow:0 18px 40px rgba(90,130,160,.18)}
+.crumb{font-size:14px;color:#8a7a72;margin-bottom:14px}.crumb a:hover{text-decoration:underline}
+.label{font-family:Jost,sans-serif;letter-spacing:.22em;font-size:12px;color:#c98a5a;
+text-transform:uppercase;margin:0 0 8px}
+h1{font-size:34px;line-height:1.35;margin:0 0 10px}
+.date{color:#9a8a80;font-size:15px;margin:0 0 22px}
+.hero{border-radius:20px;margin:0 auto 26px;max-height:560px;width:auto;object-fit:contain}
+p.body{font-size:17px;line-height:1.9;margin:0 0 16px;white-space:pre-line}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
+.btn{background:#f4a259;color:#fff;padding:13px 24px;border-radius:999px;font-size:16px;
+box-shadow:0 6px 16px rgba(244,162,89,.4)}.btn:hover{background:#ee8f3c}
+.btn.sub{background:#fff;color:#3a3230;border:1px solid #ead9c8;box-shadow:none}
+h2{font-size:22px;margin:42px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(90,130,160,.12)}
+.item img{width:100%;height:150px;object-fit:cover}
+.item .t{padding:12px 14px;font-size:15px;line-height:1.5}
+.item .d{padding:0 14px 14px;font-size:13px;color:#9a8a80}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:8px 0}
+.versions figure{margin:0;text-align:center}.versions img{border-radius:18px;margin:0 auto 12px}
+figcaption{color:#8a7a72;font-size:14px;margin-bottom:10px}
+footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-height:2}
+@media(max-width:560px){h1{font-size:27px}.card{padding:26px 20px 32px}}
+"""
+
+
+def esc(s):
+    return html.escape(str(s or ""), quote=True)
+
+
+def find_img(keyword):
+    files = [p.name for p in ROOT.iterdir() if p.is_file() and keyword in p.name
+             and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")]
+    files.sort(key=lambda n: (not n.startswith("img_"), n))
+    return files[0] if files else ""
+
+
+def abs_url(path):
+    if not path:
+        return ""
+    if path.startswith("http"):
+        return path
+    return BASE + "/" + path.lstrip("/")
+
+
+def page(path, title, desc, body, image="", kind="WebPage", date=""):
+    url = f"{BASE}/{path}"
+    ld = {"@context": "https://schema.org", "@type": kind, "name": title,
+          "description": desc, "url": url,
+          "publisher": {"@type": "Organization", "name": SITE, "url": BASE + "/"}}
+    if image:
+        ld["image"] = abs_url(image)
+    if date:
+        ld["datePublished"] = date
+    doc = f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{esc(title)} | {SITE}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{esc(title)} | {SITE}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{esc(abs_url(image))}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}</style>
+</head>
+<body>
+<header class="top">
+<a class="logo" href="/">피어나는기쁨<span>.STUDIO</span></a>
+<nav><a href="/wallpaper/">배경화면</a><a href="/characters/">캐릭터</a><a href="/news/">새소식</a></nav>
+</header>
+<main class="wrap"><article class="card">
+{body}
+</article></main>
+<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a></footer>
+</body>
+</html>
+"""
+    out = ROOT / path / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(doc, encoding="utf-8")
+    return url
+
+
+def cards(items):
+    out = []
+    for href, img, title, sub in items:
+        image = f'<img src="{esc(abs_url(img))}" alt="{esc(title)}" loading="lazy">' if img else ""
+        out.append(f'<a class="item" href="{href}">{image}<div class="t">{esc(title)}</div>'
+                   f'<div class="d">{esc(sub)}</div></a>')
+    return '<div class="grid">' + "".join(out) + "</div>"
+
+
+def main():
+    for d in ("wallpaper", "characters", "news"):
+        shutil.rmtree(ROOT / d, ignore_errors=True)
+    urls = [(BASE + "/", "", "1.0")]
+    posts = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
+    char_by_slug = {c["slug"]: c for c in CHARACTERS}
+    for c in CHARACTERS:
+        c["image"] = find_img(c["img"])
+
+    # 배경화면 개별 페이지
+    wp_items = []
+    for w in WALLPAPERS:
+        files = sorted(p.name for p in ROOT.glob(f"wpt_{w['code']}12*.jpg"))
+        w["files"] = files
+        w["image"] = files[0] if files else ""
+        wp_items.append((f"/wallpaper/{w['slug']}/", w["image"], w["title"], "12월 배경화면"))
+    for w in WALLPAPERS:
+        char = char_by_slug.get(w["character"], {})
+        desc = (f"피어나는기쁨.STUDIO 12월 배경화면 '{w['title']}'입니다. "
+                "휴대폰 배경화면으로 무료로 내려받아 사용하실 수 있습니다.")
+        versions = ""
+        for f in w["files"]:
+            ver = "ver. B" if f.endswith("b.jpg") else "ver. A"
+            versions += (f'<figure><img src="/{f}" alt="{esc(w["title"])} {ver}">'
+                         f"<figcaption>{ver}</figcaption>"
+                         f'<a class="btn" href="/{f}" download>내려받기</a></figure>')
+        others = [i for i in wp_items if i[0] != f"/wallpaper/{w['slug']}/"]
+        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/wallpaper/">배경화면</a> › {esc(w['title'])}</p>
+<p class="label">Wallpaper · December</p>
+<h1>{esc(w['title'])}</h1>
+<p class="date">12월 배경화면</p>
+<p class="body">{esc(desc)}</p>
+<div class="versions">{versions}</div>
+<div class="btns"><a class="btn sub" href="/characters/{w['character']}/">{esc(char.get('name', ''))} 캐릭터 보기</a>
+<a class="btn sub" href="/wallpaper/">다른 배경화면 보기</a></div>
+<h2>다른 배경화면</h2>{cards(others)}"""
+        urls.append((page(f"wallpaper/{w['slug']}/", f"{w['title']} 배경화면", desc, body,
+                          w["image"], "ImageObject"), "", "0.8"))
+
+    # 캐릭터 개별 페이지
+    char_items = [(f"/characters/{c['slug']}/", c["image"], c["name"], c["sub"]) for c in CHARACTERS]
+    for c in CHARACTERS:
+        desc = " ".join(c["desc"])
+        btns = "".join(f'<a class="btn" href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>'
+                       for t, u in c["links"])
+        related = [p for p in posts if any(k in p.get("title", "") + p.get("category", "")
+                                           for k in c["keywords"])][:4]
+        rel = ""
+        if related:
+            rel = "<h2>관련 새소식</h2>" + cards(
+                [(f"/news/{p['id']}/", p.get("img", ""), p["title"], p.get("date", "")) for p in related])
+        wps = [i for i, w in zip(wp_items, WALLPAPERS) if w["character"] == c["slug"]]
+        wp_html = ("<h2>배경화면</h2>" + cards(wps)) if wps else ""
+        others = [i for i in char_items if i[0] != f"/characters/{c['slug']}/"]
+        hero = f'<img class="hero" src="/{c["image"]}" alt="{esc(c["name"])}">' if c["image"] else ""
+        paras = "".join(f'<p class="body">{esc(d)}</p>' for d in c["desc"])
+        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/characters/">캐릭터</a> › {esc(c['name'])}</p>
+<p class="label">Character · {esc(c['sub'])}</p>
+<h1>{esc(c['name'])}</h1>
+{hero}{paras}
+<div class="btns">{btns}<a class="btn sub" href="/characters/">다른 캐릭터 보기</a></div>
+{wp_html}{rel}
+<h2>섬 친구들</h2>{cards(others)}"""
+        urls.append((page(f"characters/{c['slug']}/", c["name"], desc, body,
+                          c["image"], "CreativeWork"), "", "0.8"))
+
+    # 새소식 개별 페이지
+    news_items = []
+    for p in posts:
+        date = p.get("date", "").replace(".", "-")
+        news_items.append((f"/news/{p['id']}/", p.get("img", ""), p["title"], p.get("date", "")))
+        text = (p.get("body") or "").strip()
+        desc = " ".join(text.split())[:150] or p["title"]
+        hero = (f'<img class="hero" src="{esc(abs_url(p["img"]))}" alt="{esc(p["title"])}">'
+                if p.get("img") else "")
+        cta = ""
+        if p.get("url"):
+            cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
+                   f"{esc(p.get('urlLabel') or '자세히 보기')}</a>")
+        same = [i for i, q in zip(news_items, posts)
+                if q.get("category") == p.get("category") and q["id"] != p["id"]]
+        others = (same + [i for i in news_items if i[0] != f"/news/{p['id']}/" and i not in same])[:6]
+        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › {esc(p.get('category', ''))}</p>
+<p class="label">{esc(p.get('category', '새소식'))}</p>
+<h1>{esc(p['title'])}</h1>
+<p class="date"><time datetime="{date}">{esc(p.get('date', ''))}</time></p>
+{hero}<p class="body">{esc(text)}</p>
+<div class="btns">{cta}<a class="btn sub" href="/news/">새소식 목록</a></div>
+<h2>다른 새소식</h2>{cards(others)}"""
+        urls.append((page(f"news/{p['id']}/", p["title"], desc, body,
+                          p.get("img", ""), "Article", date), date, "0.7"))
+
+    # 목록 페이지
+    latest = max((p.get("date", "").replace(".", "-") for p in posts), default="")
+    listings = [
+        ("wallpaper/", "배경화면", "피어나는기쁨.STUDIO 캐릭터 배경화면을 무료로 내려받으세요.",
+         "Wallpaper", "배경화면", wp_items),
+        ("characters/", "캐릭터", "피어나는기쁨.STUDIO의 섬 친구들 캐릭터를 소개합니다.",
+         "Characters", "캐릭터", char_items),
+        ("news/", "새소식", "피어나는기쁨.STUDIO의 새로운 소식을 전해 드립니다.",
+         "News", "새소식", news_items),
+    ]
+    for path, title, desc, label, crumb, items in listings:
+        body = f"""<p class="crumb"><a href="/">홈</a> › {crumb}</p>
+<p class="label">{label}</p>
+<h1>{title}</h1>
+<p class="body">{esc(desc)}</p>
+{cards(items)}"""
+        urls.append((page(path, title, desc, body, items[0][1] if items else ""), latest, "0.9"))
+
+    # sitemap.xml
+    urls[0] = (BASE + "/", latest, "1.0")
+    entries = "".join(
+        f"  <url>\n    <loc>{u}</loc>\n"
+        + (f"    <lastmod>{d}</lastmod>\n" if d else "")
+        + f"    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
+        for u, d, pr in urls)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + entries + "</urlset>\n", encoding="utf-8")
+    print(f"생성 완료: 페이지 {len(urls) - 1}개, sitemap URL {len(urls)}개")
+
+
+if __name__ == "__main__":
+    main()
