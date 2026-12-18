@@ -12,7 +12,9 @@
 """
 import html
 import json
+import re
 import shutil
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,37 +26,37 @@ CHARACTERS = [
          desc=["떡집 할머니 몰래 떡을 훔쳐 먹는 쫀득한 떡 요정 우우와 이이의 이야기입니다.",
                "게임, 애니메이션, 굿즈로 만나는 피어나는기쁨.STUDIO의 대표 캐릭터입니다."],
          links=[("게임 플레이하기", "https://bloominghappy.itch.io/jjondeok")],
-         keywords=["쫀떡"]),
+         keywords=["쫀떡", "jjondeok"]),
     dict(slug="tinofamille", name="티노네 방앗간", sub="Tinofamille", img="tino",
          desc=["티노와 두부떡이 운영하는 방앗간에서 벌어지는 포근한 일상 이야기입니다.",
                "인스타그램 2D 애니메이션과 유튜브, 게임으로 만나실 수 있습니다."],
          links=[("인스타그램", "https://www.instagram.com/tinofamille_/")],
-         keywords=["티노"]),
+         keywords=["티노", "tino"]),
     dict(slug="badanyang", name="받아냥", sub="Badanyang", img="badanyang",
          desc=["소원을 들어주는 고양이 받아냥의 웹툰과 굿즈, 이모티콘 이야기입니다.",
                "카카오 이모티콘 '받아냥의 하트 뿅뿅'과 마플샵 굿즈로 만나실 수 있습니다."],
          links=[("카카오 이모티콘", "https://e.kakao.com/t/badanyangs-heart-ppeongppeong"),
                 ("굿즈 보러가기", "https://marpple.shop/kr/bloominghappy/products/11996178")],
-         keywords=["받아냥"]),
+         keywords=["받아냥", "badanyang"]),
     dict(slug="myosungjae", name="묘성재", sub="Myosungjae", img="myosung",
          desc=["묘성재 안내자와 함께하는 AI 감정일기 서비스입니다.",
                "하루의 마음을 기록하면 안내자가 따뜻한 편지로 답해 드립니다."],
          links=[("묘성재 바로가기", "https://myosungjae.bloominghappy.studio")],
-         keywords=["묘성재"]),
+         keywords=["묘성재", "myosung"]),
     dict(slug="happyfit", name="해피핏", sub="HappyFit", img="pini",
          desc=["달리는 토끼 피니와 함께하는 러닝 앱 해피핏입니다.",
                "피니와 함께 달리며 건강한 습관을 만들어 보세요."],
          links=[("App Store에서 받기", "https://apps.apple.com/kr/app/id6759820610")],
-         keywords=["해피핏", "피니"]),
+         keywords=["해피핏", "피니", "happyfit", "pini"]),
     dict(slug="chorang", name="애니메이션", sub="Chorang & Happy", img="chorang",
          desc=["초초와 랑랑의 '초랑이야기'와 'Happy' 애니메이션 영상입니다.",
                "피어나는기쁨.STUDIO가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
-         links=[], keywords=["초랑", "애니메이션"]),
+         links=[], keywords=["초랑", "애니메이션", "anim", "chorang"]),
     dict(slug="hati-roji", name="스티커", sub="Hati & Roji", img="happy",
          desc=["하티와 로지의 LINE 스티커입니다.",
                "일상 대화에 포근함을 더하는 스티커로 만나실 수 있습니다."],
          links=[("LINE 스티커 보러가기", "https://store.line.me/stickershop/product/34291709/ko")],
-         keywords=["스티커", "하티", "로지"]),
+         keywords=["스티커", "하티", "로지", "sticker", "hati"]),
 ]
 
 WALLPAPERS = [
@@ -86,7 +88,9 @@ text-transform:uppercase;margin:0 0 8px}
 h1{font-size:34px;line-height:1.35;margin:0 0 10px}
 .date{color:#9a8a80;font-size:15px;margin:0 0 22px}
 .hero{border-radius:20px;margin:0 auto 26px;max-height:560px;width:auto;object-fit:contain}
+video.hero{width:100%}
 p.body{font-size:17px;line-height:1.9;margin:0 0 16px;white-space:pre-line}
+p.body a{color:#d97742;text-decoration:underline;word-break:break-all}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
 .btn{background:#f4a259;color:#fff;padding:13px 24px;border-radius:999px;font-size:16px;
 box-shadow:0 6px 16px rgba(244,162,89,.4)}.btn:hover{background:#ee8f3c}
@@ -121,7 +125,37 @@ def abs_url(path):
         return ""
     if path.startswith("http"):
         return path
-    return BASE + "/" + path.lstrip("/")
+    return BASE + "/" + path.lstrip("./").lstrip("/")
+
+
+def normalize_posts(raw):
+    """posts.json의 짧은 키(id/c/t/b/img/at/k)를 읽기 쉬운 형태로 바꿉니다."""
+    if isinstance(raw, dict):
+        raw = raw.get("posts") or list(raw.values())
+    posts = []
+    for p in raw:
+        if not isinstance(p, dict):
+            continue
+        body = p.get("b") or p.get("body") or ""
+        media = re.findall(r"\[\[(.+?)\]\]", body)
+        body = re.sub(r"\[\[.+?\]\]", "", body)
+        body = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", body).strip()
+        img = p.get("img") or ""
+        if isinstance(img, list):
+            img = img[0] if img else ""
+        date = ""
+        at = p.get("at")
+        if at:
+            ts = at / 1000 if at > 1e12 else at
+            date = datetime.fromtimestamp(ts, timezone(timedelta(hours=9))).strftime("%Y.%m.%d")
+        posts.append(dict(
+            id=p.get("id", ""), title=p.get("t") or p.get("title") or "",
+            category=p.get("c") or p.get("category") or "새소식", body=body,
+            img=img, date=p.get("date") or date, media=media,
+            keywords=p.get("k") or [],
+            url=p.get("url") or p.get("link") or p.get("u") or "",
+            urlLabel=p.get("urlLabel") or ""))
+    return [p for p in posts if p["id"] and p["title"]]
 
 
 def page(path, title, desc, body, image="", kind="WebPage", date=""):
@@ -185,7 +219,7 @@ def main():
     for d in ("wallpaper", "characters", "news"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
     urls = [(BASE + "/", "", "1.0")]
-    posts = json.loads((ROOT / "posts.json").read_text(encoding="utf-8"))
+    posts = normalize_posts(json.loads((ROOT / "posts.json").read_text(encoding="utf-8")))
     char_by_slug = {c["slug"]: c for c in CHARACTERS}
     for c in CHARACTERS:
         c["image"] = find_img(c["img"])
@@ -226,12 +260,12 @@ def main():
         desc = " ".join(c["desc"])
         btns = "".join(f'<a class="btn" href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>'
                        for t, u in c["links"])
-        related = [p for p in posts if any(k in p.get("title", "") + p.get("category", "")
-                                           for k in c["keywords"])][:4]
+        related = [p for p in posts if any(
+            k in p["title"] + p["category"] + " ".join(p["keywords"]) for k in c["keywords"])][:4]
         rel = ""
         if related:
             rel = "<h2>관련 새소식</h2>" + cards(
-                [(f"/news/{p['id']}/", p.get("img", ""), p["title"], p.get("date", "")) for p in related])
+                [(f"/news/{p['id']}/", p["img"], p["title"], p["date"]) for p in related])
         wps = [i for i, w in zip(wp_items, WALLPAPERS) if w["character"] == c["slug"]]
         wp_html = ("<h2>배경화면</h2>" + cards(wps)) if wps else ""
         others = [i for i in char_items if i[0] != f"/characters/{c['slug']}/"]
@@ -248,33 +282,35 @@ def main():
                           c["image"], "CreativeWork"), "", "0.8"))
 
     # 새소식 개별 페이지
-    news_items = []
+    news_items = [(f"/news/{p['id']}/", p["img"], p["title"], p["date"]) for p in posts]
     for p in posts:
-        date = p.get("date", "").replace(".", "-")
-        news_items.append((f"/news/{p['id']}/", p.get("img", ""), p["title"], p.get("date", "")))
-        text = (p.get("body") or "").strip()
+        date = p["date"].replace(".", "-")
+        text = p["body"].strip()
         desc = " ".join(text.split())[:150] or p["title"]
         hero = (f'<img class="hero" src="{esc(abs_url(p["img"]))}" alt="{esc(p["title"])}">'
-                if p.get("img") else "")
+                if p["img"] else "")
+        videos = "".join(f'<video class="hero" controls preload="metadata" src="{esc(abs_url(m))}"></video>'
+                         for m in p["media"] if m.lower().endswith((".mp4", ".webm", ".mov")))
         cta = ""
-        if p.get("url"):
+        if p["url"]:
             cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
-                   f"{esc(p.get('urlLabel') or '자세히 보기')}</a>")
+                   f"{esc(p['urlLabel'] or '자세히 보기')}</a>")
         same = [i for i, q in zip(news_items, posts)
-                if q.get("category") == p.get("category") and q["id"] != p["id"]]
+                if q["category"] == p["category"] and q["id"] != p["id"]]
         others = (same + [i for i in news_items if i[0] != f"/news/{p['id']}/" and i not in same])[:6]
-        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › {esc(p.get('category', ''))}</p>
-<p class="label">{esc(p.get('category', '새소식'))}</p>
+        text_html = re.sub(r"(https?://[^\s<]+)", r'<a href="\1">\1</a>', esc(text))
+        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › {esc(p['category'])}</p>
+<p class="label">{esc(p['category'])}</p>
 <h1>{esc(p['title'])}</h1>
-<p class="date"><time datetime="{date}">{esc(p.get('date', ''))}</time></p>
-{hero}<p class="body">{esc(text)}</p>
+<p class="date"><time datetime="{date}">{esc(p['date'])}</time></p>
+{hero}{videos}<p class="body">{text_html}</p>
 <div class="btns">{cta}<a class="btn sub" href="/news/">새소식 목록</a></div>
 <h2>다른 새소식</h2>{cards(others)}"""
         urls.append((page(f"news/{p['id']}/", p["title"], desc, body,
-                          p.get("img", ""), "Article", date), date, "0.7"))
+                          p["img"], "Article", date), date, "0.7"))
 
     # 목록 페이지
-    latest = max((p.get("date", "").replace(".", "-") for p in posts), default="")
+    latest = max((p["date"].replace(".", "-") for p in posts), default="")
     listings = [
         ("wallpaper/", "배경화면", "피어나는기쁨.STUDIO 캐릭터 배경화면을 무료로 내려받으세요.",
          "Wallpaper", "배경화면", wp_items),
