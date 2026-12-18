@@ -1,0 +1,38 @@
+name: 개별 페이지 생성
+
+# 배경화면·캐릭터·새소식 개별 페이지와 sitemap.xml을 생성해 커밋합니다.
+# posts.json(새소식)이나 생성 스크립트가 바뀌면 자동으로 다시 생성됩니다.
+"on":
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - posts.json
+      - tools/generate_pages.py
+      - .github/workflows/generate-pages.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-pages
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 페이지와 sitemap.xml 생성
+        run: python3 tools/generate_pages.py
+      - name: 변경 사항 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wallpaper characters news sitemap.xml
+          if git diff --cached --quiet; then
+            echo "변경 사항 없음"
+            exit 0
+          fi
+          git commit -m "개별 페이지와 sitemap.xml 자동 생성"
+          git push
