@@ -107,7 +107,19 @@ h2{font-size:22px;margin:42px 0 16px}
 .versions figure{margin:0;text-align:center}.versions img{border-radius:18px;margin:0 auto 12px}
 figcaption{color:#8a7a72;font-size:14px;margin-bottom:10px}
 footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-height:2}
-@media(max-width:560px){h1{font-size:27px}.card{padding:26px 20px 32px}}
+.blog{list-style:none;margin:10px 0 0;padding:0}
+.blog li{border-bottom:1px solid #ece2d6}.blog li:last-child{border-bottom:0}
+.blog a{display:flex;gap:24px;align-items:center;padding:22px 2px}
+.blog .bt{flex:1;min-width:0}
+.blog .bc{display:inline-block;background:#f6ece0;color:#8a6a52;font-size:13px;padding:3px 10px;border-radius:6px;margin-bottom:8px}
+.blog h2{font-size:20px;line-height:1.45;margin:0 0 8px}
+.blog a:hover h2{text-decoration:underline;text-underline-offset:4px}
+.blog p{margin:0 0 8px;font-size:15px;line-height:1.7;color:#6b5f58;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blog time{font-size:13px;color:#9a8a80}
+.blog img{flex:none;width:220px;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+@media(max-width:560px){h1{font-size:27px}.card{padding:26px 20px 32px}
+.blog a{gap:14px;align-items:flex-start;padding:16px 0}.blog img{width:104px;aspect-ratio:1/1;border-radius:10px}
+.blog h2{font-size:16px}.blog p{font-size:13.5px}}
 """
 
 
@@ -240,6 +252,23 @@ def render_body(raw, title):
     return "\n".join(out)
 
 
+def excerpt(raw, n=140):
+    t = re.sub(r"\[\[.*?\]\]", " ", raw or "")
+    t = re.sub(r"(?m)^\s*(■|👉).*$", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:n] + ("…" if len(t) > n else "")
+
+
+def blog_list(posts):
+    out = []
+    for p in posts:
+        image = f'<img src="{esc(abs_url(p["img"]))}" alt="{esc(p["title"])}" loading="lazy">' if p["img"] else ""
+        out.append(f'<li><a href="/news/{p["id"]}/"><div class="bt"><span class="bc">{esc(p["category"])}</span>'
+                   f'<h2>{esc(p["title"])}</h2><p>{esc(excerpt(p.get("raw") or p["body"]))}</p>'
+                   f'<time>{esc(p["date"])}</time></div>{image}</a></li>')
+    return '<ul class="blog">' + "".join(out) + "</ul>"
+
+
 def cards(items):
     out = []
     for href, img, title, sub in items:
@@ -354,7 +383,7 @@ def main():
 <p class="label">{label}</p>
 <h1>{title}</h1>
 <p class="body">{esc(desc)}</p>
-{cards(items)}"""
+{blog_list(posts) if path == "news/" else cards(items)}"""
         urls.append((page(path, title, desc, body, items[0][1] if items else ""), latest, "0.9"))
 
     # sitemap.xml
