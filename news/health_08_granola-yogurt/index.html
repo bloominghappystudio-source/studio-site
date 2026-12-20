@@ -53,6 +53,11 @@ h2{font-size:22px;margin:42px 0 16px}
 .versions figure{margin:0;text-align:center}.versions img{border-radius:18px;margin:0 auto 12px}
 figcaption{color:#8a7a72;font-size:14px;margin-bottom:10px}
 footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-height:2}
+.ntab{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.ntab button{border:1px solid #e4dccf;background:#fff;color:#55504a;border-radius:999px;padding:8px 14px;font:600 14px Pretendard,sans-serif;cursor:pointer}
+.ntab button[aria-pressed="true"]{background:#2c2c2a;color:#fff;border-color:#2c2c2a}
+.blog li[hidden]{display:none}
+@media(max-width:560px){.ntab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -20px 4px;padding:0 20px 6px}.ntab::-webkit-scrollbar{display:none}.ntab button{white-space:nowrap;font-size:13.5px;padding:7px 12px}}
 .blog{list-style:none;margin:10px 0 0;padding:0}
 .blog li{border-bottom:1px solid #ece2d6}.blog li:last-child{border-bottom:0}
 .blog a{display:flex;gap:24px;align-items:center;padding:22px 2px}
@@ -74,7 +79,7 @@ footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-h
 <nav><a href="/wallpaper/">배경화면</a><a href="/characters/">캐릭터</a><a href="/news/">새소식</a></nav>
 </header>
 <main class="wrap"><article class="card">
-<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › 피니의 건강상식</p>
+<p class="crumb"><a href="/">홈</a> › <a href="/health/">피니의 건강상식</a> › 피니의 건강상식</p>
 <p class="label">피니의 건강상식</p>
 <h1>요거트에 그래놀라, 건강할까? 당류 체크하는 법과 저당·무당 기준</h1>
 <p class="date"><time datetime="2026-12-21">2026.12.21</time></p>
@@ -103,9 +108,9 @@ footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-h
 <img class="hero" loading="lazy" src="https://bloominghappy.studio/hc08_8.jpg" alt="요거트에 그래놀라, 건강할까? 당류 체크하는 법과 저당·무당 기준 사진 8">
 <p class="body">출처: 식품의약품안전처 영양표시 안내, 세계보건기구(WHO) 당류 섭취 지침</p>
 <p class="body">※ 이 글은 일반적인 건강 정보예요. 질환이 있거나 약을 먹고 있다면 의료진과 먼저 상담하세요.</p>
-<div class="btns"><a class="btn sub" href="/news/">새소식 목록</a></div>
-<h2>다른 새소식</h2><div class="grid"><a class="item" href="/news/health_01_nutrition-label/"><img src="https://bloominghappy.studio/hc01_1.jpg" alt="영양성분표 보는 법 — 과자 한 봉지, 진짜 몇 칼로리? 3단계로 읽어요" loading="lazy"><div class="t">영양성분표 보는 법 — 과자 한 봉지, 진짜 몇 칼로리? 3단계로 읽어요</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_02_blood-sugar-checkup/"><img src="https://bloominghappy.studio/hc02_1.jpg" alt="건강검진표 혈당 숫자 읽는 법 — 공복혈당·당화혈색소·당부하 정상과 당뇨병 기준" loading="lazy"><div class="t">건강검진표 혈당 숫자 읽는 법 — 공복혈당·당화혈색소·당부하 정상과 당뇨병 기준</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_03_zero-drink/"><img src="https://bloominghappy.studio/hc03_1.jpg" alt="제로 음료, 진짜 0칼로리일까? 제로 칼로리·제로 슈거 표시 기준과 감미료 이야기" loading="lazy"><div class="t">제로 음료, 진짜 0칼로리일까? 제로 칼로리·제로 슈거 표시 기준과 감미료 이야기</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_04_convenience-lunchbox/"><img src="https://bloominghappy.studio/hc04_1.jpg" alt="편의점 도시락 나트륨, 한 끼에 하루 기준치 최대 86% — 덜 짜게 고르는 법 4가지" loading="lazy"><div class="t">편의점 도시락 나트륨, 한 끼에 하루 기준치 최대 86% — 덜 짜게 고르는 법 4가지</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_05_daily-protein/"><img src="https://bloominghappy.studio/hc05_1.jpg" alt="하루 단백질 권장량, 내 체중 × 0.91g — 2025 한국인 영양소 섭취기준으로 계산하기" loading="lazy"><div class="t">하루 단백질 권장량, 내 체중 × 0.91g — 2025 한국인 영양소 섭취기준으로 계산하기</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_06_no-added-sugar/"><img src="https://bloominghappy.studio/hc06_1.jpg" alt="&#x27;무가당&#x27; 주스, 당이 0일까? 무당·무가당·제로슈거 표시 차이" loading="lazy"><div class="t">&#x27;무가당&#x27; 주스, 당이 0일까? 무당·무가당·제로슈거 표시 차이</div><div class="d">2026.12.21</div></a></div>
+<div class="btns"><a class="btn sub" href="/health/">건강상식 목록</a></div>
+<h2>다른 건강상식</h2><div class="grid"><a class="item" href="/news/health_01_nutrition-label/"><img src="https://bloominghappy.studio/hc01_1.jpg" alt="영양성분표 보는 법 — 과자 한 봉지, 진짜 몇 칼로리? 3단계로 읽어요" loading="lazy"><div class="t">영양성분표 보는 법 — 과자 한 봉지, 진짜 몇 칼로리? 3단계로 읽어요</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_02_blood-sugar-checkup/"><img src="https://bloominghappy.studio/hc02_1.jpg" alt="건강검진표 혈당 숫자 읽는 법 — 공복혈당·당화혈색소·당부하 정상과 당뇨병 기준" loading="lazy"><div class="t">건강검진표 혈당 숫자 읽는 법 — 공복혈당·당화혈색소·당부하 정상과 당뇨병 기준</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_03_zero-drink/"><img src="https://bloominghappy.studio/hc03_1.jpg" alt="제로 음료, 진짜 0칼로리일까? 제로 칼로리·제로 슈거 표시 기준과 감미료 이야기" loading="lazy"><div class="t">제로 음료, 진짜 0칼로리일까? 제로 칼로리·제로 슈거 표시 기준과 감미료 이야기</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_04_convenience-lunchbox/"><img src="https://bloominghappy.studio/hc04_1.jpg" alt="편의점 도시락 나트륨, 한 끼에 하루 기준치 최대 86% — 덜 짜게 고르는 법 4가지" loading="lazy"><div class="t">편의점 도시락 나트륨, 한 끼에 하루 기준치 최대 86% — 덜 짜게 고르는 법 4가지</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_05_daily-protein/"><img src="https://bloominghappy.studio/hc05_1.jpg" alt="하루 단백질 권장량, 내 체중 × 0.91g — 2025 한국인 영양소 섭취기준으로 계산하기" loading="lazy"><div class="t">하루 단백질 권장량, 내 체중 × 0.91g — 2025 한국인 영양소 섭취기준으로 계산하기</div><div class="d">2026.12.21</div></a><a class="item" href="/news/health_06_no-added-sugar/"><img src="https://bloominghappy.studio/hc06_1.jpg" alt="&#x27;무가당&#x27; 주스, 당이 0일까? 무당·무가당·제로슈거 표시 차이" loading="lazy"><div class="t">&#x27;무가당&#x27; 주스, 당이 0일까? 무당·무가당·제로슈거 표시 차이</div><div class="d">2026.12.21</div></a></div>
 </article></main>
 <footer>© 2026 피어나는기쁨.STUDIO<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a></footer>
-</body>
+<script>(function(){if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href},true)})();</script></body>
 </html>
