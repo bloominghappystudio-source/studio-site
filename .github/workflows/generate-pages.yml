@@ -36,3 +36,7 @@ jobs:
           fi
           git commit -m "개별 페이지와 sitemap.xml 자동 생성"
           git push
+      - name: 새 주소 검색엔진에 알리기 (IndexNow · 네이버 · 빙)
+        run: |
+          sleep 60
+          python3 tools/indexnow.py
