@@ -25,18 +25,19 @@ CHARACTERS = [
     dict(slug="jjondeok", name="쫀떡 대소동", sub="Jjondeok", img="wpt_jj12",
          desc=["몰려오는 쫀떡을 막는 귀여운 액션 게임 '쫀떡 대소동'입니다.",
                "피어나는기쁨.STUDIO 섬 친구들이 펼치는 쫀득한 소동을 만나보세요."],
-         links=[("게임 플레이하기", "https://bloominghappy.itch.io/jjondeok")],
+         links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6824554933"),
+                ("설치 없이 바로 하기", "https://bloominghappy.itch.io/jjondeok")],
          keywords=["쫀떡", "jjondeok"]),
     dict(slug="tinofamille", name="티노네 방앗간", sub="Tinofamille", img="wpt_tn12",
          desc=["공룡 친구들이 꾸려 가는 힐링 떡집 '티노네 방앗간'입니다.",
                "인스타그램 2D 애니메이션과 게임으로 만나실 수 있습니다."],
-         links=[("인스타그램", "https://www.instagram.com/tinofamille_/")],
+         links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6836724430"),
+                ("인스타그램", "https://www.instagram.com/tinofamille_/")],
          keywords=["티노", "tino"]),
     dict(slug="badanyang", name="받아냥", sub="Badanyang", img="wpt_bn12",
          desc=["말하면 받아 적는 고양이 노트 '받아냥'입니다.",
-               "카카오 이모티콘 '받아냥의 하트 뿅뿅'과 굿즈로도 만나실 수 있습니다."],
-         links=[("카카오 이모티콘", "https://e.kakao.com/t/badanyangs-heart-ppeongppeong"),
-                ("굿즈 보러가기", "https://marpple.shop/kr/bloominghappy/products/11996178")],
+               "쿠키·라떼·쪼꼬·모찌 고양이 네 마리가 녹음을 받아 적고 일기를 꾸며 줍니다."],
+         links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6829224958")],
          keywords=["받아냥", "badanyang"]),
     dict(slug="myosungjae", name="묘성재", sub="Myosungjae", img="wpt_my12",
          desc=["웹툰으로 읽는 사주와 타로, '묘성재'입니다.",
@@ -46,12 +47,13 @@ CHARACTERS = [
     dict(slug="happyfit", name="해피핏", sub="HappyFit", img="wpt_pn12",
          desc=["피니와 함께하는 PT 회원관리 앱 '해피핏'입니다.",
                "회원 기록을 쉽고 따뜻하게 관리해 보세요."],
-         links=[("App Store에서 받기", "https://apps.apple.com/kr/app/id6759820610")],
+         links=[("해피핏 둘러보기", "https://bloominghappyfit.co.kr/start")],
          keywords=["해피핏", "피니", "happyfit", "pini"]),
     dict(slug="chorang", name="거북이 초초랑 랑랑 애니메이션", sub="Chorang & Happy", img="wpt_cr12",
          desc=["거북이 초초·랑랑의 '초랑이야기'와 버추얼 아티스트 Happy의 애니메이션입니다.",
                "피어나는기쁨.STUDIO가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
-         links=[], keywords=["초랑", "애니메이션", "anim", "chorang"]),
+         links=[("유튜브 「초랑이야기」", "https://www.youtube.com/@chorangstory")],
+         keywords=["초랑", "애니메이션", "anim", "chorang"]),
     dict(slug="hati-roji", name="스티커", sub="OGQ · LINE", img="wpt_hp12",
          desc=["섬 친구들 이모티콘 '스티커'입니다.",
                "네이버 OGQ 마켓과 LINE 스티커로 만나실 수 있습니다."],
@@ -123,7 +125,7 @@ def find_img(keyword):
 def abs_url(path):
     if not path:
         return ""
-    if path.startswith("http"):
+    if path.startswith(("http", "mailto:", "tel:")):
         return path
     return BASE + "/" + path.lstrip("./").lstrip("/")
 
@@ -137,6 +139,7 @@ def normalize_posts(raw):
         if not isinstance(p, dict):
             continue
         body = p.get("b") or p.get("body") or ""
+        raw_body = body
         media = re.findall(r"\[\[(.+?)\]\]", body)
         body = re.sub(r"\[\[.+?\]\]", "", body)
         body = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1 (\2)", body).strip()
@@ -152,7 +155,7 @@ def normalize_posts(raw):
             id=p.get("id", ""), title=p.get("t") or p.get("title") or "",
             category=p.get("c") or p.get("category") or "새소식", body=body,
             img=img, date=p.get("date") or date, media=media,
-            keywords=p.get("k") or [],
+            keywords=p.get("k") or [], raw=raw_body,
             url=p.get("url") or p.get("link") or p.get("u") or "",
             urlLabel=p.get("urlLabel") or ""))
     return [p for p in posts if p["id"] and p["title"]]
@@ -204,6 +207,37 @@ def page(path, title, desc, body, image="", kind="WebPage", date=""):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(doc, encoding="utf-8")
     return url
+
+
+def render_body(raw, title):
+    """본문을 순서대로 그림·영상·버튼·소제목과 함께 그립니다."""
+    out, n = [], 0
+    for part in re.split(r"(\[\[.+?\]\])", raw or ""):
+        m = re.fullmatch(r"\[\[(.+?)\]\]", part)
+        if m:
+            v = m.group(1).strip()
+            if v.startswith("btn:"):
+                label, _, href = v[4:].partition("|")
+                out.append(f'<p class="btns"><a class="btn" href="{esc(abs_url(href.strip()))}">{esc(label.strip())}</a></p>')
+            elif v.lower().endswith((".mp4", ".webm", ".mov")):
+                out.append(f'<video class="hero" controls playsinline preload="metadata" src="{esc(abs_url(v))}"></video>')
+            else:
+                n += 1
+                out.append(f'<img class="hero" loading="lazy" src="{esc(abs_url(v))}" alt="{esc(title)} 사진 {n}">')
+            continue
+        for para in re.split(r"\n\s*\n", part.strip()):
+            para = para.strip()
+            if not para:
+                continue
+            if para.startswith("■"):
+                head, _, rest = para.partition("\n")
+                out.append(f"<h2>{esc(head.lstrip('■ ').strip())}</h2>")
+                para = rest.strip()
+                if not para:
+                    continue
+            h = re.sub(r"(https?://[^\s<]+)", r'<a href="\1">\1</a>', esc(para)).replace("\n", "<br>")
+            out.append(f'<p class="body">{h}</p>')
+    return "\n".join(out)
 
 
 def cards(items):
@@ -287,23 +321,19 @@ def main():
         date = p["date"].replace(".", "-")
         text = p["body"].strip()
         desc = " ".join(text.split())[:150] or p["title"]
-        hero = (f'<img class="hero" src="{esc(abs_url(p["img"]))}" alt="{esc(p["title"])}">'
-                if p["img"] else "")
-        videos = "".join(f'<video class="hero" controls preload="metadata" src="{esc(abs_url(m))}"></video>'
-                         for m in p["media"] if m.lower().endswith((".mp4", ".webm", ".mov")))
         cta = ""
         if p["url"]:
             cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
                    f"{esc(p['urlLabel'] or '자세히 보기')}</a>")
+        content = render_body(p["raw"], p["title"])
         same = [i for i, q in zip(news_items, posts)
                 if q["category"] == p["category"] and q["id"] != p["id"]]
         others = (same + [i for i in news_items if i[0] != f"/news/{p['id']}/" and i not in same])[:6]
-        text_html = re.sub(r"(https?://[^\s<]+)", r'<a href="\1">\1</a>', esc(text))
         body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › {esc(p['category'])}</p>
 <p class="label">{esc(p['category'])}</p>
 <h1>{esc(p['title'])}</h1>
 <p class="date"><time datetime="{date}">{esc(p['date'])}</time></p>
-{hero}{videos}<p class="body">{text_html}</p>
+{content}
 <div class="btns">{cta}<a class="btn sub" href="/news/">새소식 목록</a></div>
 <h2>다른 새소식</h2>{cards(others)}"""
         urls.append((page(f"news/{p['id']}/", p["title"], desc, body,
