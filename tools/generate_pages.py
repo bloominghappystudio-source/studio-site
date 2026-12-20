@@ -52,7 +52,7 @@ CHARACTERS = [
     dict(slug="chorang", name="거북이 초초랑 랑랑 애니메이션", sub="Chorang & Happy", img="wpt_cr12",
          desc=["거북이 초초·랑랑의 '초랑이야기'와 버추얼 아티스트 Happy의 애니메이션입니다.",
                "피어나는기쁨.STUDIO가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
-         links=[("유튜브 「초랑이야기」", "https://www.youtube.com/@chorangstory")],
+         links=[("유튜브 「초랑이야기」", "https://youtu.be/69q-SIJFRCI")],
          keywords=["초랑", "애니메이션", "anim", "chorang"]),
     dict(slug="hati-roji", name="스티커", sub="OGQ · LINE", img="wpt_hp12",
          desc=["섬 친구들 이모티콘 '스티커'입니다.",
@@ -107,6 +107,11 @@ h2{font-size:22px;margin:42px 0 16px}
 .versions figure{margin:0;text-align:center}.versions img{border-radius:18px;margin:0 auto 12px}
 figcaption{color:#8a7a72;font-size:14px;margin-bottom:10px}
 footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-height:2}
+.ntab{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.ntab button{border:1px solid #e4dccf;background:#fff;color:#55504a;border-radius:999px;padding:8px 14px;font:600 14px Pretendard,sans-serif;cursor:pointer}
+.ntab button[aria-pressed="true"]{background:#2c2c2a;color:#fff;border-color:#2c2c2a}
+.blog li[hidden]{display:none}
+@media(max-width:560px){.ntab{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:14px -20px 4px;padding:0 20px 6px}.ntab::-webkit-scrollbar{display:none}.ntab button{white-space:nowrap;font-size:13.5px;padding:7px 12px}}
 .blog{list-style:none;margin:10px 0 0;padding:0}
 .blog li{border-bottom:1px solid #ece2d6}.blog li:last-child{border-bottom:0}
 .blog a{display:flex;gap:24px;align-items:center;padding:22px 2px}
@@ -212,7 +217,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date=""):
 {body}
 </article></main>
 <footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a></footer>
-</body>
+<script>(function(){{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href}},true)}})();</script></body>
 </html>
 """
     out = ROOT / path / "index.html"
@@ -263,10 +268,23 @@ def blog_list(posts):
     out = []
     for p in posts:
         image = f'<img src="{esc(abs_url(p["img"]))}" alt="{esc(p["title"])}" loading="lazy">' if p["img"] else ""
-        out.append(f'<li><a href="/news/{p["id"]}/"><div class="bt"><span class="bc">{esc(p["category"])}</span>'
+        out.append(f'<li data-k="{esc(" ".join(p.get("keywords") or []))}"><a href="/news/{p["id"]}/"><div class="bt"><span class="bc">{esc(p["category"])}</span>'
                    f'<h2>{esc(p["title"])}</h2><p>{esc(excerpt(p.get("raw") or p["body"]))}</p>'
                    f'<time>{esc(p["date"])}</time></div>{image}</a></li>')
     return '<ul class="blog">' + "".join(out) + "</ul>"
+
+
+NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
+             ("health", "피니의 건강상식"), ("tino", "티노네 방앗간"), ("jj", "쫀떡 대소동"), ("bn", "받아냥"), ("req", "작업 의뢰")]
+
+
+def news_tabs():
+    b = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if not k else "false"}">{n}</button>' for k, n in NEWS_TABS)
+    js = ("<script>(function(){var T=document.getElementById('ntab');T.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;"
+          "var k=b.dataset.k;T.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});"
+          "document.querySelectorAll('.blog li').forEach(function(li){li.hidden=k&&(' '+li.dataset.k+' ').indexOf(' '+k+' ')<0});});"
+          "var h=location.hash.slice(1);if(h){var t=T.querySelector('[data-k=\"'+h+'\"]');if(t)t.click();}})();</script>")
+    return f'<div class="ntab" id="ntab">{b}</div>' + js
 
 
 def cards(items):
@@ -358,13 +376,16 @@ def main():
         same = [i for i, q in zip(news_items, posts)
                 if q["category"] == p["category"] and q["id"] != p["id"]]
         others = (same + [i for i in news_items if i[0] != f"/news/{p['id']}/" and i not in same])[:6]
-        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › {esc(p['category'])}</p>
+        is_h = "health" in p["keywords"]
+        crumb_mid = '<a href="/health/">피니의 건강상식</a>' if is_h else '<a href="/news/">새소식</a>'
+        list_btn = '<a class="btn sub" href="/health/">건강상식 목록</a>' if is_h else '<a class="btn sub" href="/news/">새소식 목록</a>'
+        body = f"""<p class="crumb"><a href="/">홈</a> › {crumb_mid} › {esc(p['category'])}</p>
 <p class="label">{esc(p['category'])}</p>
 <h1>{esc(p['title'])}</h1>
 <p class="date"><time datetime="{date}">{esc(p['date'])}</time></p>
 {content}
-<div class="btns">{cta}<a class="btn sub" href="/news/">새소식 목록</a></div>
-<h2>다른 새소식</h2>{cards(others)}"""
+<div class="btns">{cta}{list_btn}</div>
+<h2>{"다른 건강상식" if is_h else "다른 새소식"}</h2>{cards(others)}"""
         urls.append((page(f"news/{p['id']}/", p["title"], desc, body,
                           p["img"], "Article", date), date, "0.7"))
 
@@ -377,13 +398,15 @@ def main():
          "Characters", "캐릭터", char_items),
         ("news/", "새소식", "피어나는기쁨.STUDIO의 새로운 소식을 전해 드립니다.",
          "News", "새소식", news_items),
+        ("health/", "피니의 건강상식", "해피핏 피니가 한 장씩 정리한 식단·영양·운동 건강상식. 숫자는 식약처·질병관리청·영양소 섭취기준 원문으로 확인했어요.",
+         "Health", "피니의 건강상식", [i for i, q in zip(news_items, posts) if "health" in q["keywords"]]),
     ]
     for path, title, desc, label, crumb, items in listings:
         body = f"""<p class="crumb"><a href="/">홈</a> › {crumb}</p>
 <p class="label">{label}</p>
 <h1>{title}</h1>
 <p class="body">{esc(desc)}</p>
-{blog_list(posts) if path == "news/" else cards(items)}"""
+{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else cards(items)}"""
         urls.append((page(path, title, desc, body, items[0][1] if items else ""), latest, "0.9"))
 
     # sitemap.xml
