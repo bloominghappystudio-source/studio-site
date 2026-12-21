@@ -190,6 +190,8 @@ def page(path, title, desc, body, image="", kind="WebPage", date=""):
     doc = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M8G7DWZX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{esc(title)} | {SITE}</title>
@@ -278,7 +280,7 @@ HF_LINKS = ('<div class="btns"><a class="btn" href="https://bloominghappyfit.co.
             '<a class="btn sub" href="/health/">피니의 건강상식 보기</a></div>')
 
 
-NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
+NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("happy", "해피"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
              ("health", "피니의 건강상식"), ("tino", "티노네 방앗간"), ("jj", "쫀떡 대소동"), ("bn", "받아냥"), ("req", "작업 의뢰")]
 
 
