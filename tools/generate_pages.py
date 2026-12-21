@@ -26,7 +26,7 @@ CHARACTERS = [
          desc=["몰려오는 쫀떡을 막는 귀여운 액션 게임 '쫀떡 대소동'입니다.",
                "피어나는기쁨.STUDIO 섬 친구들이 펼치는 쫀득한 소동을 만나보세요."],
          links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6824554933"),
-                ("설치 없이 바로 하기", "https://bloominghappy.itch.io/jjondeok")],
+                ("설치 없이 바로 하기", "https://playgama.ai/play/54vludtvflzfkv")],
          keywords=["쫀떡", "jjondeok"]),
     dict(slug="tinofamille", name="티노네 방앗간", sub="Tinofamille", img="wpt_tn12",
          desc=["공룡 친구들이 꾸려 가는 힐링 떡집 '티노네 방앗간'입니다.",
