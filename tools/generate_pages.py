@@ -54,10 +54,10 @@ CHARACTERS = [
                "피어나는기쁨.STUDIO가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
          links=[("유튜브 「초랑이야기」", "https://youtu.be/69q-SIJFRCI")],
          keywords=["초랑", "애니메이션", "anim", "chorang"]),
-    dict(slug="hati-roji", name="스티커", sub="OGQ · LINE", img="wpt_hp12",
+    dict(slug="hati-roji", name="스티커", sub="OGQ", img="wpt_hp12",
          desc=["섬 친구들 이모티콘 '스티커'입니다.",
-               "네이버 OGQ 마켓과 LINE 스티커로 만나실 수 있습니다."],
-         links=[("LINE 스티커 보러가기", "https://store.line.me/stickershop/product/34291709/ko")],
+               "네이버 OGQ 마켓에서 만나실 수 있습니다."],
+         links=[("OGQ 스티커 보러가기", "https://ogqmarket.naver.com/creators/bloomhappy_studio")],
          keywords=["스티커", "하티", "로지", "sticker", "hati", "ogq"]),
 ]
 
