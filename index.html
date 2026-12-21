@@ -656,6 +656,7 @@ const IC={"news": "<path d=\"M4 10v4h3l7 4V6L7 10H4z\"/><path d=\"M17.5 9.5a3.5 
   else{(p.img||[]).forEach(id=>{const im=document.createElement('img');im.src=src(id);im.alt='';NP.append(im)});const bd=document.createElement('div');bd.className='bd';bd.textContent=B;NP.append(bd)}
   if(me){const r=document.createElement('div');r.className='nrow';const e=document.createElement('button');e.type='button';e.textContent='고치기';e.onclick=()=>form(p);
    const x=document.createElement('button');x.type='button';x.textContent='지우기';let sure=false;x.onclick=async()=>{if(!sure){sure=true;x.textContent='한 번 더 누르면 지워져요';return}try{await db.doc('posts/'+p.id).delete();list()}catch(_){x.textContent='지우지 못했어요'}};r.append(e,x);NP.append(r)}
+  {const ims=[...NP.querySelectorAll('img')];ims.forEach((im,i)=>{im.style.scrollMarginTop='76px';if(i<ims.length-1){im.style.cursor='pointer';im.onclick=()=>ims[i+1].scrollIntoView({behavior:'smooth',block:'start'})}})}
   document.getElementById('nmain').scrollTop=0}
  function form(p){view='form';document.getElementById('nb').hidden=false;editId=p?p.id:null;NT.textContent=p?'소식 고치기':'새 소식';NLV.hidden=true;NP.hidden=true;NF.hidden=false;NW.hidden=true;
   fc.value=p?p.c:(cat==='전체'?'공지 · 출시 소식':cat);document.getElementById('ft').value=p?p.t:'';document.getElementById('fb').value=p?p.b:'';document.getElementById('fi').value='';document.getElementById('fil').textContent=p&&p.img&&p.img.length?'사진 '+p.img.length+'장 (바꾸려면 누르기)':'사진 고르기';document.getElementById('fm').textContent='';document.getElementById('nmain').scrollTop=0}
