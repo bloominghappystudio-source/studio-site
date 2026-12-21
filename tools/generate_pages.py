@@ -274,6 +274,10 @@ def blog_list(posts):
     return '<ul class="blog">' + "".join(out) + "</ul>"
 
 
+HF_LINKS = ('<div class="btns"><a class="btn" href="https://bloominghappyfit.co.kr/start">해피핏 둘러보기</a>'
+            '<a class="btn sub" href="/health/">피니의 건강상식 보기</a></div>')
+
+
 NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
              ("health", "피니의 건강상식"), ("tino", "티노네 방앗간"), ("jj", "쫀떡 대소동"), ("bn", "받아냥"), ("req", "작업 의뢰")]
 
@@ -398,6 +402,8 @@ def main():
          "Characters", "캐릭터", char_items),
         ("news/", "새소식", "피어나는기쁨.STUDIO의 새로운 소식을 전해 드립니다.",
          "News", "새소식", news_items),
+        ("happyfit/", "해피핏", "트레이너를 위한 PT 회원관리, 해피핏 소식을 모았어요. 회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.",
+         "Happy_fit", "해피핏", [i for i, q in zip(news_items, posts) if "fit" in q["keywords"]]),
         ("health/", "피니의 건강상식", "해피핏 피니가 한 장씩 정리한 식단·영양·운동 건강상식. 숫자는 식약처·질병관리청·영양소 섭취기준 원문으로 확인했어요.",
          "Health", "피니의 건강상식", [i for i, q in zip(news_items, posts) if "health" in q["keywords"]]),
     ]
@@ -406,7 +412,7 @@ def main():
 <p class="label">{label}</p>
 <h1>{title}</h1>
 <p class="body">{esc(desc)}</p>
-{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else cards(items)}"""
+{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else (HF_LINKS + blog_list([q for q in posts if "fit" in q["keywords"]])) if path == "happyfit/" else cards(items)}"""
         urls.append((page(path, title, desc, body, items[0][1] if items else ""), latest, "0.9"))
 
     # sitemap.xml
