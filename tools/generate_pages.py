@@ -217,7 +217,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date=""):
 {body}
 </article></main>
 <footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a></footer>
-<script>(function(){{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href}},true)}})();</script></body>
+<script>(function(){{var a=[].slice.call(document.querySelectorAll('img.hero'));a.forEach(function(im,i){{im.style.scrollMarginTop='16px';if(i<a.length-1){{im.style.cursor='pointer';im.addEventListener('click',function(){{a[i+1].scrollIntoView({{behavior:'smooth',block:'start'}})}})}}}})}})();</script><script>(function(){{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href}},true)}})();</script></body>
 </html>
 """
     out = ROOT / path / "index.html"
