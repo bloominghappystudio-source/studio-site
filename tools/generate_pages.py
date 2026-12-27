@@ -289,7 +289,7 @@ HF_LINKS = ('<div class="btns"><a class="btn" href="https://bloominghappyfit.co.
             '<a class="btn sub" href="/health/">피니의 건강상식 보기</a></div>')
 
 
-NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("tale", "한복 고양이 전래동화"), ("happy", "해피"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
+NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("tale", "다시 쓰는 전래동화"), ("happy", "해피"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
              ("health", "피니의 건강상식"), ("tino", "티노네 방앗간"), ("jj", "쫀떡 대소동"), ("bn", "받아냥"), ("req", "작업 의뢰")]
 
 
