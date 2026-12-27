@@ -289,7 +289,7 @@ HF_LINKS = ('<div class="btns"><a class="btn" href="https://bloominghappyfit.co.
             '<a class="btn sub" href="/health/">피니의 건강상식 보기</a></div>')
 
 
-NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("happy", "해피"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
+NEWS_TABS = [("", "전체"), ("anim", "초랑이야기"), ("tale", "한복 고양이 전래동화"), ("happy", "해피"), ("sticker", "스티커"), ("myo", "묘성재"), ("fit", "해피핏"),
              ("health", "피니의 건강상식"), ("tino", "티노네 방앗간"), ("jj", "쫀떡 대소동"), ("bn", "받아냥"), ("req", "작업 의뢰")]
 
 
@@ -297,8 +297,10 @@ def news_tabs():
     b = "".join(f'<button type="button" data-k="{k}" aria-pressed="{"true" if not k else "false"}">{n}</button>' for k, n in NEWS_TABS)
     js = ("<script>(function(){var T=document.getElementById('ntab');T.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;"
           "var k=b.dataset.k;T.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});"
-          "document.querySelectorAll('.blog li').forEach(function(li){li.hidden=k&&(' '+li.dataset.k+' ').indexOf(' '+k+' ')<0});});"
-          "var h=location.hash.slice(1);if(h){var t=T.querySelector('[data-k=\"'+h+'\"]');if(t)t.click();}})();</script>")
+          "var n=0;document.querySelectorAll('.blog li').forEach(function(li){li.hidden=k&&(' '+li.dataset.k+' ').indexOf(' '+k+' ')<0;if(!li.hidden)n++});"
+          "var m=document.getElementById('nomsg');if(!m){m=document.createElement('p');m.id='nomsg';m.className='body';T.after(m)}"
+          "m.hidden=n>0;m.textContent=k==='tale'?'첫 이야기 「흥부와 놀부」가 곧 올라와요':'아직 올린 소식이 없어요';});"
+          "document.addEventListener('DOMContentLoaded',function(){var h=location.hash.slice(1);if(h){var t=T.querySelector('[data-k=\"'+h+'\"]');if(t)t.click();}});})();</script>")
     return f'<div class="ntab" id="ntab">{b}</div>' + js
 
 
