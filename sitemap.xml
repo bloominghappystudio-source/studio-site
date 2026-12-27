@@ -7,6 +7,41 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://bloominghappy.studio/wallpaper/myosungjae-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/wallpaper/badanyang-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/wallpaper/jjondeok-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/wallpaper/chorang-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/wallpaper/tinofamille-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/wallpaper/happyfit-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/wallpaper/happy-2027-new-year/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bloominghappy.studio/wallpaper/myosungjae-christmas/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -75,6 +110,12 @@
     <loc>https://bloominghappy.studio/characters/hati-roji/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/news/p1227wall/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1227_sticker/</loc>
