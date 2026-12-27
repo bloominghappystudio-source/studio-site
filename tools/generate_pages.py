@@ -62,14 +62,22 @@ CHARACTERS = [
 ]
 
 WALLPAPERS = [
-    dict(slug="myosungjae-christmas", code="my", title="묘성재의 크리스마스", character="myosungjae"),
-    dict(slug="badanyang-christmas", code="bn", title="받아냥의 크리스마스", character="badanyang"),
-    dict(slug="jjondeok-christmas", code="jj", title="쫀떡 대소동 크리스마스", character="jjondeok"),
-    dict(slug="chorang-christmas", code="cr", title="거북이 초초랑랑 크리스마스", character="chorang"),
-    dict(slug="tinofamille-christmas", code="tn", title="티노네 크리스마스", character="tinofamille"),
-    dict(slug="happyfit-christmas", code="pn", title="해피핏 크리스마스", character="happyfit"),
-    dict(slug="happy-christmas", code="hp", title="해피 크리스마스", character="hati-roji"),
+    dict(slug="myosungjae-2027-new-year", code="my", mm="01", title="묘성재 2027 새해 배경화면", character="myosungjae"),
+    dict(slug="badanyang-2027-new-year", code="bn", mm="01", title="받아냥 2027 새해 배경화면", character="badanyang"),
+    dict(slug="jjondeok-2027-new-year", code="jj", mm="01", title="쫀떡 대소동 2027 새해 배경화면", character="jjondeok"),
+    dict(slug="chorang-2027-new-year", code="cr", mm="01", title="거북이 초초랑랑 2027 새해 배경화면", character="chorang"),
+    dict(slug="tinofamille-2027-new-year", code="tn", mm="01", title="티노네 방앗간 2027 새해 배경화면", character="tinofamille"),
+    dict(slug="happyfit-2027-new-year", code="pn", mm="01", title="피니 2027 새해 배경화면", character="happyfit"),
+    dict(slug="happy-2027-new-year", code="hp", mm="01", title="해피 2027 새해 배경화면", character="hati-roji"),
+    dict(slug="myosungjae-christmas", code="my", mm="12", title="묘성재의 크리스마스", character="myosungjae"),
+    dict(slug="badanyang-christmas", code="bn", mm="12", title="받아냥의 크리스마스", character="badanyang"),
+    dict(slug="jjondeok-christmas", code="jj", mm="12", title="쫀떡 대소동 크리스마스", character="jjondeok"),
+    dict(slug="chorang-christmas", code="cr", mm="12", title="거북이 초초랑랑 크리스마스", character="chorang"),
+    dict(slug="tinofamille-christmas", code="tn", mm="12", title="티노네 크리스마스", character="tinofamille"),
+    dict(slug="happyfit-christmas", code="pn", mm="12", title="해피핏 크리스마스", character="happyfit"),
+    dict(slug="happy-christmas", code="hp", mm="12", title="해피 크리스마스", character="hati-roji"),
 ]
+MONTH = {"12": ("12월", "December"), "01": ("2027년 1월", "January")}
 
 CSS = """
 *{box-sizing:border-box}body{margin:0;font-family:'Nanum Myeongjo',serif;color:#3a3230;
@@ -104,6 +112,7 @@ h2{font-size:22px;margin:42px 0 16px}
 .item .t{padding:12px 14px;font-size:15px;line-height:1.5}
 .item .d{padding:0 14px 14px;font-size:13px;color:#9a8a80}
 .versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:8px 0}
+.versions .btn{display:inline-block;margin:4px 2px;padding:10px 16px;font-size:14px}
 .versions figure{margin:0;text-align:center}.versions img{border-radius:18px;margin:0 auto 12px}
 figcaption{color:#8a7a72;font-size:14px;margin-bottom:10px}
 footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-height:2}
@@ -314,25 +323,29 @@ def main():
     # 배경화면 개별 페이지
     wp_items = []
     for w in WALLPAPERS:
-        files = sorted(p.name for p in ROOT.glob(f"wpt_{w['code']}12*.jpg"))
+        files = sorted(p.name for p in ROOT.glob(f"wpt_{w['code']}{w['mm']}*.jpg"))
         w["files"] = files
         w["image"] = files[0] if files else ""
-        wp_items.append((f"/wallpaper/{w['slug']}/", w["image"], w["title"], "12월 배경화면"))
+        wp_items.append((f"/wallpaper/{w['slug']}/", w["image"], w["title"], MONTH[w["mm"]][0] + " 배경화면"))
     for w in WALLPAPERS:
         char = char_by_slug.get(w["character"], {})
-        desc = (f"피어나는기쁨.STUDIO 12월 배경화면 '{w['title']}'입니다. "
+        mon, mon_en = MONTH[w["mm"]]
+        desc = (f"피어나는기쁨.STUDIO {mon} 배경화면 '{w['title']}'입니다. "
                 "휴대폰 배경화면으로 무료로 내려받아 사용하실 수 있습니다.")
         versions = ""
         for f in w["files"]:
-            ver = "ver. B" if f.endswith("b.jpg") else "ver. A"
-            versions += (f'<figure><img src="/{f}" alt="{esc(w["title"])} {ver}">'
+            wid = f[4:-4]
+            last = wid[-1]
+            ver = "ver. " + (last.upper() if last.isalpha() else "A")
+            versions += (f'<figure><img src="/{f}" alt="{esc(w["title"])} {ver}" loading="lazy">'
                          f"<figcaption>{ver}</figcaption>"
-                         f'<a class="btn" href="/{f}" download>내려받기</a></figure>')
+                         f'<a class="btn" href="/{wid}_iphone.jpg" download>아이폰용 받기</a> '
+                         f'<a class="btn sub" href="/{wid}_galaxy.jpg" download>갤럭시용 받기</a></figure>')
         others = [i for i in wp_items if i[0] != f"/wallpaper/{w['slug']}/"]
         body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/wallpaper/">배경화면</a> › {esc(w['title'])}</p>
-<p class="label">Wallpaper · December</p>
+<p class="label">Wallpaper · {mon_en}</p>
 <h1>{esc(w['title'])}</h1>
-<p class="date">12월 배경화면</p>
+<p class="date">{mon} 배경화면</p>
 <p class="body">{esc(desc)}</p>
 <div class="versions">{versions}</div>
 <div class="btns"><a class="btn sub" href="/characters/{w['character']}/">{esc(char.get('name', ''))} 캐릭터 보기</a>
