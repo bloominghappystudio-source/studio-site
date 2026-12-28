@@ -137,6 +137,65 @@ footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-h
 """
 
 
+# 이름을 몰라도 키워드로 찾아올 수 있게, 캐릭터 페이지마다 검색어·설명·자주 묻는 질문을 넣습니다.
+HUB = {
+    "badanyang": dict(st="녹음 텍스트 변환 앱 받아냥, 강의 녹음·회의록 어플", h1="녹음 텍스트 변환 앱, 받아냥",
+        text=["강의나 회의를 녹음하면 글로 받아 적어 주는 앱이에요. 음성 메모나 영상 파일도 글로 바꿀 수 있어요.",
+              "고양이 쿠키·라떼·쪼꼬·모찌가 받아 적고, 노트와 일기도 같이 꾸며요."],
+        faq=[("이미 녹음해 둔 파일도 글로 바뀌나요?", "네. 음성 메모, 녹음 파일, 영상 파일을 불러올 수 있어요. 500MB, 1시간까지 돼요."),
+             ("무료로 쓸 수 있나요?", "받아쓰기는 매일 무료 시간이 있어요. 더 길게 쓰거나 AI 정리를 쓰려면 받아냥 플러스가 필요해요."),
+             ("영어 녹음도 되나요?", "말하는 언어와 번역할 언어를 고르면 원문과 번역을 같이 적어 줘요.")]),
+    "tinofamille": dict(st="방치형 힐링 게임 티노네 방앗간, 공룡 떡집 키우기", h1="방치형 힐링 게임, 티노네 방앗간",
+        text=["공룡 셋이 떡집을 하는 모바일 게임이에요. 재료만 채워 두면 꺼 둔 동안에도 떡을 쪄서 팔아요.",
+              "손님 도감을 모으고, 가게를 꾸미고, 퍼즐 미니게임도 할 수 있어요."],
+        faq=[("계속 켜 둬야 하나요?", "아니에요. 재료가 있으면 꺼 둔 동안에도 떡이 만들어져요. 재료가 떨어지면 멈춰요."),
+             ("미니게임도 있나요?", "세 개씩 맞추는 떡팡팡, 떡을 합치는 떡 키우기, 바구니로 받는 떡쏙쏙이 있어요."),
+             ("어디서 받나요?", "아이폰 앱스토어에서 「티노네 방앗간」을 검색하면 나와요.")]),
+    "jjondeok": dict(st="귀여운 액션 게임 쫀떡 대소동, 한 손으로 하는 캐릭터 게임", h1="귀여운 액션 게임, 쫀떡 대소동",
+        text=["몰려오는 쫀떡을 한 손가락으로 막는 액션 게임이에요. 한 판이 1분 정도라 짧게 하기 좋아요.",
+              "우우와 이이 옷 입히기, 쫀떡 도감, 쌓기와 퍼즐이 있는 놀이터도 있어요."],
+        faq=[("조작이 어렵나요?", "화면을 누르고 끌면 움직이고, 공격은 저절로 해요."),
+             ("설치하지 않고 해 볼 수 있나요?", "웹에서 바로 할 수 있어요. 아이폰은 앱스토어에서 받을 수 있어요."),
+             ("난이도를 고를 수 있나요?", "쉬움, 보통, 어려움, 지옥 네 가지예요.")]),
+    "myosungjae": dict(st="2027년 운세·사주·타로 웹툰으로 보기, 묘성재", h1="웹툰으로 보는 사주와 타로, 묘성재",
+        text=["2027년 신년운세, 연애운, 재물운을 웹툰처럼 한 장씩 읽는 사주·타로예요.",
+              "태어난 날짜로 사주를 계산해서, 띠별 운세와 달리 사람마다 다르게 나와요."],
+        faq=[("무료로 볼 수 있나요?", "처음 몇 장은 무료로 볼 수 있어요."),
+             ("띠별 운세와 뭐가 달라요?", "띠별 운세는 같은 띠면 내용이 같아요. 묘성재는 태어난 날짜로 계산해요."),
+             ("풀이는 누가 쓰나요?", "사주 계산 결과로 AI가 써요. 재미로, 참고만 해 주세요.")]),
+    "happyfit": dict(st="PT 회원관리 프로그램 해피핏, 수업일지·일정·체형분석", h1="PT 회원관리, 해피핏",
+        text=["트레이너가 수업일지, 수업 일정, 회원 식단, 체형분석을 한곳에서 기록하는 PT 회원관리예요.",
+              "회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요."],
+        faq=[("수업일지는 어떻게 보내나요?", "수업 중에 체크한 운동이 일지로 바뀌고, 카톡이나 문자로 보낼 수 있어요."),
+             ("매주 오는 회원 일정도 매번 적어야 하나요?", "요일을 고르면 반복 일정이 한 번에 들어가요."),
+             ("체형 평가도 기록되나요?", "정면·옆면·뒷면 사진과 오버헤드 스쿼트 같은 동적 평가를 남길 수 있어요.")]),
+    "chorang": dict(st="거북이 애니메이션 초랑이야기, 귀여운 커플 숏폼 초초랑랑", h1="거북이 애니메이션, 초초랑랑",
+        text=["초록 거북이 초초와 노란 거북이 랑랑이 나오는 짧은 애니메이션이에요.",
+              "섬에서 친구가 되는 「초랑이야기」와 10초 남짓한 커플 영상을 볼 수 있어요. 한국어와 영어 자막이 같이 나와요."],
+        faq=[("어디서 볼 수 있나요?", "유튜브에서 시즌1 여섯 편을 한 번에 이어서 볼 수 있어요."),
+             ("스티커도 있나요?", "네이버 OGQ마켓에 초초랑랑 스티커가 있어요.")]),
+    "hati-roji": dict(st="블로그 스티커 추천, 네이버 OGQ 움직이는 캐릭터 스티커", h1="블로그 스티커, 네이버 OGQ",
+        text=["네이버 블로그와 카페 글, 댓글에 붙이는 캐릭터 스티커예요. 움직이는 세트와 안 움직이는 세트가 따로 있어요.",
+              "후기, 이웃 인사, 계절 인사처럼 글에 맞는 문구 스티커를 골라 보세요."],
+        faq=[("어디서 사나요?", "네이버 OGQ마켓에서 「피어나는기쁨」 스티커를 볼 수 있어요."),
+             ("어디에 쓸 수 있나요?", "네이버 블로그, 카페 글과 댓글에 붙일 수 있어요.")]),
+}
+
+# 새소식을 주제로 묶은 키워드 페이지 (news/topic-…)
+TOPICS = [
+    dict(slug="topic-character", k="req", name="캐릭터·이모티콘 제작", st="캐릭터 제작·이모티콘 제작 의뢰, 과정과 사례 모음",
+         text="가게 캐릭터, 회사 마스코트, 움직이는 이모티콘을 어떤 순서로 만드는지 실제 작업으로 보여 드려요. 이모티콘은 네이버 OGQ마켓용으로 만들어요.",
+         links=[("캐릭터 제작 문의", "https://kmong.com/gig/938041"), ("이모티콘 제작 문의", "https://kmong.com/gig/828418"),
+                ("애니메이션·광고 영상 문의", "https://kmong.com/gig/916800")]),
+    dict(slug="topic-folktale", k="tale", name="전래동화 애니메이션", st="한국 전래동화 애니메이션, 한복 고양이가 들려주는 옛이야기",
+         text="흥부와 놀부, 콩쥐팥쥐 같은 한국 전래동화를 한복 입은 고양이들이 들려주는 애니메이션이에요. 그림과 목소리는 AI로 만들었어요.",
+         links=[("유튜브에서 보기", "https://www.youtube.com/@bloomhappy.studio")]),
+    dict(slug="topic-lookbook", k="happy", name="해피 겨울코디·노래", st="여자 겨울코디 룩북과 노래, 버추얼 가수 해피",
+         text="숏패딩, 롱스커트, 니트로 맞춘 겨울코디와 버추얼 가수 해피의 노래를 모았어요. 해피는 AI로 만든 버추얼 가수예요.",
+         links=[("해피 인스타그램", "https://www.instagram.com/bloomhappy.studio_happy")]),
+]
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -178,7 +237,7 @@ def normalize_posts(raw):
             ts = at / 1000 if at > 1e12 else at
             date = datetime.fromtimestamp(ts, timezone(timedelta(hours=9))).strftime("%Y.%m.%d")
         posts.append(dict(
-            id=p.get("id", ""), title=p.get("t") or p.get("title") or "",
+            id=p.get("id", ""), title=p.get("t") or p.get("title") or "", st=p.get("st") or "",
             category=p.get("c") or p.get("category") or "새소식", body=body,
             img=img, date=p.get("date") or date, media=media,
             keywords=p.get("k") or [], raw=raw_body,
@@ -187,15 +246,24 @@ def normalize_posts(raw):
     return [p for p in posts if p["id"] and p["title"]]
 
 
-def page(path, title, desc, body, image="", kind="WebPage", date=""):
+def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crumbs=()):
     url = f"{BASE}/{path}"
     ld = {"@context": "https://schema.org", "@type": kind, "name": title,
           "description": desc, "url": url,
           "publisher": {"@type": "Organization", "name": SITE, "url": BASE + "/"}}
     if image:
         ld["image"] = abs_url(image)
+    if kind == "Article":
+        ld["headline"] = title
+        ld["inLanguage"] = "ko"
+        ld["mainEntityOfPage"] = url
+        ld["author"] = {"@type": "Organization", "name": SITE, "url": BASE + "/"}
     if date:
-        ld["datePublished"] = date
+        ld["datePublished"] = ld["dateModified"] = date
+    if crumbs:
+        ld = [ld, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": n, "name": a, "item": BASE + b}
+            for n, (a, b) in enumerate(crumbs, 1)]}]
     doc = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -203,12 +271,12 @@ def page(path, title, desc, body, image="", kind="WebPage", date=""):
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(title)} | {SITE}</title>
+<title>{esc(st or title)} | 피어나는기쁨</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE}">
-<meta property="og:title" content="{esc(title)} | {SITE}">
+<meta property="og:title" content="{esc(st or title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{esc(abs_url(image))}">
@@ -239,7 +307,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date=""):
 
 def render_body(raw, title):
     """본문을 순서대로 그림·영상·버튼·소제목과 함께 그립니다."""
-    out, n = [], 0
+    out, n, sec = [], 0, ""
     for part in re.split(r"(\[\[.+?\]\])", raw or ""):
         m = re.fullmatch(r"\[\[(.+?)\]\]", part)
         if m:
@@ -251,7 +319,7 @@ def render_body(raw, title):
                 out.append(f'<video class="hero" controls playsinline preload="metadata" src="{esc(abs_url(v))}"></video>')
             else:
                 n += 1
-                out.append(f'<img class="hero" loading="lazy" src="{esc(abs_url(v))}" alt="{esc(title)} 사진 {n}">')
+                out.append(f'<img class="hero" loading="lazy" src="{esc(abs_url(v))}" alt="{esc((sec + ', ' if sec else '') + title)}">')
             continue
         for para in re.split(r"\n\s*\n", part.strip()):
             para = para.strip()
@@ -259,7 +327,8 @@ def render_body(raw, title):
                 continue
             if para.startswith("■"):
                 head, _, rest = para.partition("\n")
-                out.append(f"<h2>{esc(head.lstrip('■ ').strip())}</h2>")
+                sec = head.lstrip('■ ').strip()
+                out.append(f"<h2>{esc(sec)}</h2>")
                 para = rest.strip()
                 if not para:
                     continue
@@ -359,36 +428,41 @@ def main():
     # 캐릭터 개별 페이지
     char_items = [(f"/characters/{c['slug']}/", c["image"], c["name"], c["sub"]) for c in CHARACTERS]
     for c in CHARACTERS:
-        desc = " ".join(c["desc"])
+        hub = HUB[c["slug"]]
+        desc = " ".join(hub["text"])
         btns = "".join(f'<a class="btn" href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a>'
                        for t, u in c["links"])
         related = [p for p in posts if any(
-            k in p["title"] + p["category"] + " ".join(p["keywords"]) for k in c["keywords"])][:4]
+            k in p["title"] + p["category"] + " ".join(p["keywords"]) for k in c["keywords"])][:16]
         rel = ""
         if related:
-            rel = "<h2>관련 새소식</h2>" + cards(
+            rel = f"<h2>{esc(c['name'])} 글 모아 보기</h2>" + cards(
                 [(f"/news/{p['id']}/", p["img"], p["title"], p["date"]) for p in related])
         wps = [i for i, w in zip(wp_items, WALLPAPERS) if w["character"] == c["slug"]]
         wp_html = ("<h2>배경화면</h2>" + cards(wps)) if wps else ""
         others = [i for i in char_items if i[0] != f"/characters/{c['slug']}/"]
-        hero = f'<img class="hero" src="/{c["image"]}" alt="{esc(c["name"])}">' if c["image"] else ""
-        paras = "".join(f'<p class="body">{esc(d)}</p>' for d in c["desc"])
+        hero = f'<img class="hero" src="/{c["image"]}" alt="{esc(hub["h1"])}">' if c["image"] else ""
+        paras = "".join(f'<p class="body">{esc(d)}</p>' for d in hub["text"])
+        faq = "<h2>자주 묻는 질문</h2>" + "".join(
+            f'<p class="body"><b>{esc(q)}</b><br>{esc(a)}</p>' for q, a in hub["faq"])
         body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/characters/">캐릭터</a> › {esc(c['name'])}</p>
 <p class="label">Character · {esc(c['sub'])}</p>
-<h1>{esc(c['name'])}</h1>
+<h1>{esc(hub['h1'])}</h1>
 {hero}{paras}
 <div class="btns">{btns}<a class="btn sub" href="/characters/">다른 캐릭터 보기</a></div>
-{wp_html}{rel}
+{faq}{rel}{wp_html}
 <h2>섬 친구들</h2>{cards(others)}"""
         urls.append((page(f"characters/{c['slug']}/", c["name"], desc, body,
-                          c["image"], "CreativeWork"), "", "0.8"))
+                          c["image"], "CreativeWork", st=hub["st"],
+                          crumbs=[("홈", "/"), ("캐릭터", "/characters/"), (c["name"], f"/characters/{c['slug']}/")]),
+                     "", "0.9"))
 
     # 새소식 개별 페이지
     news_items = [(f"/news/{p['id']}/", p["img"], p["title"], p["date"]) for p in posts]
     for p in posts:
         date = p["date"].replace(".", "-")
         text = p["body"].strip()
-        desc = " ".join(text.split())[:150] or p["title"]
+        desc = excerpt(p["raw"], 150) or p["title"]
         cta = ""
         if p["url"]:
             cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
@@ -408,7 +482,22 @@ def main():
 <div class="btns">{cta}{list_btn}</div>
 <h2>{"다른 건강상식" if is_h else "다른 새소식"}</h2>{cards(others)}"""
         urls.append((page(f"news/{p['id']}/", p["title"], desc, body,
-                          p["img"], "Article", date), date, "0.7"))
+                          p["img"], "Article", date, p["st"],
+                          [("홈", "/"), ("피니의 건강상식", "/health/") if is_h else ("새소식", "/news/"),
+                           (p["title"], f"/news/{p['id']}/")]), date, "0.7"))
+
+    # 주제별 키워드 페이지
+    for t in TOPICS:
+        its = [q for q in posts if t["k"] in q["keywords"]]
+        btns = "".join(f'<a class="btn" href="{esc(u)}">{esc(n)}</a>' for n, u in t["links"])
+        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/">새소식</a> › {esc(t['name'])}</p>
+<h1>{esc(t['name'])}</h1>
+<p class="body">{esc(t['text'])}</p>
+<div class="btns">{btns}</div>
+{blog_list(its)}"""
+        path = f"news/{t['slug']}/"
+        urls.append((page(path, t["name"], t["text"], body, its[0]["img"] if its else "", "CollectionPage",
+                          st=t["st"], crumbs=[("홈", "/"), ("새소식", "/news/"), (t["name"], "/" + path)]), "", "0.9"))
 
     # 목록 페이지
     latest = max((p["date"].replace(".", "-") for p in posts), default="")
