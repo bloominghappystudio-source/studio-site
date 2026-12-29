@@ -97,6 +97,7 @@ box-shadow:0 18px 40px rgba(90,130,160,.18)}
 .crumb{font-size:14px;color:#8a7a72;margin-bottom:14px}.crumb a:hover{text-decoration:underline}
 .label{font-family:Jost,sans-serif;letter-spacing:.22em;font-size:12px;color:#c98a5a;
 text-transform:uppercase;margin:0 0 8px}
+h1,h2{word-break:keep-all}
 h1{font-size:34px;line-height:1.35;margin:0 0 10px}
 .date{color:#9a8a80;font-size:15px;margin:0 0 22px}
 .hero{border-radius:20px;margin:0 auto 26px;max-height:560px;width:auto;object-fit:contain}
