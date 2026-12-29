@@ -34,7 +34,7 @@ CHARACTERS = [
          desc=["공룡 친구들이 꾸려 가는 힐링 떡집 '티노네 방앗간'입니다.",
                "인스타그램 2D 애니메이션과 게임으로 만나실 수 있습니다."],
          links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6836724430"),
-                ("인스타그램", "https://www.instagram.com/tinofamille_/")],
+                ("Instagram", "https://www.instagram.com/tinofamille_/")],
          keywords=["티노", "tino"]),
     dict(slug="badanyang", name="받아냥", sub="Badanyang", img="wpt_bn12",
          desc=["말하면 받아 적는 고양이 노트 '받아냥'입니다.",
@@ -101,7 +101,7 @@ h1{font-size:34px;line-height:1.35;margin:0 0 10px}
 .date{color:#9a8a80;font-size:15px;margin:0 0 22px}
 .hero{border-radius:20px;margin:0 auto 26px;max-height:560px;width:auto;object-fit:contain}
 video.hero{width:100%}
-p.body{font-size:17px;line-height:1.9;margin:0 0 16px;white-space:pre-line}
+p.body{font-size:17px;line-height:1.9;margin:0 0 22px;white-space:pre-line;word-break:keep-all}
 p.body a{color:#d97742;text-decoration:underline;word-break:break-all}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 6px}
 .btn{background:#f4a259;color:#fff;padding:13px 24px;border-radius:999px;font-size:16px;
@@ -195,9 +195,9 @@ TOPICS = [
     dict(slug="topic-folktale", k="tale", name="전래동화 애니메이션", st="한국 전래동화 애니메이션, 한복 고양이가 들려주는 옛이야기",
          text="흥부와 놀부, 콩쥐팥쥐 같은 한국 전래동화를 한복 입은 고양이들이 들려주는 애니메이션이에요. 그림과 목소리는 AI로 만들었어요.",
          links=[("유튜브에서 보기", "https://www.youtube.com/@bloomhappy.studio")]),
-    dict(slug="topic-lookbook", k="happy", name="해피 겨울코디·노래", st="여자 겨울코디 룩북과 노래, 버추얼 가수 해피",
-         text="숏패딩, 롱스커트, 니트로 맞춘 겨울코디와 버추얼 가수 해피의 노래를 모았어요. 해피는 AI로 만든 버추얼 가수예요.",
-         links=[("해피 인스타그램", "https://www.instagram.com/bloomhappy.studio_happy")]),
+    dict(slug="topic-lookbook", k="happy", name="Happy, Virtual Influencer", st="여자 겨울코디 룩북, 버추얼 인플루언서 Happy",
+         text="AD · LOOKBOOK · STORY\n숏패딩, 롱스커트, 니트. Happy의 겨울코디를 모았어요.\nHappy(해피)는 AI로 만든 Virtual Influencer예요.",
+         links=[("Happy Instagram", "https://www.instagram.com/bloomhappy.studio_happy")]),
 ]
 
 
@@ -417,7 +417,7 @@ def with_keyword(pid, raw):
 
 # 글 종류 -> 모아 보기 페이지 (링크에 쓰는 말도 검색 키워드)
 HUBLINK = [("health", "/health/", "건강상식 더 보기"), ("tale", "/news/topic-folktale/", "전래동화 애니메이션 더 보기"),
-           ("happy", "/news/topic-lookbook/", "겨울코디 룩북과 노래 더 보기"), ("req", "/news/topic-character/", "캐릭터·이모티콘 제작 더 보기"),
+           ("happy", "/news/topic-lookbook/", "Happy LOOKBOOK · STORY"), ("req", "/news/topic-character/", "캐릭터·이모티콘 제작 더 보기"),
            ("wall", "/wallpaper/", "2027 새해 배경화면 더 보기"), ("bn", "/characters/badanyang/", "녹음 텍스트 변환 앱 더 보기"),
            ("jj", "/characters/jjondeok/", "귀여운 액션 게임 더 보기"), ("tino", "/characters/tinofamille/", "방치형 힐링 게임 더 보기"),
            ("fit", "/characters/happyfit/", "PT 회원관리 더 보기"), ("myo", "/characters/myosungjae/", "2027년 운세·타로 더 보기"),
@@ -506,7 +506,7 @@ def main():
         date = p["date"].replace(".", "-")
         text = p["body"].strip()
         lead = LEADS.get(p["id"], "")
-        desc = (lead + " " + excerpt(p["raw"], 70)).strip() if lead else excerpt(p["raw"], 150) or p["title"]
+        desc = (lead.replace("\n", " ") + " " + excerpt(p["raw"], 70)).strip() if lead else excerpt(p["raw"], 150) or p["title"]
         cta = ""
         if p["url"]:
             cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
