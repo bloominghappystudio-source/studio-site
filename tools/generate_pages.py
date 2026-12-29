@@ -385,6 +385,18 @@ def cards(items):
     return '<div class="grid">' + "".join(out) + "</div>"
 
 
+# 글마다 맨 앞에 넣는 소개 문장(검색 키워드 포함). 새 글을 올릴 때 tools/leads.json 에 한 줄씩 추가하세요.
+_lf = ROOT / "tools" / "leads.json"
+LEADS = json.loads(_lf.read_text(encoding="utf-8")) if _lf.exists() else {}
+# 글 종류 -> 모아 보기 페이지 (링크에 쓰는 말도 검색 키워드)
+HUBLINK = [("health", "/health/", "건강상식 더 보기"), ("tale", "/news/topic-folktale/", "전래동화 애니메이션 더 보기"),
+           ("happy", "/news/topic-lookbook/", "겨울코디 룩북과 노래 더 보기"), ("req", "/news/topic-character/", "캐릭터·이모티콘 제작 더 보기"),
+           ("wall", "/wallpaper/", "2027 새해 배경화면 더 보기"), ("bn", "/characters/badanyang/", "녹음 텍스트 변환 앱 더 보기"),
+           ("jj", "/characters/jjondeok/", "귀여운 액션 게임 더 보기"), ("tino", "/characters/tinofamille/", "방치형 힐링 게임 더 보기"),
+           ("fit", "/characters/happyfit/", "PT 회원관리 더 보기"), ("myo", "/characters/myosungjae/", "2027년 운세·타로 더 보기"),
+           ("sticker", "/characters/hati-roji/", "블로그 스티커 더 보기"), ("anim", "/characters/chorang/", "거북이 애니메이션 더 보기")]
+
+
 def main():
     for d in ("wallpaper", "characters", "news"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
@@ -466,12 +478,18 @@ def main():
     for p in posts:
         date = p["date"].replace(".", "-")
         text = p["body"].strip()
-        desc = excerpt(p["raw"], 150) or p["title"]
+        lead = LEADS.get(p["id"], "")
+        desc = (lead + " " + excerpt(p["raw"], 70)).strip() if lead else excerpt(p["raw"], 150) or p["title"]
         cta = ""
         if p["url"]:
             cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
                    f"{esc(p['urlLabel'] or '자세히 보기')}</a>")
         content = render_body(p["raw"], p["title"])
+        if lead:
+            content = f'<p class="body"><strong>{esc(lead)}</strong></p>' + content
+        tail = p["id"].split("_", 1)[-1]
+        hub_btn = next((f'<a class="btn sub" href="{u}">{t}</a>' for k, u, t in HUBLINK
+                        if p["id"].startswith("health_") and k == "health" or tail.startswith(k) or p["id"].endswith(k)), "")
         same = [i for i, q in zip(news_items, posts)
                 if q["category"] == p["category"] and q["id"] != p["id"]]
         others = (same + [i for i in news_items if i[0] != f"/news/{p['id']}/" and i not in same])[:6]
@@ -483,7 +501,7 @@ def main():
 <h1>{esc(p['title'])}</h1>
 <p class="date"><time datetime="{date}">{esc(p['date'])}</time></p>
 {content}
-<div class="btns">{cta}{list_btn}</div>
+<div class="btns">{cta}{hub_btn}{list_btn if not is_h else ""}</div>
 <h2>{"다른 건강상식" if is_h else "다른 새소식"}</h2>{cards(others)}"""
         urls.append((page(f"news/{p['id']}/", p["title"], desc, body,
                           p["img"], "Article", date, p["st"],
