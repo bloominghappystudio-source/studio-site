@@ -388,6 +388,23 @@ def cards(items):
 # 글마다 맨 앞에 넣는 소개 문장(검색 키워드 포함). 새 글을 올릴 때 tools/leads.json 에 한 줄씩 추가하세요.
 _lf = ROOT / "tools" / "leads.json"
 LEADS = json.loads(_lf.read_text(encoding="utf-8")) if _lf.exists() else {}
+# 글마다 소제목 하나와 마지막 문장에 제목 키워드를 반복합니다. tools/keywords.json 에 k(키워드), from, to(소제목), end(마지막 문장).
+_kf = ROOT / "tools" / "keywords.json"
+KEYWORDS = json.loads(_kf.read_text(encoding="utf-8")) if _kf.exists() else {}
+
+
+def with_keyword(pid, raw):
+    e = KEYWORDS.get(pid)
+    if not e:
+        return raw
+    raw = re.sub(r"(?m)^■ *" + re.escape(e["from"]) + r" *$", lambda m: "■ " + e["to"], raw, count=1)
+    blocks = re.split(r"\n\s*\n", raw.strip())
+    i = len(blocks)
+    while i > 1 and re.match(r"\s*(\[\[btn:|※|출처)", blocks[i - 1]):
+        i -= 1
+    return "\n\n".join(blocks[:i] + [e["end"]] + blocks[i:])
+
+
 # 글 종류 -> 모아 보기 페이지 (링크에 쓰는 말도 검색 키워드)
 HUBLINK = [("health", "/health/", "건강상식 더 보기"), ("tale", "/news/topic-folktale/", "전래동화 애니메이션 더 보기"),
            ("happy", "/news/topic-lookbook/", "겨울코디 룩북과 노래 더 보기"), ("req", "/news/topic-character/", "캐릭터·이모티콘 제작 더 보기"),
@@ -484,7 +501,7 @@ def main():
         if p["url"]:
             cta = (f'<a class="btn" href="{esc(abs_url(p["url"]))}">'
                    f"{esc(p['urlLabel'] or '자세히 보기')}</a>")
-        content = render_body(p["raw"], p["title"])
+        content = render_body(with_keyword(p["id"], p["raw"]), p["title"])
         if lead:
             content = f'<p class="body"><strong>{esc(lead)}</strong></p>' + content
         tail = p["id"].split("_", 1)[-1]
