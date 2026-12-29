@@ -114,6 +114,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px
 .vbox b::after{content:"";position:absolute;left:26px;top:13px;border:10px solid transparent;border-left:16px solid #fff;border-right:0}
 .vlab{margin:14px 0 6px!important;font:700 14.8px "Pretendard Variable",Pretendard,sans-serif!important;color:var(--ink)!important}
 .mv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mv .mvn{grid-column:1/-1}
 .mv a{display:block;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
 .mv img{width:100%;height:100%;object-fit:cover;display:block}
 .ic{width:auto}
@@ -662,7 +663,7 @@ const P=[
  {g:'배경화면',t:'무료 배경화면',W:[['wpt_jj01a.jpg','쫀떡 대소동 1월','jj01a',1],['wpt_tn01a.jpg','티노네 1월','tn01a',1],['wpt_bn01a.jpg','받아냥 1월','bn01a',1],['wpt_cr01a.jpg','초랑이야기 1월','cr01a',1],['wpt_hp01a.jpg','Happy 1월','hp01a',1],['wpt_my01a.jpg','묘성재 1월','my01a',1],['wpt_pn01a.jpg','피니 1월','pn01a',1]]}
 ];
 const I=[
- '초랑이야기는 거북이 초초와 랑랑의 힐링 애니메이션이에요. 시즌1 EP1~6과 쇼츠가 있어요.\nHappy는 AI 버추얼 아티스트예요. 뮤직비디오 「신경쓰여」 「무엇을 위해」를 볼 수 있어요.',
+ '초랑이야기는 거북이 초초와 랑랑의 힐링 애니메이션이에요. 시즌1 EP1~6과 쇼츠가 있어요.\nHappy는 Virtual Influencer예요. 새 뮤직비디오 「Black Glass of Water」와 「신경쓰여」 「무엇을 위해」를 볼 수 있어요.',
  '우우와 이이가 몰려오는 쫀떡을 막는 귀여운 액션 게임이에요.\n손가락으로 끌기만 하면 공격은 알아서 나가고, 레벨업할 때마다 능력을 골라 세져요.\n쉬움부터 지옥까지, 5층마다 보스가 나오는 무한 탑, 탕탕이·방방이 옷 갈아입히기. 한 판 1~3분이에요.',
  '말하면 받아 적는 고양이 노트예요.\n고양이 도우미들이 녹음을 글로 바꿔 주고, 일기도 쓸 수 있어요.',
  '피니가 있는 PT 회원관리예요.\n회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.',
@@ -697,7 +698,7 @@ function show(k,el){if(k===10){window.openWP&&openWP();return}if(k===6){window.o
  const cin=document.getElementById('cin');cin.classList.remove('on');cin.textContent=I[k]||'';
  if(d.V){const v=document.createElement('div');v.className='vid';const big=location.hostname.endsWith('bloominghappy.studio');
   v.innerHTML=(big?'<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/69q-SIJFRCI" title="초랑이야기 시즌1 몰아보기" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>':'<a class="vbox" href="https://www.youtube.com/watch?v=69q-SIJFRCI" target="_blank" rel="noopener" aria-label="초랑이야기 시즌1 몰아보기 유튜브에서 보기"><img src="cr.jpg" alt=""><b></b></a>')
-  +'<p class="vlab">Happy MV</p><div class="mv"><a href="https://www.youtube.com/watch?v=jpKeZS8sOoQ" target="_blank" rel="noopener" aria-label="Happy 신경쓰여 뮤직비디오"><img src="h1.jpg" alt=""></a><a href="https://www.youtube.com/watch?v=VS6TUqnwFKc" target="_blank" rel="noopener" aria-label="Happy 무엇을 위해 뮤직비디오"><img src="h2.jpg" alt=""></a></div>';ci.append(v);}
+  +'<p class="vlab">Happy MV</p><div class="mv"><a class="mvn" href="https://youtu.be/diJH4YqLTCE" target="_blank" rel="noopener" aria-label="Happy Black Glass of Water 뮤직비디오"><img src="h3.jpg" alt="Happy Black Glass of Water M/V"></a><a href="https://www.youtube.com/watch?v=jpKeZS8sOoQ" target="_blank" rel="noopener" aria-label="Happy 신경쓰여 뮤직비디오"><img src="h1.jpg" alt=""></a><a href="https://www.youtube.com/watch?v=VS6TUqnwFKc" target="_blank" rel="noopener" aria-label="Happy 무엇을 위해 뮤직비디오"><img src="h2.jpg" alt=""></a></div>';ci.append(v);}
  if(I[k]){const b=document.createElement('button');b.type='button';b.className='ic';b.setAttribute('aria-label',d.t+' 소개글');b.setAttribute('aria-expanded','false');
   const i=document.createElement('i');i.innerHTML=SV.info;b.append(i);b.onclick=()=>{const on=cin.classList.toggle('on');b.setAttribute('aria-expanded',on)};ci.append(b);if(d.O){cin.classList.add('on');b.setAttribute('aria-expanded','true')}}
  (d.L||[]).forEach(([k2,n,u])=>ci.append(icn(k2,d.t+' '+n,u)));
