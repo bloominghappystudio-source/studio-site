@@ -402,7 +402,7 @@ def main():
         char = char_by_slug.get(w["character"], {})
         mon, mon_en = MONTH[w["mm"]]
         desc = (f"피어나는기쁨.STUDIO {mon} 배경화면 '{w['title']}'입니다. "
-                "휴대폰 배경화면으로 무료로 내려받아 사용하실 수 있습니다.")
+                "아이폰용(1320×2868)과 갤럭시용(1440×3120)을 무료로 받을 수 있어요.")
         versions = ""
         for f in w["files"]:
             wid = f[4:-4]
@@ -422,8 +422,9 @@ def main():
 <div class="btns"><a class="btn sub" href="/characters/{w['character']}/">{esc(char.get('name', ''))} 캐릭터 보기</a>
 <a class="btn sub" href="/wallpaper/">다른 배경화면 보기</a></div>
 <h2>다른 배경화면</h2>{cards(others)}"""
-        urls.append((page(f"wallpaper/{w['slug']}/", f"{w['title']} 배경화면", desc, body,
-                          w["image"], "ImageObject"), "", "0.8"))
+        wt = w["title"] if "배경화면" in w["title"] else w["title"] + " 배경화면"
+        urls.append((page(f"wallpaper/{w['slug']}/", wt, desc, body,
+                          w["image"], "ImageObject", st=wt + " 무료, 아이폰·갤럭시"), "", "0.8"))
 
     # 캐릭터 개별 페이지
     char_items = [(f"/characters/{c['slug']}/", c["image"], c["name"], c["sub"]) for c in CHARACTERS]
@@ -502,24 +503,36 @@ def main():
     # 목록 페이지
     latest = max((p["date"].replace(".", "-") for p in posts), default="")
     listings = [
-        ("wallpaper/", "배경화면", "피어나는기쁨.STUDIO 캐릭터 배경화면을 무료로 내려받으세요.",
-         "Wallpaper", "배경화면", wp_items),
-        ("characters/", "캐릭터", "피어나는기쁨.STUDIO의 섬 친구들 캐릭터를 소개합니다.",
-         "Characters", "캐릭터", char_items),
-        ("news/", "새소식", "피어나는기쁨.STUDIO의 새로운 소식을 전해 드립니다.",
-         "News", "새소식", news_items),
-        ("happyfit/", "해피핏", "트레이너를 위한 PT 회원관리, 해피핏 소식을 모았어요. 회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.",
-         "Happy_fit", "해피핏", [i for i, q in zip(news_items, posts) if "fit" in q["keywords"]]),
-        ("health/", "피니의 건강상식", "해피핏 피니가 한 장씩 정리한 식단·영양·운동 건강상식. 숫자는 식약처·질병관리청·영양소 섭취기준 원문으로 확인했어요.",
-         "Health", "피니의 건강상식", [i for i, q in zip(news_items, posts) if "health" in q["keywords"]]),
+        ("wallpaper/", "2027 새해 배경화면 무료",
+         "새해 해돋이, 양띠 해, 한복 캐릭터 그림으로 만든 휴대폰 배경화면이에요. 아이폰용과 갤럭시용이 따로 있고 모두 무료예요. 크리스마스 배경화면도 함께 받을 수 있어요.",
+         "Wallpaper", "배경화면", wp_items, "2027 새해 배경화면 무료, 아이폰·갤럭시 고화질"),
+        ("characters/", "귀여운 캐릭터 소개",
+         "거북이, 고양이, 공룡, 흑표범까지 피어나는기쁨에서 만든 캐릭터를 모았어요. 게임, 앱, 애니메이션, 이모티콘에서 만날 수 있어요.",
+         "Characters", "캐릭터", char_items, "귀여운 캐릭터 모음, 거북이·고양이·공룡 캐릭터"),
+        ("news/", "새소식",
+         "귀여운 게임, 녹음 앱, 블로그 스티커, 애니메이션, 겨울코디, 운세까지 피어나는기쁨의 새 글을 모았어요.",
+         "News", "새소식", news_items, "새소식, 게임·앱·스티커·애니메이션 이야기"),
+        ("happyfit/", "PT 회원관리, 해피핏",
+         "트레이너를 위한 PT 회원관리, 해피핏 소식을 모았어요. 회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.",
+         "Happy_fit", "해피핏", [i for i, q in zip(news_items, posts) if "fit" in q["keywords"]],
+         "PT 회원관리 방법, 수업일지·일정·체형평가"),
+        ("health/", "피니의 건강상식",
+         "해피핏 피니가 한 장씩 정리한 식단·영양·운동 건강상식. 숫자는 식약처·질병관리청·영양소 섭취기준 원문으로 확인했어요.",
+         "Health", "피니의 건강상식", [i for i, q in zip(news_items, posts) if "health" in q["keywords"]],
+         "건강상식 모음, 식단·영양·운동 쉽게 보기"),
     ]
-    for path, title, desc, label, crumb, items in listings:
+    wp_faq = "<h2>자주 묻는 질문</h2>" + "".join(
+        f'<p class="body"><b>{q}</b><br>{a}</p>' for q, a in [
+            ("내 폰에는 어떤 크기를 받아야 하나요?", "아이폰용은 1320×2868, 갤럭시용은 1440×3120 크기예요. 그림마다 버튼이 따로 있어요."),
+            ("정말 무료인가요?", "네, 개인 배경화면으로 쓰시는 건 모두 무료예요. 다른 곳에 다시 올리거나 파는 건 안 돼요."),
+            ("배경화면은 어떻게 바꾸나요?", "그림을 사진첩에 저장한 다음, 사진을 열고 배경화면으로 지정하면 돼요.")])
+    for path, title, desc, label, crumb, items, st in listings:
         body = f"""<p class="crumb"><a href="/">홈</a> › {crumb}</p>
 <p class="label">{label}</p>
 <h1>{title}</h1>
 <p class="body">{esc(desc)}</p>
-{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else (HF_LINKS + blog_list([q for q in posts if "fit" in q["keywords"]])) if path == "happyfit/" else cards(items)}"""
-        urls.append((page(path, title, desc, body, items[0][1] if items else ""), latest, "0.9"))
+{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else (HF_LINKS + blog_list([q for q in posts if "fit" in q["keywords"]])) if path == "happyfit/" else cards(items)}{wp_faq if path == "wallpaper/" else ""}"""
+        urls.append((page(path, title, desc, body, items[0][1] if items else "", st=st), latest, "0.9"))
 
     # sitemap.xml
     urls[0] = (BASE + "/", latest, "1.0")
