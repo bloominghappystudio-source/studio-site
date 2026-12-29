@@ -111,6 +111,9 @@ h2{font-size:22px;margin:42px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
 .item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(90,130,160,.12)}
 .item img{width:100%;height:150px;object-fit:cover}
+.grid.wp{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.grid.wp .item img,.grid.wp2 .item img{height:auto;aspect-ratio:1320/2868;object-fit:contain}
+@media(max-width:560px){.grid.wp{grid-template-columns:1fr;gap:26px}.grid.wp2{grid-template-columns:1fr 1fr;gap:12px}}
 .item .t{padding:12px 14px;font-size:15px;line-height:1.5}
 .item .d{padding:0 14px 14px;font-size:13px;color:#9a8a80}
 .versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:8px 0}
@@ -376,13 +379,20 @@ def news_tabs():
     return f'<div class="ntab" id="ntab">{b}</div>' + js
 
 
-def cards(items):
+def big(img):
+    """배경화면 미리보기: 작은 wpt_ 대신 큰 wpb_ 그림 쓰기 (있을 때만)"""
+    b = img.replace("wpt_", "wpb_").replace(".jpg", ".webp")
+    return b if img.startswith("wpt_") and (ROOT / b).exists() else img
+
+
+def cards(items, cls=""):
     out = []
     for href, img, title, sub in items:
+        img = big(img) if cls else img
         image = f'<img src="{esc(abs_url(img))}" alt="{esc(title)}" loading="lazy">' if img else ""
         out.append(f'<a class="item" href="{href}">{image}<div class="t">{esc(title)}</div>'
                    f'<div class="d">{esc(sub)}</div></a>')
-    return '<div class="grid">' + "".join(out) + "</div>"
+    return f'<div class="grid{" " + cls if cls else ""}">' + "".join(out) + "</div>"
 
 
 # 글마다 맨 앞에 넣는 소개 문장(검색 키워드 포함). 새 글을 올릴 때 tools/leads.json 에 한 줄씩 추가하세요.
@@ -440,7 +450,7 @@ def main():
             wid = f[4:-4]
             last = wid[-1]
             ver = "ver. " + (last.upper() if last.isalpha() else "A")
-            versions += (f'<figure><img src="/{f}" alt="{esc(w["title"])} {ver}" loading="lazy">'
+            versions += (f'<figure><img src="/{big(f)}" alt="{esc(w["title"])} {ver}" loading="lazy">'
                          f"<figcaption>{ver}</figcaption>"
                          f'<a class="btn" href="/{wid}_iphone.jpg" download>아이폰용 받기</a> '
                          f'<a class="btn sub" href="/{wid}_galaxy.jpg" download>갤럭시용 받기</a></figure>')
@@ -453,7 +463,7 @@ def main():
 <div class="versions">{versions}</div>
 <div class="btns"><a class="btn sub" href="/characters/{w['character']}/">{esc(char.get('name', ''))} 캐릭터 보기</a>
 <a class="btn sub" href="/wallpaper/">다른 배경화면 보기</a></div>
-<h2>다른 배경화면</h2>{cards(others)}"""
+<h2>다른 배경화면</h2>{cards(others, "wp2")}"""
         wt = w["title"] if "배경화면" in w["title"] else w["title"] + " 배경화면"
         urls.append((page(f"wallpaper/{w['slug']}/", wt, desc, body,
                           w["image"], "ImageObject", st=wt + " 무료, 아이폰·갤럭시"), "", "0.8"))
@@ -569,7 +579,7 @@ def main():
 <p class="label">{label}</p>
 <h1>{title}</h1>
 <p class="body">{esc(desc)}</p>
-{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else (HF_LINKS + blog_list([q for q in posts if "fit" in q["keywords"]])) if path == "happyfit/" else cards(items)}{wp_faq if path == "wallpaper/" else ""}"""
+{(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else (HF_LINKS + blog_list([q for q in posts if "fit" in q["keywords"]])) if path == "happyfit/" else cards(items, "wp" if path == "wallpaper/" else "")}{wp_faq if path == "wallpaper/" else ""}"""
         urls.append((page(path, title, desc, body, items[0][1] if items else "", st=st), latest, "0.9"))
 
     # sitemap.xml
