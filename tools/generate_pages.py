@@ -20,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://bloominghappy.studio"
 SITE = "피어나는기쁨.STUDIO"
+# 예전 글과 페이지의 제목을 키워드로 모두 고친 날. 검색엔진이 다시 읽어 가게 수정일로 씁니다.
+REVISED = "2026-12-29"
 
 CHARACTERS = [
     dict(slug="jjondeok", name="쫀떡 대소동", sub="Jjondeok", img="wpt_jj12",
@@ -259,7 +261,8 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
         ld["mainEntityOfPage"] = url
         ld["author"] = {"@type": "Organization", "name": SITE, "url": BASE + "/"}
     if date:
-        ld["datePublished"] = ld["dateModified"] = date
+        ld["datePublished"] = date
+        ld["dateModified"] = max(date, REVISED)
     if crumbs:
         ld = [ld, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": n, "name": a, "item": BASE + b}
@@ -538,7 +541,7 @@ def main():
     urls[0] = (BASE + "/", latest, "1.0")
     entries = "".join(
         f"  <url>\n    <loc>{u}</loc>\n"
-        + (f"    <lastmod>{d}</lastmod>\n" if d else "")
+        + f"    <lastmod>{max(d, REVISED)}</lastmod>\n"
         + f"    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
         for u, d, pr in urls)
     (ROOT / "sitemap.xml").write_text(
