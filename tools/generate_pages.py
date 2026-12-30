@@ -306,7 +306,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
 <main class="wrap"><article class="card">
 {body}
 </article></main>
-<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a></footer>
+<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a> · <a href="/en/">English</a></footer>
 <script>(function(){{var a=[].slice.call(document.querySelectorAll('img.hero'));a.forEach(function(im,i){{im.style.scrollMarginTop='16px';if(i<a.length-1){{im.style.cursor='pointer';im.addEventListener('click',function(){{a[i+1].scrollIntoView({{behavior:'smooth',block:'start'}})}})}}}})}})();</script><script>(function(){{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href}},true)}})();</script></body>
 </html>
 """
@@ -429,8 +429,164 @@ HUBLINK = [("health", "/health/", "건강상식 더 보기"), ("tale", "/news/to
            ("sticker", "/characters/hati-roji/", "블로그 스티커 더 보기"), ("anim", "/characters/chorang/", "거북이 애니메이션 더 보기")]
 
 
+
+EN_POSTS = [
+    dict(slug="tweed-jacket-pleated-skirt-outfit", ko="p1231_happy", img="./c_happy_901.jpg", label="Happy · Virtual Model",
+         title="Tweed jacket and pleated skirt outfit, Korean winter style",
+         desc="A tweed jacket and pleated skirt outfit for cold days: striped knit, gray mini skirt, cream leg warmers and black loafers. Korean preppy style by virtual model Happy.",
+         raw="""A tweed jacket and pleated skirt outfit is one of our favorite Korean winter looks.
+
+A tweed jacket can feel a little too neat on its own. So Happy wears hers with a short gray pleated skirt and a striped knit.
+
+[[./c_happy_901.jpg]]
+
+Cream leg warmers keep it cozy, and black loafers make it look like a school day.
+
+■ What she is wearing
+
+[[./c_happy_902.jpg]]
+
+Jacket: PLACE STUDIO
+Knit: non-brand
+Skirt: non-brand
+Shoes: MASSIMO DUTTI
+Bag: NICE GHOST CLUB
+Beanie: SCULPTOR
+
+The beanie is not on her head. It hangs on the backpack, and that little bit of red makes the whole outfit cuter.
+
+■ Korean makeup for this look
+
+[[./c_happy_903.jpg]]
+
+Peach cheeks, coral pink lips and half-up hair.
+
+Lip: AMUSE Dew Velvet 06 Lively Rose
+Shadow: rom&nd Better Than Palette Dusty Fog Garden
+Liner: CLIO Superproof Pen Liner Kill Brown
+Mascara: ETUDE Curl Fix Mascara 02 Brown
+Shading: peripera V Shading 03 Grayish Cool
+
+[[./c_happy_904.mp4]]
+
+The song is Black Glass of Water by Happy.
+
+Happy is a virtual model made with AI, so real products may look a little different. This is not a sponsored post.
+
+[[btn:Follow Happy on Instagram|https://www.instagram.com/bloomhappy.studio_happy]]
+
+Loafers or boots with a tweed jacket? Which one would you pick?"""),
+    dict(slug="cute-3d-food-commercial-bibimbap", ko="p1231_req", img="./c_req_901.jpg", label="Animation",
+         title="Cute 3D food commercial: two turtles fall for bibimbap",
+         desc="A cute 3D food commercial from Korea. Turtles Chocho and Rangrang try croissants, hot dogs and ramen around the world, then fall for bibimbap. Watch the 30-second video.",
+         raw="""This cute 3D food commercial has no talking at all. Just two hungry turtles.
+
+[[./c_req_901.jpg]]
+
+We made it for a bibimbap contest in Korea. It is 30 seconds long, and the stars are Chocho and Rangrang from our animation ChoRang Story.
+
+They travel around the world and taste everything. First, a croissant in front of the Eiffel Tower.
+
+[[./c_req_902.jpg]]
+
+Then a hot dog, then ramen. You can tell from their faces that ramen is not the one.
+
+[[./c_req_903.jpg]]
+
+And then they meet bibimbap, Korean rice mixed with vegetables and red chili paste. They love it so much that they climb right into the lunch box.
+
+[[./c_req_904.jpg]]
+
+Here is the full video.
+
+[[./c_req_905.mp4]]
+
+We make the scenes with AI, then pick and polish each one ourselves. If you need a cute 3D food commercial, send us an email and tell us about your food.
+
+[[btn:Email us|mailto:bloominghappy.studio@gmail.com]]
+
+Croissant, hot dog, ramen or bibimbap? What would you eat first?"""),
+]
+
+
+def english_posts(date):
+    urls = []
+    for p in EN_POSTS:
+        if not (ROOT / "news" / p["ko"] / "index.html").exists():
+            continue
+        path = f"en/{p['slug']}/"
+        others = [(f"/en/{q['slug']}/", q["img"], q["title"], "") for q in EN_POSTS if q is not p]
+        body = (f"""<p class="crumb"><a href="/en/">Home</a> › {esc(p['label'])}</p>
+<p class="label">{esc(p['label'])}</p>
+<h1>{esc(p['title'])}</h1>
+{render_body(p['raw'], p['title'])}
+<div class="btns"><a class="btn sub" href="/news/{p['ko']}/">Read in Korean</a><a class="btn sub" href="/en/">More from our studio</a></div>
+<h2>More posts</h2>{cards(others)}""")
+        urls.append((page(path, p["title"], p["desc"], body, p["img"], "Article", date, p["title"],
+                          [("Home", "/en/"), (p["title"], "/" + path)]), date, "0.9"))
+        en_fix(path, f"/news/{p['ko']}/")
+        f = ROOT / "news" / p["ko"] / "index.html"
+        d = f.read_text(encoding="utf-8")
+        f.write_text(d.replace("</head>", alt(f"/news/{p['ko']}/", "/" + path) + "</head>").replace(
+            '<h2>다른 새소식</h2>', f'<div class="btns"><a class="btn sub" href="/{path}">Read in English</a></div><h2>다른 새소식</h2>'), encoding="utf-8")
+    return urls
+
+
+def alt(ko, en):
+    return "".join(f'<link rel="alternate" hreflang="{h}" href="{BASE}{u}">\n' for h, u in (("ko", ko), ("en", en), ("x-default", en)))
+
+
+def en_fix(path, ko):
+    f = ROOT / path / "index.html"
+    d = f.read_text(encoding="utf-8")
+    for a, b in (('<html lang="ko">', '<html lang="en">'), ('"inLanguage": "ko"', '"inLanguage": "en"'),
+                 ("| 피어나는기쁨</title>", "| Bloominghappy.studio</title>"),
+                 (SITE, "Bloominghappy.studio"), ('피어나는기쁨<span>.STUDIO</span>', 'Bloominghappy<span>.studio</span>'),
+                 ('class="logo" href="/"', 'class="logo" href="/en/"'),
+                 (">배경화면<", ">Wallpapers<"), (">캐릭터<", ">Characters<"), (">새소식<", ">News<"), (">홈으로<", ">Korean home<"),
+                 (' · <a href="/en/">English</a>', ""), ("</head>", alt(ko, "/" + path) + "</head>")):
+        d = d.replace(a, b)
+    f.write_text(d, encoding="utf-8")
+
+def english():
+    """해외 검색용 영어 페이지 /en/ 을 만듭니다."""
+    g = lambda im, a, t, d, u, l: (f'<h2>{t}</h2><img class="hero" loading="lazy" src="/{im}" alt="{a}">'
+                                   f'<p class="body">{d}</p><p class="btns"><a class="btn" href="{u}">{l}</a></p>')
+    body = f"""<p class="label">Animation studio in Seoul, Korea</p>
+<h1>Cute 3D animation, Korean folktales and free phone wallpapers</h1>
+<p class="body">Hi! We are Bloominghappy.studio, a small animation studio in Seoul.
+We make cute characters with AI, then give them stories, songs and games.</p>
+""" + g("c_req_801.jpg", "Cute 3D turtle characters Chocho and Rangrang in a car", "ChoRang Story: cute 3D turtle animation",
+        "Two turtles, Chocho and Rangrang, live on a small island with two black panther friends. Season 1 is on YouTube with English subtitles.",
+        "https://www.youtube.com/playlist?list=PLeVmAnDdKe4A", "Watch ChoRang Story") + g(
+        "c_tale_301.jpg", "Korean folktale animation with cats in hanbok", "Korean Folktales Retold, with cats in hanbok",
+        "Old Korean folktales, played by cats in hanbok. Some endings are different from the ones Koreans grew up with. English, Japanese and Chinese subtitles are available on YouTube.",
+        "https://www.youtube.com/playlist?list=PLDFnv5PZsJj8", "Watch all folktales") + g(
+        "c_happy_801.jpg", "Happy, a virtual artist and virtual model", "Happy: virtual artist and virtual model",
+        "Happy sings and models. Her new song is Black Glass of Water, with English lyrics.",
+        "https://youtu.be/diJH4YqLTCE", "Watch the music video") + g(
+        "wpt_pn01b.jpg", "Free cute phone wallpaper, a flower character jumping rope", "Free cute wallpapers for iPhone and Galaxy",
+        "New wallpapers every month, in two sizes: 1320 x 2868 for iPhone and 1440 x 3120 for Galaxy. Free for personal use.",
+        "/wallpaper/", "Get free wallpapers") + g(
+        "wpt_jj01b.jpg", "Cute couple characters flying with sheep balloons", "Cute games you can play now",
+        "Jjondeok is a cute action game about bouncy rice cakes. Play it in your browser, no install needed.",
+        "https://playgama.ai/play/54vludtvflzfkv", "Play in your browser") + """
+<h2>From our blog</h2>""" + cards([(f"/en/{q['slug']}/", q["img"], q["title"], "") for q in EN_POSTS]) + """
+<h2>Work with us</h2>
+<p class="body">We make characters, animated stickers, music videos and short commercials. Tell us your idea by email.</p>
+<p class="btns"><a class="btn" href="mailto:bloominghappy.studio@gmail.com">Email us</a>
+<a class="btn sub" href="https://www.instagram.com/bloomhappy.studio">Instagram</a>
+<a class="btn sub" href="https://www.youtube.com/@bloomhappy.studio">YouTube</a></p>"""
+    url = page("en/", "Cute 3D animation, Korean folktales and free phone wallpapers",
+               "Cute 3D animation, Korean folktales with cats in hanbok, and free cute wallpapers for iPhone and Galaxy. "
+               "Made by Bloominghappy.studio, a small animation studio in Seoul, Korea.", body, "c_req_801.jpg",
+               st="Cute 3D Animation, Korean Folktales, Free Wallpapers")
+    en_fix("en/", "/")
+    return url
+
+
 def main():
-    for d in ("wallpaper", "characters", "news"):
+    for d in ("wallpaper", "characters", "news", "en"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
     urls = [(BASE + "/", "", "1.0")]
     posts = normalize_posts(json.loads((ROOT / "posts.json").read_text(encoding="utf-8")))
@@ -587,6 +743,8 @@ def main():
 {(news_tabs() + blog_list(posts)) if path == "news/" else blog_list([q for q in posts if "health" in q["keywords"]]) if path == "health/" else (HF_LINKS + blog_list([q for q in posts if "fit" in q["keywords"]])) if path == "happyfit/" else cards(items, "wp" if path == "wallpaper/" else "")}{wp_faq if path == "wallpaper/" else ""}"""
         urls.append((page(path, title, desc, body, items[0][1] if items else "", st=st), latest, "0.9"))
 
+    urls.append((english(), latest, "0.9"))
+    urls += english_posts(latest)
     # sitemap.xml
     urls[0] = (BASE + "/", latest, "1.0")
     entries = "".join(
