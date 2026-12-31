@@ -487,7 +487,7 @@ img.lic{object-fit:contain;display:block}
 /* 주인공 */
 #chorang{background:var(--c-sun);z-index:1;padding-top:clamp(72px,8vw,120px);padding-bottom:clamp(72px,8vw,120px)}
 #chorang .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px)}
-#chorang .wrap{max-width:1180px}body,html{overflow-x:clip}#chorang .pic{order:2;align-self:end;margin-bottom:calc(-1*clamp(84px,9vw,132px));background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+#chorang .wrap{max-width:1180px}body{overflow-x:clip}#chorang .pic{order:2;align-self:end;margin-bottom:calc(-1*clamp(84px,9vw,132px));background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
 #chorang .pic img{width:100%!important;max-width:none}@media(min-width:1300px){#chorang .pic img{width:88%!important;margin:0 auto;display:block}}
 .face .who{color:#5a4500;font-size:17px}
 .face li{color:#3b2f06;font-size:18px}.face li:before{background:var(--k)}
@@ -608,7 +608,7 @@ footer,footer::before{background:#F6E3DA!important}.more,.face .btns a:first-chi
 #work-sec .duo{height:clamp(150px,18vw,255px)}
 #wphome .wpc img{border-width:0!important;border-radius:26px}
 @media(max-width:900px){#wgrid{grid-auto-rows:280px!important;gap:12px!important}#wgrid .wc{border-radius:26px!important}#wgrid .th{height:54%!important}#wgrid .w7 .th{height:86%!important}#wgrid .w0 .th{height:60%!important;right:0!important}#wgrid .w1 .th{height:66%!important}#wgrid .w8 .th{height:100%!important}#work-sec .duo{height:210px}#chorang .pic{width:112%!important;margin-left:-6%!important;margin-right:-6%!important}}
-</style></head>
+</style><style id="menufix">.drawer{height:100%;height:100dvh;padding-bottom:0!important}.drawer .dtop{flex:none}.drawer nav{flex:1;min-height:0;margin-top:14px!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))}.drawer nav a{flex:none}body.mopen{overflow:hidden!important}</style></head>
 <body>
 <header class="bar">
  <button class="burger" id="burger" aria-label="메뉴 열기"><i></i></button>
@@ -780,7 +780,7 @@ function fit(){const W=isl.clientWidth,H=isl.clientHeight;let sw,sh,oy;
  Object.assign(stage.style,{width:sw+'px',height:sh+'px',left:(W-sw)/2+'px',top:oy+'px'});}
 fit();addEventListener('resize',fit);addEventListener('load',fit);
 const dr=document.getElementById('drawer'),dim=document.getElementById('dim');
-const open=v=>{dr.classList.toggle('on',v);dim.classList.toggle('on',v)};
+const open=v=>{dr.classList.toggle('on',v);dim.classList.toggle('on',v);document.body.classList.toggle('mopen',v)};
 document.getElementById('burger').onclick=()=>open(true);
 document.getElementById('dx').onclick=()=>open(false);dim.onclick=()=>open(false);
 const SV={
@@ -866,7 +866,7 @@ const PL={0:'연못마을 촬영장',1:'쫀떡 놀이터',2:'받아쓰기 쉼터
 function chrShow(k){const g=document.getElementById('cg');g.classList.toggle('pl',!!PL[k]);if(PL[k])g.textContent='📍 '+PL[k];const c=document.getElementById('chr'),d=CH[k];c.innerHTML='';if(!d){c.hidden=true;return}c.hidden=false;
  const l=document.createElement('span');l.className='cl';l.textContent=d[3]||'성격';const p=document.createElement('p');p.className='cp';p.textContent=d[0];c.append(l,p);
  if(d[1]){const q=document.createElement('p');q.className='cq';q.textContent=d[1]+'의 말버릇';const qq=document.createElement('q');qq.textContent=d[2];q.append(qq);c.append(q)}}
-function goReq(){const nv=document.getElementById('nv');if(nv)nv.hidden=true;const wv=document.getElementById('wpv');if(wv)wv.hidden=true;document.body.style.overflow='';['drawer','dim'].forEach(i=>{const x=document.getElementById(i);x&&x.classList.remove('on')});pop.classList.remove('on');const s=document.getElementById('work-sec');s&&s.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#work-sec')}
+function goReq(){const nv=document.getElementById('nv');if(nv)nv.hidden=true;const wv=document.getElementById('wpv');if(wv)wv.hidden=true;document.body.style.overflow='';document.body.classList.remove('mopen');['drawer','dim'].forEach(i=>{const x=document.getElementById(i);x&&x.classList.remove('on')});pop.classList.remove('on');const s=document.getElementById('work-sec');s&&s.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#work-sec')}
 function hide(){pop.classList.remove('on');if(last)last.focus();}
 document.querySelectorAll('.hs').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k,b)));
 document.getElementById('cx').onclick=hide;
