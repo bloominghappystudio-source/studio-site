@@ -19,14 +19,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://bloominghappy.studio"
-SITE = "피어나는기쁨.STUDIO"
+SITE = "피어나는기쁨 스튜디오"
 # 예전 글과 페이지의 제목을 키워드로 모두 고친 날. 검색엔진이 다시 읽어 가게 수정일로 씁니다.
-REVISED = "2026-12-29"
+REVISED = "2026-12-31"
+SNS = [("인스타그램", "https://www.instagram.com/bloomhappy.studio"), ("유튜브", "https://www.youtube.com/@bloomhappy.studio"),
+       ("스레드", "https://www.threads.com/@bloomhappy.studio"), ("네이버 블로그", "https://blog.naver.com/bloominghappy_studio")]
+ORG = {"@type": "Organization", "name": SITE, "alternateName": ["피어나는기쁨", "Bloominghappy.studio"], "url": BASE + "/",
+       "logo": BASE + "/og.jpg", "sameAs": [u for _, u in SNS]}
 
 CHARACTERS = [
     dict(slug="jjondeok", name="쫀떡 대소동", sub="Jjondeok", img="wpt_jj12",
          desc=["몰려오는 쫀떡을 막는 귀여운 액션 게임 '쫀떡 대소동'입니다.",
-               "피어나는기쁨.STUDIO 섬 친구들이 펼치는 쫀득한 소동을 만나보세요."],
+               "피어나는기쁨 스튜디오 섬 친구들이 펼치는 쫀득한 소동을 만나보세요."],
          links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6824554933"),
                 ("토스에서 쫀떡 대소동 하기", "https://tossminiapp.com/s/pmF2eZ4d"),
                 ("설치 없이 바로 하기", "https://playgama.ai/play/54vludtvflzfkv")],
@@ -56,7 +60,7 @@ CHARACTERS = [
          keywords=["해피핏", "피니", "happyfit", "pini"]),
     dict(slug="chorang", name="거북이 초초랑 랑랑 애니메이션", sub="Chorang & Happy", img="wpt_cr12",
          desc=["거북이 초초·랑랑의 '초랑이야기'와 버추얼 아티스트 Happy의 애니메이션입니다.",
-               "피어나는기쁨.STUDIO가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
+               "피어나는기쁨 스튜디오가 만드는 짧고 따뜻한 애니메이션을 만나보세요."],
          links=[("유튜브 「초랑이야기」", "https://youtu.be/69q-SIJFRCI")],
          keywords=["초랑", "애니메이션", "anim", "chorang"]),
     dict(slug="hati-roji", name="스티커", sub="OGQ", img="wpt_hp12",
@@ -115,6 +119,7 @@ h2{font-size:22px;margin:42px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
 .item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(90,130,160,.12)}
 .item img{width:100%;height:150px;object-fit:cover}
+.grid.wk .item img{object-fit:contain;background:#fff}
 .grid.wp{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
 .grid.wp .item img,.grid.wp2 .item img{height:auto;aspect-ratio:1320/2868;object-fit:contain}
 @media(max-width:560px){.grid.wp{grid-template-columns:1fr;gap:26px}.grid.wp2{grid-template-columns:1fr 1fr;gap:12px}}
@@ -260,7 +265,11 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
     url = f"{BASE}/{path}"
     ld = {"@context": "https://schema.org", "@type": kind, "name": title,
           "description": desc, "url": url,
-          "publisher": {"@type": "Organization", "name": SITE, "url": BASE + "/"}}
+          "publisher": ORG}
+    if kind == "Service":
+        ld["provider"] = ld.pop("publisher")
+        ld["serviceType"] = title
+        ld["areaServed"] = "KR"
     if image:
         ld["image"] = abs_url(image)
     if kind == "Article":
@@ -282,13 +291,13 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{esc(st or title)} | 피어나는기쁨</title>
-<meta name="description" content="{esc(desc)}">
+<title>{esc(st or title)} | {SITE}</title>
+<meta name="description" content="{esc(" ".join(desc.split()))}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(st or title)}">
-<meta property="og:description" content="{esc(desc)}">
+<meta property="og:description" content="{esc(" ".join(desc.split()))}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{esc(abs_url(image))}">
 <meta name="twitter:card" content="summary_large_image">
@@ -306,7 +315,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
 <main class="wrap"><article class="card">
 {body}
 </article></main>
-<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a> · <a href="/en/">English</a></footer>
+<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a> · <a href="/en/">English</a><br>{" · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SNS)}</footer>
 <script>(function(){{var a=[].slice.call(document.querySelectorAll('img.hero'));a.forEach(function(im,i){{im.style.scrollMarginTop='16px';if(i<a.length-1){{im.style.cursor='pointer';im.addEventListener('click',function(){{a[i+1].scrollIntoView({{behavior:'smooth',block:'start'}})}})}}}})}})();</script><script>(function(){{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href}},true)}})();</script></body>
 </html>
 """
@@ -544,7 +553,8 @@ def en_fix(path, ko):
                  (SITE, "Bloominghappy.studio"), ('피어나는기쁨<span>.STUDIO</span>', 'Bloominghappy<span>.studio</span>'),
                  ('class="logo" href="/"', 'class="logo" href="/en/"'),
                  (">배경화면<", ">Wallpapers<"), (">캐릭터<", ">Characters<"), (">새소식<", ">News<"), (">홈으로<", ">Korean home<"),
-                 (' · <a href="/en/">English</a>', ""), ("</head>", alt(ko, "/" + path) + "</head>")):
+                 (' · <a href="/en/">English</a>', ""), (">인스타그램</a>", ">Instagram</a>"), (">유튜브</a>", ">YouTube</a>"), (">스레드</a>", ">Threads</a>"),
+                 (' · <a href="https://blog.naver.com/bloominghappy_studio" target="_blank" rel="noopener">네이버 블로그</a>', ""), ("</head>", alt(ko, "/" + path) + "</head>")):
         d = d.replace(a, b)
     f.write_text(d, encoding="utf-8")
 
@@ -585,6 +595,351 @@ We make cute characters with AI, then give them stories, songs and games.</p>
     return url
 
 
+# 작업 의뢰 키워드 페이지 (news/topic-…). 한 페이지에 한 주제만.
+KAK = "https://kmong.com/gig/916800"
+KCH = "https://kmong.com/gig/938041"
+MAIL = "mailto:bloominghappy.studio@gmail.com"
+WORKS = [
+    dict(slug="topic-character-animation", name="AI 캐릭터 애니메이션 제작", img="./c_anim_601.jpg",
+         st="AI 캐릭터 애니메이션 제작, 과정과 실제 작업",
+         desc="15초 숏폼부터 1분 애니메이션까지, AI 캐릭터 애니메이션 제작 과정과 직접 만든 초랑이야기 장면을 보여 드려요.",
+         rel=["p1228_anim", "p1230_req", "p1217_req", "p1221_anim"], btn="애니메이션 제작 문의", url=KAK,
+         body='''AI 캐릭터 애니메이션 제작,
+우리 캐릭터가 걷고 말하는 영상이에요.
+15초 숏폼부터 1분짜리 이야기까지 돼요.
+
+[[./c_anim_601.jpg]]
+
+■ AI 캐릭터 애니메이션 제작, 제일 어려운 건 얼굴
+
+AI로 영상을 뽑으면
+장면마다 얼굴이 조금씩 달라져요.
+
+그래서 앞, 옆, 뒤 모습부터 정해요.
+눈 크기, 무늬 위치, 색까지요.
+
+[[./c_anim_603.jpg]]
+
+거북이 초초와 랑랑이 나오는 「초랑이야기」도
+이렇게 시즌1 여섯 편을 만들었어요.
+
+■ 실제로 만든 장면
+
+[[./c_anim_605.mp4]]
+
+「초랑이야기」 6화예요.
+이야기, 장면, 한국어와 영어 자막까지
+스튜디오에서 만들었어요.
+
+■ 만드는 순서
+
+1. 어디에 쓸 영상인지 먼저 이야기해요.
+2. 캐릭터를 정해요. 이미 있으면 그 캐릭터로 해요.
+3. 대본과 장면 구성표를 보여 드려요.
+4. 확인받고 나서 영상을 만들어요.
+5. 고칠 곳을 고치고 파일을 보내 드려요.
+
+장면 구성표를 볼 때 많이 말씀해 주세요.
+영상이 나온 뒤에 바꾸는 것보다 훨씬 빨라요.
+
+■ 받는 것
+
+· 15초 숏폼 : 장면 구성표, 자막, 효과음
+· 30초 이야기 : 짧은 대본, 캐릭터 설정표, 배경음악까지
+· 1분 애니메이션 : 노래 한 곡이나 AI 음성, 15초 홍보 영상까지
+
+30초부터는 세로와 가로를 둘 다 드려요.
+
+■ 자주 묻는 질문
+
+캐릭터가 없어도 되나요?
+네, 캐릭터부터 같이 만들면 돼요.
+
+광고에 써도 되나요?
+네, 완성한 영상의 저작권은 추가 비용 없이 넘겨 드려요.
+
+유명 캐릭터처럼 만들어 주나요?
+그건 하지 않아요. 새로 만든 캐릭터로만 해요.'''),
+    dict(slug="topic-brand-character", name="브랜드 캐릭터 제작", img="./x_p1217_req_06.jpg",
+         st="브랜드 캐릭터 제작, 시안부터 3면도까지",
+         desc="회사와 가게의 얼굴이 되는 브랜드 캐릭터 제작 과정이에요. 시안, 3면도, 포즈, 표정까지 실제 작업으로 보여 드려요.",
+         rel=["p1225_req", "p1221_req", "p1217_req"], btn="캐릭터 제작 문의", url=KCH,
+         body='''로고는 기억 못 해도
+캐릭터는 기억하는 가게가 있죠.
+
+브랜드 캐릭터 제작은
+회사, 가게, 채널의 얼굴을 만드는 일이에요.
+
+[[./x_p1217_req_06.jpg]]
+
+■ 브랜드 캐릭터 제작 전에 정할 것
+
+· 어디에 쓸 건지 (간판, 상세페이지, 영상)
+· 누가 볼 건지
+· 우리 회사가 하는 일 한 문장
+
+이름은 나중에 정해도 돼요.
+
+■ 로고를 어디에 넣을까
+
+[[./x_p1225_req_04.jpg]]
+
+가슴에 크게 넣으면
+캐릭터보다 로고가 먼저 보여요.
+
+토키엘은 로고를 머리핀으로 꽂았어요.
+옷을 갈아입혀도 로고가 안 없어져요.
+
+AI 플랫폼 빠나나AI 공모전에 낸 캐릭터라
+빠나나AI의 공식 캐릭터는 아니에요.
+
+[[./x_p1225_req_02.jpg]]
+
+로고가 없던 첫 시안이에요.
+귀엽긴 한데 어느 회사인지 모르겠죠?
+
+■ 캐릭터가 움직이면
+
+[[./x_p1225_req_v.mp4]]
+
+허공에 선을 그으면 그림이 진짜가 돼요.
+회사가 하는 일을 설명 대신 행동으로 보여 준 영상이에요.
+
+■ 만드는 순서
+
+1. 콘셉트와 좋아하는 그림을 받아요.
+2. 시안을 보고 방향을 정해요.
+3. 앞, 옆, 뒤 모습을 만들어요.
+4. 포즈와 표정을 늘려요.
+5. 파일을 정리해서 보내 드려요.
+
+■ 받는 것
+
+· 캐릭터 시안
+· 3면도 (앞, 옆, 뒤)
+· 포즈와 표정
+· 흰 배경 파일, 배경을 지운 파일
+
+고르신 구성에 따라 받는 그림 수가 달라요.
+2D와 3D 중에 고를 수 있어요.
+
+■ 자주 묻는 질문
+
+이미 있는 캐릭터도 다듬어 주나요?
+네, 그림 파일을 보내 주시면 보고 말씀드릴게요.
+
+상표 등록도 되나요?
+AI로 만든 그림은 상표나 저작권 등록에 제한이 있을 수 있어요. 등록할 계획이면 먼저 말씀해 주세요.'''),
+    dict(slug="topic-moving-emoticon", name="움직이는 이모티콘 제작", img="./c_req_701.jpg",
+         st="움직이는 이모티콘 제작, 네이버 OGQ마켓용",
+         desc="네이버 OGQ마켓에 올릴 움직이는 이모티콘 제작 과정이에요. 그림 여덟 장으로 움직이는 스티커를 만드는 법까지 보여 드려요.",
+         rel=["p1229_req", "p1222_req", "p1218_sticker"], btn="이모티콘 제작 문의", url=KCH,
+         body='''내 캐릭터가 채팅창에서 꾸벅 인사하면
+글자보다 먼저 웃음이 나와요.
+
+네이버 OGQ마켓에 올릴
+움직이는 이모티콘 제작을 맡아요.
+
+[[./c_req_703.mp4]]
+
+■ 움직이는 이모티콘 제작, 그림은 여덟 장
+
+[[./c_req_701.jpg]]
+
+피니가 선물 상자를 여는 스티커예요.
+그림 여덟 장을 차례로 돌린 거예요.
+
+처음 그림과 마지막 그림이 이어져야
+툭툭 끊기지 않아요.
+
+■ 많이 움직일 필요는 없어요
+
+[[./c_req_702.jpg]]
+
+고개만 갸웃해도 되고
+카메라 플래시만 터져도 돼요.
+
+채팅창은 작아서
+동작 하나가 더 잘 보여요.
+
+■ 24개가 다 같은 얼굴이려면
+
+[[./x_p1222_req_08.jpg]]
+
+앞, 옆, 뒤 모습을 먼저 정해 두고 그려요.
+그래야 울어도 웃어도 같은 고양이예요.
+
+■ 만드는 순서
+
+1. 캐릭터가 있는지, 어디에 쓸지 이야기해요.
+2. 캐릭터 모습을 정해요.
+3. 넣을 말과 동작을 골라요.
+4. 그림을 먼저 보여 드려요.
+5. 움직임을 넣고 크기를 맞춰 보내 드려요.
+
+■ 받는 것
+
+· 움직이는 이모티콘 한 개
+· 멈춘 이모티콘 24개
+· 움직이는 이모티콘 24개
+
+필요한 만큼만 고르시면 돼요.
+처음이면 한 개부터 해 보세요.
+
+■ 자주 묻는 질문
+
+카카오톡 이모티콘도 되나요?
+카카오톡용은 만들지 않아요. 네이버 OGQ마켓용만 만들어요.
+
+글자 없이도 되나요?
+네, 글자가 없으면 여러 상황에 쓰기 좋아요.
+
+등록도 대신 해 주나요?
+OGQ마켓에 올리는 건 본인 계정으로 직접 하셔야 해요.'''),
+    dict(slug="topic-music-video", name="AI 뮤직비디오 제작", img="./c_happy_801.jpg",
+         st="AI 뮤직비디오 제작, 가사부터 영상까지",
+         desc="가사와 장면 구성부터 영상까지, AI 뮤직비디오 제작 과정을 Happy와 초랑이야기 뮤직비디오로 보여 드려요.",
+         rel=["p1230_happy", "p1223_happy", "p1222_happy", "p1224_anim"], btn="뮤직비디오 제작 문의", url=KAK,
+         body='''AI 뮤직비디오 제작,
+노래만 있어도 되고 이야기만 있어도 돼요.
+
+가사, 장면, 영상까지
+한 편으로 만들어 드려요.
+
+[[./c_happy_801.jpg]]
+
+■ AI 뮤직비디오 제작, 인물 편
+
+[[./c_happy_807.mp4]]
+
+Virtual Artist, Happy의
+「Black Glass of Water」예요.
+
+빨간 불 켜진 암실에서 시작해
+문을 열고 나가는 데까지 2분.
+영어 가사에 한글 자막을 같이 넣었어요.
+
+[[btn:뮤직비디오 전체 보기|https://youtu.be/diJH4YqLTCE]]
+
+■ 캐릭터 편
+
+[[./c_anim_72.jpg]]
+
+사람 대신 캐릭터가 불러도 돼요.
+초랑이야기 주제가 「우리들의 섬」은
+거북이와 흑표범 네 친구가 주인공이에요.
+
+[[./c_anim_80.mp4]]
+
+■ 만드는 순서
+
+1. 노래가 있는지, 어떤 이야기인지 들어요.
+2. 주인공의 얼굴과 옷을 정해요.
+3. 가사에 맞춰 장면 구성표를 만들어요.
+4. 확인받고 영상을 만들어요.
+5. 노래와 자막을 맞춰 보내 드려요.
+
+■ 받는 것
+
+· 1분 뮤직비디오, 세로와 가로
+· 노래 한 곡 (가사와 AI 작곡)
+· 15초 홍보 영상 한 편
+
+더 길게 만들고 싶으면
+15초씩 늘릴 수 있어요.
+
+■ 자주 묻는 질문
+
+제가 가진 노래로도 되나요?
+네, 직접 만든 곡이나 써도 되는 곡이면 돼요.
+
+실제 가수 얼굴을 넣을 수 있나요?
+유명인을 따라 만드는 작업은 하지 않아요. 새로 만든 인물이나 캐릭터로 해요.
+
+AI로 만든 인물이라고 알려야 하나요?
+네, AI 인물이 나오는 영상에는 AI로 만들었다고 적어 드려요.'''),
+    dict(slug="topic-local-character", name="지역 캐릭터 디자인", img="./x_p1216_req_01.jpg",
+         st="지역 캐릭터 디자인, 울산 고래 포포 이야기",
+         desc="지역의 이야기를 담은 캐릭터 디자인 과정이에요. 2026 울산 U잼 영상 공모전 장려상을 받은 아기 고래 포포로 보여 드려요.",
+         rel=["p1216_req", "p1230_req"], btn="캐릭터 디자인 문의", url=KCH,
+         body='''그 동네에만 있는 이야기,
+캐릭터 하나로 보여 줄 수 있어요.
+
+지역 캐릭터 디자인부터
+축제, 관광 홍보, 캠페인 영상까지 만들어요.
+
+[[./x_p1216_req_01.jpg]]
+
+■ 지역 캐릭터 디자인, 울산은 고래였어요
+
+주인공은 아기 귀신고래 포포.
+몸에 있는 하얀 무늬는
+귀신고래의 특징을 그대로 가져왔어요.
+
+[[./x_p1216_req_02.jpg]]
+
+엄마는 머리에 하얀 꽃무늬를 둘렀어요.
+가족은 닮으면서도 달라야 하니까요.
+
+■ 동네 사람이 알아보는 장소
+
+[[./x_p1216_req_06.jpg]]
+
+간절곶 소망우체통이에요.
+울산 사람이 보고 「어, 저기!」 하게
+실제 장소를 넣었어요.
+
+■ 영상으로 보기
+
+[[./c_req_2.mp4]]
+
+이 영상으로 2026 울산 U잼 영상 공모전
+AI영상 부문 장려상을 받았어요.
+
+■ 사람 모습의 캐릭터
+
+[[./c_req_401.jpg]]
+
+동물 말고 사람 모습도 돼요.
+락이와 동이는 옷 색과 무늬,
+어깨 위 동물로 성격을 나눴어요.
+
+■ 만드는 순서
+
+1. 지역 이름, 동물, 색, 이야기를 모아요.
+2. 주인공을 정하고 시안을 그려요.
+3. 앞, 옆, 뒤 모습을 만들어요.
+4. 표정과 포즈를 늘려요.
+5. 필요하면 영상까지 이어서 만들어요.
+
+■ 받는 것
+
+· 캐릭터 시안과 3면도
+· 표정과 포즈
+· 흰 배경 파일, 배경을 지운 파일
+· 홍보 영상 (따로 고르기)
+
+■ 자주 묻는 질문
+
+공모전에 낼 캐릭터도 되나요?
+공모전마다 AI 사용 규정이 달라요. 공고문을 먼저 보내 주세요.
+
+이름도 지어 주나요?
+네, 지역 이름과 이야기에서 같이 찾아요.'''),
+]
+# 새소식 글 아래 버튼을 주제에 맞는 페이지로 이어 줍니다.
+WORK_OF = {
+    "p1225_req": "topic-brand-character", "p1221_req": "topic-brand-character", "p1217_req": "topic-brand-character",
+    "p1229_req": "topic-moving-emoticon", "p1222_req": "topic-moving-emoticon",
+    "p1216_req": "topic-local-character", "p1226_req": "topic-local-character", "p1230_req": "topic-character-animation",
+    "p1230_happy": "topic-music-video", "p1223_happy": "topic-music-video", "p1222_happy": "topic-music-video", "p1224_anim": "topic-music-video",
+}
+
+
+def work_cards(skip=""):
+    return cards([(f"/news/{w['slug']}/", w["img"], w["name"], "작업 의뢰") for w in WORKS if w["slug"] != skip]).replace('class="grid"', 'class="grid wk"')
+
+
 def main():
     for d in ("wallpaper", "characters", "news", "en"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
@@ -604,7 +959,7 @@ def main():
     for w in WALLPAPERS:
         char = char_by_slug.get(w["character"], {})
         mon, mon_en = MONTH[w["mm"]]
-        desc = (f"피어나는기쁨.STUDIO {mon} 배경화면 '{w['title']}'입니다. "
+        desc = (f"피어나는기쁨 스튜디오 {mon} 배경화면 '{w['title']}'입니다. "
                 "아이폰용(1320×2868)과 갤럭시용(1440×3120)을 무료로 받을 수 있어요.")
         versions = ""
         for f in w["files"]:
@@ -678,6 +1033,9 @@ def main():
         tail = p["id"].split("_", 1)[-1]
         hub_btn = next((f'<a class="btn sub" href="{u}">{t}</a>' for k, u, t in HUBLINK
                         if p["id"].startswith("health_") and k == "health" or tail.startswith(k) or p["id"].endswith(k)), "")
+        if p["id"] in WORK_OF:
+            w = next(x for x in WORKS if x["slug"] == WORK_OF[p["id"]])
+            hub_btn = f'<a class="btn sub" href="/news/{w["slug"]}/">{esc(w["name"])} 과정 보기</a>'
         same = [i for i, q in zip(news_items, posts)
                 if q["category"] == p["category"] and q["id"] != p["id"]]
         others = (same + [i for i in news_items if i[0] != f"/news/{p['id']}/" and i not in same])[:6]
@@ -704,10 +1062,26 @@ def main():
 <h1>{esc(t['name'])}</h1>
 <p class="body">{esc(t['text'])}</p>
 <div class="btns">{btns}</div>
-{blog_list(its)}"""
+{("<h2>어떤 작업을 찾으세요?</h2>" + work_cards() + "<h2>작업 이야기</h2>") if t["k"] == "req" else ""}{blog_list(its)}"""
         path = f"news/{t['slug']}/"
         urls.append((page(path, t["name"], t["text"], body, its[0]["img"] if its else "", "CollectionPage",
                           st=t["st"], crumbs=[("홈", "/"), ("새소식", "/news/"), (t["name"], "/" + path)]), "", "0.9"))
+
+    # 작업 의뢰 키워드 페이지
+    for w in WORKS:
+        path = f"news/{w['slug']}/"
+        rel = [q for i in w["rel"] for q in posts if q["id"] == i]
+        ask = f'<div class="btns"><a class="btn" href="{w["url"]}">{esc(w["btn"])}</a><a class="btn sub" href="{MAIL}">메일로 문의</a></div>'
+        body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/news/topic-character/">작업 의뢰</a> › {esc(w['name'])}</p>
+<h1>{esc(w['name'])}</h1>
+{render_body(w['body'], w['name'])}
+<h2>문의하기</h2>
+<p class="body">{esc(w["name"])}, 어디에 쓸 건지\n언제까지 필요한지만 적어 주셔도 돼요.</p>
+{ask}
+<h2>실제 작업 이야기</h2>{blog_list(rel)}
+<h2>다른 작업도 보기</h2>{work_cards(w['slug'])}"""
+        urls.append((page(path, w["name"], w["desc"], body, w["img"], "Service", st=w["st"],
+                          crumbs=[("홈", "/"), ("작업 의뢰", "/news/topic-character/"), (w["name"], "/" + path)]), "", "0.9"))
 
     # 목록 페이지
     latest = max((p["date"].replace(".", "-") for p in posts), default="")
