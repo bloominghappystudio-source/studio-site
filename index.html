@@ -608,7 +608,27 @@ footer,footer::before{background:#F6E3DA!important}.more,.face .btns a:first-chi
 #work-sec .duo{height:clamp(150px,18vw,255px)}
 #wphome .wpc img{border-width:0!important;border-radius:26px}
 @media(max-width:900px){#wgrid{grid-auto-rows:280px!important;gap:12px!important}#wgrid .wc{border-radius:26px!important}#wgrid .th{height:54%!important}#wgrid .w7 .th{height:86%!important}#wgrid .w0 .th{height:60%!important;right:0!important}#wgrid .w1 .th{height:66%!important}#wgrid .w8 .th{height:100%!important}#work-sec .duo{height:210px}#chorang .pic{width:112%!important;margin-left:-6%!important;margin-right:-6%!important}}
-</style><style id="menufix">.drawer{height:100%;height:100dvh;padding-bottom:0!important}.drawer .dtop{flex:none}.drawer nav{flex:1;min-height:0;margin-top:14px!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))}.drawer nav a{flex:none}body.mopen{overflow:hidden!important}</style></head>
+</style><style id="menu1231">
+html{overflow-x:visible!important}
+/* 1231 목차: 캐릭터 카드. 안에서 스크롤됨 */
+.drawer{inset:0!important;width:100%!important;max-width:none;height:100%;height:100dvh;padding:0!important;background:linear-gradient(#FFF3EA,#FFE9E4 60%,#F6E6F6)!important;transform:translateY(-102%)!important;visibility:hidden;transition:transform .42s cubic-bezier(.3,.9,.3,1),visibility 0s .42s!important;overflow:hidden}
+.drawer.on{transform:none!important;visibility:visible;transition:transform .42s cubic-bezier(.3,.9,.3,1)!important}
+.drawer::after{display:none!important}
+.drawer .dtop{flex:none;height:68px!important;padding:0 14px 0 20px}
+.drawer .dtop .x{width:44px;height:44px;border-radius:50%;background:#5A2F48;color:#fff;font-size:18px;display:grid;place-items:center}
+.drawer nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin:0!important;padding:4px 14px calc(28px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(148px,calc((100dvh - 68px - 32px - 30px)/4));gap:10px!important;align-content:start}
+.drawer nav a{position:relative;display:block!important;width:auto!important;overflow:hidden;border-radius:22px;padding:12px 10px 0 12px!important;background:var(--g);color:#5A2F48!important;letter-spacing:-.03em!important;transition:transform .2s}
+.drawer nav a:hover{opacity:1!important}.drawer nav a:active{transform:scale(.96)!important}
+.drawer nav a span{position:relative;z-index:2;display:block!important;font:800 16px/1.22 "Pretendard Variable",Pretendard,sans-serif;word-break:keep-all}
+.drawer nav a small{display:none!important}
+.drawer nav a img{position:absolute;z-index:1;left:50%;bottom:-3px;transform:translateX(-50%);width:104%;max-width:none;height:68%;object-fit:contain;object-position:50% 100%}
+.drawer nav a.ph img{left:0;bottom:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.drawer nav a.ph::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(74,30,56,.62),rgba(74,30,56,0) 48%)}
+.drawer nav a.ph span{color:#fff}
+body.mopen{overflow:hidden!important}
+@media(min-width:620px){.drawer nav{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,calc((100dvh - 68px - 32px - 20px)/3));padding:8px 28px 36px!important;gap:16px!important}.drawer nav a{padding:20px!important;border-radius:28px}.drawer nav a span{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.drawer,.drawer.on{transition:none!important}}
+</style></head>
 <body>
 <header class="bar">
  <button class="burger" id="burger" aria-label="메뉴 열기"><i></i></button>
@@ -780,7 +800,7 @@ function fit(){const W=isl.clientWidth,H=isl.clientHeight;let sw,sh,oy;
  Object.assign(stage.style,{width:sw+'px',height:sh+'px',left:(W-sw)/2+'px',top:oy+'px'});}
 fit();addEventListener('resize',fit);addEventListener('load',fit);
 const dr=document.getElementById('drawer'),dim=document.getElementById('dim');
-const open=v=>{dr.classList.toggle('on',v);dim.classList.toggle('on',v);document.body.classList.toggle('mopen',v)};
+const open=v=>{dr.classList.toggle('on',v);dim.classList.toggle('on',v);document.body.classList.toggle('mopen',v);if(v)dr.querySelector('nav').scrollTop=0};
 document.getElementById('burger').onclick=()=>open(true);
 document.getElementById('dx').onclick=()=>open(false);dim.onclick=()=>open(false);
 const SV={
@@ -962,7 +982,7 @@ const IC={"news": "<path d=\"M4 10v4h3l7 4V6L7 10H4z\"/><path d=\"M17.5 9.5a3.5 
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!V.hidden){inDetail?grid():closeV()}});
  const WH=document.getElementById('wphome');if(WH)WPS.forEach((w,i)=>{const b=document.createElement('button');b.type='button';b.className='wpc';const im=document.createElement('img');im.src='wpt_'+w.m[0][1]+'.jpg';im.alt=w.n+' 배경화면';im.loading='lazy';const bb=document.createElement('b');bb.textContent=w.n;const sp=document.createElement('span');sp.textContent=[...new Set(w.m.map(x=>x[0].split(' ver')[0]))].join(' · ')+' 배경화면';b.append(im,bb,sp);b.onclick=()=>openWPWork(i);WH.append(b)});
 }
-document.querySelectorAll('.drawer nav a[data-i]').forEach(a=>a.insertAdjacentHTML('afterbegin',lic('ica',a.dataset.i)));{const IN={happy:'Virtual Influencer, Happy. AD · LOOKBOOK · STORY. 화보는 Instagram, 뮤직비디오는 YouTube에서.',anim:'하트 모양 섬에 사는 거북이 초초와 랑랑의 이야기, 초랑이야기. 캐릭터부터 장면, 노래까지 피어나는기쁨이 직접 만들어요.',tale:'한복 입은 고양이들이 들려주는 우리 옛이야기. 흥부와 놀부부터 시작해요. 아기부터 어른까지, 잠들기 전에 같이 보세요.',sticker:'초초·랑랑, 우우·이이, 탕탕이·방방이까지. 우리 캐릭터들을 네이버 OGQ 마켓 이모티콘으로 만나 보세요.',myo:'류하가 웹툰으로 풀어 주는 사주 · 타로, 묘성재. 내 생년월일로만 그려지는 이야기를 넘겨 보며 읽어요.',fit:'트레이너를 위한 PT 회원관리, 해피핏. 회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.',health:'해피핏 피니가 한 장씩 정리한 식단·영양·운동 건강상식이에요. 숫자는 식약처·질병관리청·영양소 섭취기준 원문으로 확인했어요.',tino:'말랑말랑 공룡 친구들이 떡집을 열었어요. 켜 두기만 해도 떡이 쪄지는 힐링 방치형 게임, 티노네 방앗간.',jj:'몰려오는 쫀떡이들을 막아라! 우우와 이이, 펫 탕탕이·방방이가 활약하는 모바일 액션 게임이에요.',bn:'녹음하면 고양이가 받아 적어 주는 노트, 받아냥. 쿠키 · 라떼 · 쪼꼬 · 모찌 네 마리가 기록을 도와줘요.',req:'캐릭터 하나로 애니메이션 · 이모티콘 · 게임까지. 지역 · 브랜드 캐릭터와 홍보 영상을 피어나는기쁨이 만들어요.'};window.NIN=IN;
+const MG={"wall": ["", "p"], "anim": ["linear-gradient(160deg,#FFE3AE,#FFC79F)", ""], "tale": ["linear-gradient(160deg,#D5E0FA,#E9CDEB)", ""], "happy": ["", "p"], "sticker": ["linear-gradient(160deg,#DDD0F7,#F0C9E4)", ""], "myo": ["", "p"], "fit": ["linear-gradient(160deg,#FFD3CB,#F6B6CB)", ""], "health": ["linear-gradient(160deg,#FFF0CB,#FFD3B4)", ""], "tino": ["linear-gradient(160deg,#FFDCC6,#FBBFC6)", ""], "jj": ["linear-gradient(160deg,#C2D5F8,#E7C8E8)", ""], "bn": ["linear-gradient(160deg,#F1D5F2,#FBCBD3)", ""], "req": ["linear-gradient(160deg,#FFD0B0,#F7B3BE)", ""]};document.querySelectorAll('.drawer nav a[data-i]').forEach(a=>{const g=MG[a.dataset.i];a.style.setProperty('--g',g[0]);if(g[1])a.className='ph';a.insertAdjacentHTML('beforeend','<img src="mn_'+a.dataset.i+'.webp" alt="" decoding="async">')});{const IN={happy:'Virtual Influencer, Happy. AD · LOOKBOOK · STORY. 화보는 Instagram, 뮤직비디오는 YouTube에서.',anim:'하트 모양 섬에 사는 거북이 초초와 랑랑의 이야기, 초랑이야기. 캐릭터부터 장면, 노래까지 피어나는기쁨이 직접 만들어요.',tale:'한복 입은 고양이들이 들려주는 우리 옛이야기. 흥부와 놀부부터 시작해요. 아기부터 어른까지, 잠들기 전에 같이 보세요.',sticker:'초초·랑랑, 우우·이이, 탕탕이·방방이까지. 우리 캐릭터들을 네이버 OGQ 마켓 이모티콘으로 만나 보세요.',myo:'류하가 웹툰으로 풀어 주는 사주 · 타로, 묘성재. 내 생년월일로만 그려지는 이야기를 넘겨 보며 읽어요.',fit:'트레이너를 위한 PT 회원관리, 해피핏. 회원이 떠나지 않는 관리, 그 노하우를 그대로 담았어요.',health:'해피핏 피니가 한 장씩 정리한 식단·영양·운동 건강상식이에요. 숫자는 식약처·질병관리청·영양소 섭취기준 원문으로 확인했어요.',tino:'말랑말랑 공룡 친구들이 떡집을 열었어요. 켜 두기만 해도 떡이 쪄지는 힐링 방치형 게임, 티노네 방앗간.',jj:'몰려오는 쫀떡이들을 막아라! 우우와 이이, 펫 탕탕이·방방이가 활약하는 모바일 액션 게임이에요.',bn:'녹음하면 고양이가 받아 적어 주는 노트, 받아냥. 쿠키 · 라떼 · 쪼꼬 · 모찌 네 마리가 기록을 도와줘요.',req:'캐릭터 하나로 애니메이션 · 이모티콘 · 게임까지. 지역 · 브랜드 캐릭터와 홍보 영상을 피어나는기쁨이 만들어요.'};window.NIN=IN;
 document.querySelectorAll('.drawer nav a[data-k]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(false);const i=a.dataset.i;if(IN[i]&&window.openNewsF){setTimeout(()=>openNewsF(a.querySelector('span').childNodes[0].textContent,p=>(p.k||[]).includes(i),IN[i],i==='req',i),250);return}const b=document.querySelector('.hs[data-k="'+a.dataset.k+'"]');setTimeout(()=>show(+a.dataset.k,b),250)}))}
 {const mb=document.getElementById('mailb'),mp=document.getElementById('mailpop');mb.onclick=e=>{e.stopPropagation();mp.hidden=!mp.hidden;mb.setAttribute('aria-expanded',!mp.hidden)};
 document.addEventListener('click',e=>{if(!mp.hidden&&!mp.contains(e.target)){mp.hidden=true;mb.setAttribute('aria-expanded','false')}});
