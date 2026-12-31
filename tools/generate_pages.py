@@ -15,6 +15,7 @@ import json
 import re
 import shutil
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -294,6 +295,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
 <title>{esc(st or title)} | {SITE}</title>
 <meta name="description" content="{esc(" ".join(desc.split()))}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="{SITE}" href="{BASE}/news/rss.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(st or title)}">
@@ -940,6 +942,39 @@ def work_cards(skip=""):
     return cards([(f"/news/{w['slug']}/", w["img"], w["name"], "작업 의뢰") for w in WORKS if w["slug"] != skip]).replace('class="grid"', 'class="grid wk"')
 
 
+def page_images(url):
+    """페이지 본문에 실제로 나오는 그림을 사이트맵에 넣어 이미지 검색에 걸리게 합니다."""
+    f = ROOT / url[len(BASE):].lstrip("/") / "index.html"
+    if not f.exists():
+        return ""
+    main = f.read_text(encoding="utf-8").split("<h1", 1)[-1].split("함께 보면", 1)[0]
+    seen = []
+    for m in re.findall(r'<img[^>]+src="([^"]+)"', main):
+        u = abs_url(html.unescape(m)) if not m.startswith("data:") else ""
+        if u.startswith(BASE) and u not in seen and (ROOT / u[len(BASE) + 1:]).exists():
+            seen.append(u)
+    return "".join(f"    <image:image><image:loc>{esc(u)}</image:loc></image:image>\n" for u in seen[:20])
+
+
+def write_rss(posts):
+    """네이버 서치어드바이저와 구독기에서 읽는 새 글 목록(news/rss.xml)입니다."""
+    kst = timezone(timedelta(hours=9))
+    out = []
+    for p in posts[:50]:
+        u = f"{BASE}/news/{p['id']}/"
+        d = datetime.strptime(p["date"], "%Y.%m.%d").replace(hour=9, tzinfo=kst) if p["date"] else datetime.now(kst)
+        img = f'<img src="{abs_url(p["img"])}"><br>' if p["img"] else ""
+        text = img + esc(p["body"]).replace("\n", "<br>")
+        out.append(f"<item><title>{esc(p['title'])}</title><link>{u}</link><guid>{u}</guid>"
+                   f"<category>{esc(p['category'])}</category><pubDate>{format_datetime(d)}</pubDate>"
+                   f"<description>{esc(text)}</description></item>\n")
+    (ROOT / "news" / "rss.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        f"<title>{SITE}</title><link>{BASE}/</link>"
+        "<description>캐릭터, 애니메이션, 스티커, 무료 배경화면 새소식</description><language>ko</language>\n"
+        + "".join(out) + "</channel></rss>\n", encoding="utf-8")
+
+
 def main():
     for d in ("wallpaper", "characters", "news", "en"):
         shutil.rmtree(ROOT / d, ignore_errors=True)
@@ -1124,12 +1159,15 @@ def main():
     entries = "".join(
         f"  <url>\n    <loc>{u}</loc>\n"
         + f"    <lastmod>{max(d, REVISED)}</lastmod>\n"
-        + f"    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n  </url>\n"
+        + f"    <changefreq>weekly</changefreq>\n    <priority>{pr}</priority>\n"
+        + page_images(u) + "  </url>\n"
         for u, d, pr in urls)
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+        ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + entries + "</urlset>\n", encoding="utf-8")
+    write_rss(posts)
     print(f"생성 완료: 페이지 {len(urls) - 1}개, sitemap URL {len(urls)}개")
 
 
