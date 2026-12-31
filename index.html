@@ -465,6 +465,149 @@ img.lic{object-fit:contain;display:block}
 .story,.face,.chr,.wres{word-break:keep-all}.face .say{flex-wrap:wrap}.face .say .sl{white-space:nowrap;font-weight:600}
 @media(max-width:760px){.face .say{justify-content:center;text-align:center}}
 .face#chorang .pic{background:none;border-radius:28px;aspect-ratio:auto;overflow:hidden;box-shadow:0 24px 50px -24px rgba(120,60,20,.45)}.face#chorang .pic img{width:100%;filter:none;display:block}
+</style><style id="d1231">
+/* 1231 새 디자인: 하트섬 아래쪽만. 색은 섬 그림에서 (바다·모래·노랑·풀·꽃) */
+:root{--c-sea:#7ACDFD;--c-sand:#FFE9C2;--c-sun:#FFD23F;--c-pink:#FFB3CC;--c-grass:#BCE67E;--c-lilac:#D6C4FA;--c-paper:#FFFDF8;--k:#2C2C2A}
+.sec{position:relative;scroll-margin-top:60px}
+.wv::before{content:"";position:absolute;left:0;right:0;top:-31px;height:32px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C60 6 110 6 165 20S275 36 335 20 440 4 505 18 610 36 670 20 780 5 840 19 950 35 1010 20 1120 6 1200 22V40H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C60 6 110 6 165 20S275 36 335 20 440 4 505 18 610 36 670 20 780 5 840 19 950 35 1010 20 1120 6 1200 22V40H0Z'/%3E%3C/svg%3E") 0 0/100% 100%;z-index:2;pointer-events:none}
+.st,.story h2.sth,.face h2.fh{font:800 clamp(34px,5vw,64px)/1.12 "Pretendard Variable",Pretendard,sans-serif!important;letter-spacing:-.035em;color:var(--k)!important}
+.sd{font-size:17px;color:#4b463e;margin-top:12px}
+.sh{margin-bottom:36px}
+.more{border:0!important;background:var(--k);color:#fff;padding:13px 22px;font-weight:700}
+.more:hover{background:#000}
+/* 바닷가에 모인 친구들 */
+.story{background:var(--c-sea)!important;padding-top:clamp(56px,7vw,96px);padding-bottom:0;overflow:hidden}
+.story .wrap{max-width:1180px}
+.story h2.sth{margin:0 0 22px!important}
+.story p{color:#12344a;font-size:18px;line-height:1.85;margin:0 0 12px}
+.cast{display:flex;align-items:flex-end;justify-content:center;max-width:1240px;margin:clamp(30px,4vw,56px) auto -26px;padding:0}
+.cast img{display:block;width:auto;height:clamp(150px,20vw,270px);margin:0 -.4%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.cast img:nth-child(even){height:clamp(132px,17.4vw,236px)}
+.cast img:hover{transform:translateY(-14px) rotate(-2deg)}
+/* 주인공 */
+#chorang{background:var(--c-sun);z-index:1;padding-top:clamp(72px,8vw,120px);padding-bottom:clamp(72px,8vw,120px)}
+#chorang .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px)}
+#chorang .wrap{max-width:1180px}body,html{overflow-x:clip}#chorang .pic{order:2;align-self:end;margin-bottom:calc(-1*clamp(84px,9vw,132px));background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+#chorang .pic img{width:100%!important;max-width:none}@media(min-width:1300px){#chorang .pic img{width:88%!important;margin:0 auto;display:block}}
+.face .who{color:#5a4500;font-size:17px}
+.face li{color:#3b2f06;font-size:18px}.face li:before{background:var(--k)}
+.face .say{background:none;box-shadow:none;padding:0;display:block}
+.face .say .sl{display:block;font-size:14px;color:#5a4500}
+.face .say q{display:inline-block;margin-top:8px;position:relative;background:#fff;border-radius:22px;padding:14px 20px;color:var(--k);font:700 18px/1.45 "Pretendard Variable",Pretendard,sans-serif;quotes:none}
+@media(min-width:761px){.face .say q::after{content:"";position:absolute;right:-13px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:15px solid #fff;border-right:0}}
+.face .btns a+a{background:transparent;border:2px solid var(--k);font-weight:700}
+/* 섬 친구들: 친구마다 자기 색 */
+#works{background:var(--c-paper);z-index:1}
+#wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(270px,25vw,320px);gap:18px;grid-template-areas:"jj tn tn pn" "jj ht bn my" "cr cr bb my"}
+#wgrid .wc{position:relative;border-radius:30px;box-shadow:none;background:var(--b);overflow:hidden;padding:24px;justify-content:flex-start;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+#wgrid .wc:hover{transform:translateY(-6px)}
+#wgrid .th{position:absolute;background:none;aspect-ratio:auto;right:var(--r,4%);bottom:var(--bt,-4%);height:var(--h,62%);width:auto;max-width:none;object-fit:contain;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+#wgrid .wc:hover .th{transform:scale(1.05) rotate(-2deg)}
+#wgrid .tx{position:relative;z-index:1;padding:0;gap:6px}
+#wgrid .wc b{font:800 clamp(21px,2vw,27px)/1.18 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.03em;color:var(--k);word-break:keep-all}
+#wgrid .wc .tx>span:last-child{font-size:14.5px;line-height:1.5;color:#3c3a34;word-break:keep-all;max-width:22em}
+#wgrid .wc .tg{background:none;color:#3c3a34;padding:0;margin:0;font-size:13px;font-weight:700}
+#wgrid .w8{padding:0}#wgrid .w8 .tx{padding:24px}#wgrid .w8 .th{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#wgrid .w8 .tx::before{content:"";position:absolute;inset:0 0 -60px;background:linear-gradient(rgba(60,20,60,.8),rgba(60,20,60,.55) 60%,rgba(60,20,60,0));z-index:-1}
+#wgrid .w8 b,#wgrid .w8 .tx>span:last-child,#wgrid .w8 .tg{color:#fff!important}
+#wgrid .w1 .th{width:100%;height:66%;object-position:50% 100%}
+/* 새소식: 사진 안 잘리게 */
+#news-sec{background:var(--c-pink)!important;z-index:1}
+#nhome{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#nhome .nc{border-radius:30px;box-shadow:none;padding:0;transition:transform .3s}
+#nhome .nc:hover{transform:translateY(-5px)}
+#nhome .nc img{aspect-ratio:4/5;object-position:50% 40%}
+#nhome .nc .tx{padding:20px 24px 26px}
+#nhome .nc strong{font-size:20px;line-height:1.4;letter-spacing:-.02em}
+#nhome strong{font-weight:800;word-break:keep-all}
+#nhome .ntag{background:none!important;color:#a02c5a;padding:0;font-size:13px;font-weight:700}
+#nhome time{color:#6b6457}
+/* 배경화면: 폰에 넣어 보여 주기 */
+#wp-sec{background:var(--c-lilac);z-index:1}
+#wphome{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px;align-items:start}
+#wphome .wpc{padding:0;transition:transform .35s cubic-bezier(.3,1.4,.5,1);gap:6px;text-align:center}
+#wphome .wpc:nth-child(even){margin-top:34px}
+#wphome .wpc:hover{transform:translateY(-10px)}
+#wphome .wpc img{aspect-ratio:1320/2868;border-radius:24px;border:5px solid var(--k)!important;box-shadow:none!important;margin-bottom:6px}
+#wphome .wpc b{font-weight:800;font-size:16px}#wphome .wpc span{color:#4d4366}
+/* 작업 의뢰 */
+#work-sec{background:var(--c-grass);color:var(--k);z-index:1;padding-bottom:clamp(90px,9vw,140px)}
+#work-sec .sd{color:#33451a}
+#work-sec .sh{position:relative;padding-right:min(30%,300px)}
+#work-sec .duo{position:absolute;right:0;bottom:-74px;height:clamp(130px,19vw,250px);width:auto}
+#work-sec .wbadge{background:var(--k);color:#fff}#work-sec .wbadge i{background:var(--c-sun);color:var(--k)}
+.wres .im{background:#fff;border-radius:26px}
+.wres figcaption{color:var(--k);font-weight:700;font-size:15.5px}.wres figcaption small{color:#3f5222;font-weight:500;font-size:13.5px}
+.wres .aw{box-shadow:none}
+.cgrid{gap:16px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.cgrid .cc{grid-column:span 2;background:#fff;border:0;border-radius:26px;padding:26px 26px 24px;color:var(--k);transition:transform .3s}
+.cgrid .cc:nth-child(n+4){grid-column:span 3}
+.cgrid .cc:hover{background:#fff;transform:translateY(-5px)}
+.cc b{color:var(--k);font-weight:800;font-size:22px;letter-spacing:-.02em}.cc span{color:#4b463e}.cc .pr{color:var(--k);font-size:26px;letter-spacing:-.03em}
+.cc em{color:#35600a;font-weight:700;margin-top:auto;padding-top:10px}
+.cc .km{background:var(--c-grass);color:var(--k)}
+footer{z-index:2}footer::before{top:-31px!important;height:32px!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C60 6 110 6 165 20S275 36 335 20 440 4 505 18 610 36 670 20 780 5 840 19 950 35 1010 20 1120 6 1200 22V40H0Z'/%3E%3C/svg%3E") 0 0/100% 100%!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22C60 6 110 6 165 20S275 36 335 20 440 4 505 18 610 36 670 20 780 5 840 19 950 35 1010 20 1120 6 1200 22V40H0Z'/%3E%3C/svg%3E") 0 0/100% 100%!important}#wgrid .w0 .tx{max-width:40%}.st,.sth,.fh{text-wrap:balance}.sd,.story p,.wbadge,.cc,.about{word-break:keep-all}
+/* 폰 */
+@media(max-width:900px){
+ #wphome{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(18px,4vw,48px));padding:4px clamp(18px,4vw,48px) 14px;scrollbar-width:none}
+ #wphome::-webkit-scrollbar{display:none}
+ #wphome .wpc{flex:0 0 158px;scroll-snap-align:center}#wphome .wpc:nth-child(even){margin-top:0}
+ .cgrid .cc,.cgrid .cc:nth-child(n+4){grid-column:1/-1}
+ #wgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:246px;gap:12px;grid-template-areas:"tn tn" "jj pn" "jj ht" "cr cr" "bn my" "bb my"}
+ #wgrid .wc{border-radius:24px;padding:18px}#wgrid .w8{padding:0}#wgrid .w8 .tx{padding:18px}#wgrid .w7 .tx,#wgrid .w0 .tx{max-width:46%}#wgrid .w2 .th,#wgrid .w3 .th,#wgrid .w5 .th,#wgrid .w4 .th{height:45%}#wgrid .w0 .th{height:62%}#wgrid .w0 .tx{max-width:48%}#wgrid .w8 .tx::before{bottom:-90px}
+ #wgrid .wc b{font-size:20px}#wgrid .wc .tx>span:last-child{font-size:13.5px}
+}
+@media(min-width:761px){.story .wrap{position:relative;z-index:2}}
+@media(max-width:760px){
+ .sec{padding-top:60px;padding-bottom:76px}
+ .story{padding-top:44px;padding-bottom:0}.story p{font-size:16.5px}
+ .cast{flex-wrap:wrap;margin-top:22px;row-gap:0}.cast img,.cast img:nth-child(even){height:108px;margin:0}
+ .cast img:nth-child(n+4){height:128px;margin-top:-6px;position:relative}.cast{margin-left:-10px;margin-right:-10px}.cast .fl{height:47vw!important;max-height:190px;margin-top:-20px!important}.cast img:nth-child(6),.cast img:nth-child(7){height:27vw!important;max-height:112px;margin:0 -3px!important}.cast img{order:1}.cast .fl,.cast img:nth-child(6),.cast img:nth-child(7){order:2}.cast img:nth-child(4),.cast img:nth-child(5){height:108px!important;margin-top:0!important}
+ #chorang .wrap{grid-template-columns:1fr}#chorang .pic{max-width:none;margin-bottom:-94px}#chorang .pic img{width:100%!important;margin:0}
+ #nhome{grid-template-columns:1fr}#nhome .nc{border-radius:24px}
+ #nhome .nc:not(:first-child){flex-direction:row;align-items:center}#nhome .nc:not(:first-child) img{width:38%;flex:none}#nhome .nc:not(:first-child) .tx{padding:14px 16px}#nhome .nc:not(:first-child) strong{font-size:16.5px}
+ #work-sec .sh{padding-right:0}#work-sec .duo{position:static;height:150px;margin:0 auto -8px;order:-1}
+ .wres .im{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){.cast img,.wc,.wc .th,.nc,.wpc,.cc{transition:none!important}}
+
+
+.cast .fl{height:clamp(240px,31vw,420px)!important}
+.cast img:nth-child(6){position:relative;z-index:1;margin-left:-2.6%!important}
+.face .btns a:first-child{background:var(--k)}
+/* 톤 낮춘 색 (크림 바탕 + 우유 탄 색) */
+:root{--k:#3F352E;--c-paper:#FBF7EF}
+body{background:var(--c-paper)}
+.story{background:linear-gradient(#7ACDFD 0,#A9DDF6 16%,#DCEEF3 44%,#F6F3EA 78%,#FBF7EF 100%)!important}
+.story p{color:#4a5560}
+#chorang{background:#F7EBC9}.face .who,.face .say .sl{color:#8a7440}.face li{color:#5a4a34}.face li:before{background:#D9B457}
+#works,#news-sec{background:var(--c-paper)!important}#news-sec::before{display:none}#news-sec{padding-top:0}
+#wgrid .wc .tx>span:last-child,#wgrid .wc .tg{color:#6b5f55}
+#nhome .nc{background:#fff;box-shadow:0 14px 34px -22px rgba(90,70,40,.35)}#nhome .ntag{color:#A8706C}
+.sd{color:#7b6f63}
+#wp-sec{background:#F4E6E1}#wphome .wpc img{border-color:#fff!important;box-shadow:0 18px 34px -20px rgba(110,70,60,.5)!important}#wphome .wpc span{color:#8a7570}
+#work-sec{background:#E4E9D9}#work-sec .sd,.wres figcaption small{color:#6d7560}
+#work-sec .wbadge{background:#fff;color:var(--k)}#work-sec .wbadge i{background:#F0D58A;color:var(--k)}.wres .aw{background:#fff;color:var(--k)}
+.cc .km{background:#E4E9D9;color:#56633F}.cc em{color:#6B7F4B}.cc span{color:#7b6f63}
+footer{background:#EFE6D8}footer::before{background:#EFE6D8!important}
+#wgrid .w8 .tx::before{background:linear-gradient(rgba(74,50,58,.78),rgba(74,50,58,.5) 60%,rgba(74,50,58,0))}
+</style><style>:root{--k:#5A2F48;--c-paper:#FFF8F3}body{background:#FFF8F3}.story{background:linear-gradient(#7ACDFD 0,#B9C9F3 26%,#EBC6E0 52%,#FFD5C2 80%,#FFD0B8 100%)!important}.story p{color:#5A2F48;opacity:.85}
+#chorang{background:linear-gradient(#FFD0B8,#F8C0CE)!important}#chorang li{color:#5A2F48}#chorang li::before{background:#5A2F48!important}.face .who,.face .say .sl{color:#80586A!important}.face .say q{color:#5A2F48!important}.sd{color:#80586A!important}
+#wp-sec{background:linear-gradient(#E9D3F1,#FBD6DA)!important}#wphome .wpc span{color:#80586A!important}#work-sec{background:linear-gradient(#FFDBC5,#FFE9CF)!important}#work-sec .sd,.wres figcaption small{color:#80586A!important}
+#chorang::before{background:#FFD0B8!important}#wp-sec::before{background:#E9D3F1!important}#work-sec::before{background:#FFDBC5!important}
+footer,footer::before{background:#F6E3DA!important}.more,.face .btns a:first-child{background:#5A2F48!important;color:#fff!important}
+#work-sec .wbadge i{background:#5A2F48!important;color:#fff!important}.cc .km{background:#FFF8F3;color:#5A2F48}.cc em{color:#5A2F48!important}#nhome .ntag{color:#5A2F48!important}#wgrid .wc .tx>span:last-child,#wgrid .wc .tg{color:#80586A}
+#wgrid .w0{background:linear-gradient(150deg,#FFE1A8,#FFC49C)!important}#wgrid .w5{background:linear-gradient(150deg,#FFC9BC,#F2AFC4)!important}#wgrid .w3{background:linear-gradient(150deg,#E6D4F5,#F9CFE0)!important}#wgrid .w1{background:linear-gradient(170deg,#B9CDF6,#F1C9E2)!important}#wgrid .w7{background:linear-gradient(150deg,#FFE9C4,#FFCBB4)!important}#wgrid .w2{background:linear-gradient(150deg,#FFD9C4,#F7BFC8)!important}#wgrid .w4{background:linear-gradient(150deg,#D8CBF4,#EEC6E4)!important}.st,.story h2.sth{font-size:clamp(40px,6vw,84px)!important;letter-spacing:-.05em}.story h2.sth{margin-bottom:18px!important}
+#chorang{padding-top:clamp(56px,6vw,90px)!important}#chorang .wrap{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:0!important}#chorang .wrap>div:not(.pic){display:contents}
+#chorang h2.fh{order:1;font-size:clamp(78px,17vw,250px)!important;letter-spacing:-.08em;line-height:.95!important;color:#FFF3EA!important;white-space:nowrap;margin:0!important;text-align:center}
+#chorang .pic{order:2!important;width:min(720px,100%);max-width:none!important;margin:clamp(-46px,-3.2vw,-14px) auto 0!important;align-self:center!important;position:relative;z-index:1}#chorang .pic img{width:100%!important;margin:0!important}
+#chorang .who{order:3;margin:26px 0 10px;font-size:19px}#chorang ul{order:4;text-align:left;margin:0 0 18px}#chorang .say{order:5}.face .say q{background:#fff}.face .say q::after{display:none}#chorang .btns{order:6}
+#wgrid{grid-auto-rows:clamp(330px,30vw,400px)!important;gap:20px!important}#wgrid .wc{border-radius:36px!important}#wgrid .th{height:68%!important;right:50%!important;transform:translateX(50%)}#wgrid .wc:hover .th{transform:translateX(50%) scale(1.05)!important}
+#wgrid .w7 .th,#wgrid .w0 .th{right:3%!important;transform:none;height:92%!important}#wgrid .w0 .th{height:68%!important}#wgrid .w5 .th,#wgrid .w2 .th{max-width:96%!important;object-fit:contain;object-position:50% 100%}#wgrid .w1 .th{height:72%!important}#wgrid .w8 .th{height:100%!important;right:0!important;transform:none!important}
+#wgrid .wc b{font-size:clamp(24px,2.4vw,34px)!important}
+#work-sec .duo{height:clamp(150px,18vw,255px)}
+#wphome .wpc img{border-width:0!important;border-radius:26px}
+@media(max-width:900px){#wgrid{grid-auto-rows:280px!important;gap:12px!important}#wgrid .wc{border-radius:26px!important}#wgrid .th{height:54%!important}#wgrid .w7 .th{height:86%!important}#wgrid .w0 .th{height:60%!important;right:0!important}#wgrid .w1 .th{height:66%!important}#wgrid .w8 .th{height:100%!important}#work-sec .duo{height:210px}#chorang .pic{width:112%!important;margin-left:-6%!important;margin-right:-6%!important}}
 </style></head>
 <body>
 <header class="bar">
@@ -572,32 +715,33 @@ img.lic{object-fit:contain;display:block}
 </div>
 
 <section class="sec story" id="story" aria-labelledby="t-story">
- <div class="wrap"><p class="eb">하트 섬 이야기</p><h2 class="sth" id="t-story">기쁨이 피어나면, 섬이 자라요</h2>
+ <div class="wrap"><h2 class="sth" id="t-story">기쁨이 피어나면, 섬이 자라요</h2>
  <p>「피어나는기쁨」에서 태어난 바다 위 하트 섬.<br>누군가 웃으면, 피니 머리 위 꽃이 활짝 피어요.</p>
  <p>그래서 친구들은 오늘도 누군가를 웃게 할 걸 만들어요.</p>
  <p>하트 꼬리 끝은 아직 비어 있어요. 다음 친구를 기다리면서요.</p></div>
+ <div class="cast"><img src="ch_roji.webp" alt="아기 흑표범 로지" width="422" height="620" loading="lazy"><img src="ch_hati.webp" alt="아기 흑표범 하티" width="480" height="578" loading="lazy"><img src="ch_fly2.webp" alt="양 풍선을 잡고 나란히 날아오르는 거북이 초초와 랑랑" width="760" height="787" loading="lazy" class="fl"><img src="ch_pini.webp" alt="꽃봉오리 정령 피니" width="411" height="620" loading="lazy"><img src="ch_uu.webp" alt="쫀떡 대소동 우우" width="394" height="620" loading="lazy"><img src="ch_ii.webp" alt="쫀떡 대소동 이이" width="435" height="620" loading="lazy"><img src="ch_bnp.webp" alt="받아냥 고양이" width="426" height="620" loading="lazy"></div>
 </section>
-<section class="sec face" id="chorang" aria-labelledby="t-chorang">
- <div class="wrap"><div class="pic"><img src="chorang_face.jpg" alt="노을 아래에서 손을 맞잡은 거북이 초초와 랑랑" loading="lazy" width="1280" height="1200"></div>
- <div><p class="eb">이 섬의 주인공</p><h2 class="fh" id="t-chorang">초초와 랑랑</h2><p class="who">연못마을 단짝 거북이 · 「초랑이야기」 주인공</p>
+<section class="sec face wv" id="chorang" aria-labelledby="t-chorang">
+ <div class="wrap"><div class="pic"><img src="ch_ride2.webp" alt="아기 양을 타고 만세 하는 초초와 놀라서 바라보는 랑랑" width="1000" height="1119" loading="lazy"></div>
+ <div><h2 class="fh" id="t-chorang">초초와 랑랑</h2><p class="who">연못마을 단짝 거북이 · 「초랑이야기」 주인공</p>
  <ul><li><b>초초</b> 겁은 많아도, 친구 일엔 용감해요.</li><li><b>랑랑</b> 처음 본 친구에게도 먼저 다가가요.</li></ul>
  <p class="say"><span class="sl">랑랑의 말버릇</span> <q>초초야! 우리 오늘은 좀 더 멀리 가 볼까?</q></p>
  <div class="btns"><a href="https://www.youtube.com/watch?v=69q-SIJFRCI" target="_blank" rel="noopener">초랑이야기 보러 가기</a><a href="https://ogqmarket.naver.com/creators/bloomhappy_studio" target="_blank" rel="noopener">초초랑랑 이모티콘</a></div></div></div>
 </section>
-<section class="sec" id="works" aria-labelledby="t-works">
+<section class="sec wv" id="works" aria-labelledby="t-works">
  <div class="wrap"><div class="sh"><div><h2 class="st" id="t-works">섬 친구들</h2><p class="sd">섬 곳곳에 친구들이 살아요. 누르면 성격부터 만나요</p></div></div>
  <div class="wgrid" id="wgrid"></div></div>
 </section>
-<section class="sec alt" id="news-sec" aria-labelledby="t-news">
+<section class="sec alt wv" id="news-sec" aria-labelledby="t-news">
  <div class="wrap"><div class="sh"><div><h2 class="st" id="t-news">새소식</h2><p class="sd">피어나는기쁨에서 새로 나온 것들</p></div><button type="button" class="more" id="newsAll">전체 보기 →</button></div>
  <div class="ngrid" id="nhome"></div></div>
 </section>
-<section class="sec" id="wp-sec" aria-labelledby="t-wp">
+<section class="sec wv" id="wp-sec" aria-labelledby="t-wp">
  <div class="wrap"><div class="sh"><div><h2 class="st" id="t-wp">배경화면</h2><p class="sd">매달 새로 그려요 · 아이폰 · 갤럭시</p></div><button type="button" class="more" id="wpAll">전체 보기 →</button></div>
  <div class="wpgrid" id="wphome"></div></div>
 </section>
-<section class="sec cta" id="work-sec" aria-labelledby="t-work">
- <div class="wrap"><div class="sh"><div><h2 class="st" id="t-work">작업 의뢰</h2><p class="sd">섬 친구들을 만든 방식 그대로, 내 캐릭터를 만들어 드려요</p></div></div>
+<section class="sec cta wv" id="work-sec" aria-labelledby="t-work">
+ <div class="wrap"><div class="sh"><div><h2 class="st" id="t-work">작업 의뢰</h2><p class="sd">섬 친구들을 만든 방식 그대로, 내 캐릭터를 만들어 드려요</p></div><img src="ch_pinis.webp" alt="꽃봉오리 정령 피니와 아기 양" width="480" height="448" loading="lazy" class="duo"></div>
  <p class="wbadge"><i>★</i>2026 울산광역시 U잼 영상 공모전 AI 부문 장려상</p>
  <div class="wres">
   <figure><div class="im"><img src="w_ulsan.jpg" alt="고래 이야기가 흐르는 바다, 울산 애니메이션 장면" loading="lazy"></div><span class="aw">★ 장려상</span><figcaption>고래 이야기가 흐르는 바다, 울산<small>지역 홍보 애니메이션 · 캐릭터·음악까지</small></figcaption></figure>
@@ -727,8 +871,8 @@ function hide(){pop.classList.remove('on');if(last)last.focus();}
 document.querySelectorAll('.hs').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k,b)));
 document.getElementById('cx').onclick=hide;
 {const WK=[[0,'초초·랑랑','연못마을 촬영장','조심성 많은 초초와 먼저 다가가는 랑랑'],[5,'하티와 로지','하티와 로지의 작업실','말은 적지만 든든한 오빠와 장난꾸러기 막내'],[8,'묘성재 안내자들','달빛 언덕','사주와 타로를 이야기처럼 풀어 주는 네 사람'],[3,'피니','피니의 화분 광장','느긋하고, 친구가 웃으면 제일 먼저 따라 웃어요'],[1,'우우·이이','쫀떡 놀이터','몰려오는 쫀떡을 막는 씩씩한 둘'],[7,'티노·브리·토피','티노네 떡 방앗간','밤 9시엔 일을 멈추고 다 같이 별을 봐요'],[2,'받아냥 고양이들','받아쓰기 쉼터','도도한 쿠키, 늘 졸린 라떼, 하찮은 쪼꼬, 귀여운 모찌'],[4,'방방이와 친구들','스티커 공방','섬 친구들이 이모티콘이 됐어요']];
- const G=document.getElementById('wgrid');WK.forEach(([k,n,tg,ln])=>{const el=document.querySelector('.hs[data-k="'+k+'"]');const b=document.createElement('button');b.type='button';b.className='wc';
-  const th=document.createElement('span');th.className='th';Object.assign(th.style,crop(k,el,.15));th.style.aspectRatio='3/2';
+ const LK={0:['cr','cr3','#F3DFA6','72%','5%','-2%'],5:['ht','ht2','#EFCFC9','56%','5%','-3%'],8:['my','myo','#6b3a63'],3:['pn','pini','#E3DCEC','60%','6%','-3%'],1:['jj','jjb','#C6DEE9','auto','0px','5%'],7:['tn','trike','#D3DEC1','96%','2%','-3%'],2:['bn','bn2','#F5DDC6','56%','5%','-3%'],4:['bb','puppy','#EADFD0','50%','6%','-3%']};const G=document.getElementById('wgrid');WK.forEach(([k,n,tg,ln])=>{const el=document.querySelector('.hs[data-k="'+k+'"]');const b=document.createElement('button');b.type='button';const q=LK[k];b.className='wc w'+k;b.style.gridArea=q[0];b.style.setProperty('--b',q[2]);if(q[3]){b.style.setProperty('--h',q[3]);b.style.setProperty('--r',q[4]);b.style.setProperty('--bt',q[5])}
+  const th=document.createElement('img');th.className='th';th.src='ch_'+q[1]+'.webp';th.alt='';th.loading='lazy';
   const tx=document.createElement('span');tx.className='tx';const t=document.createElement('span');t.className='tg';t.textContent=tg;const bb=document.createElement('b');bb.textContent=n;const sp=document.createElement('span');sp.textContent=ln;tx.append(t,bb,sp);b.append(th,tx);b.onclick=()=>show(k,el);G.append(b)});
  document.querySelectorAll('.topnav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.k){show(+a.dataset.k);return}const t=document.querySelector(a.getAttribute('href'));t&&t.scrollIntoView({behavior:'smooth'})}));
  document.getElementById('heroReq').onclick=e=>{e.preventDefault();goReq()};document.getElementById('heroFr').onclick=e=>{e.preventDefault();document.getElementById('works').scrollIntoView({behavior:'smooth'})};
