@@ -45,7 +45,7 @@ CHARACTERS = [
          keywords=["티노", "tino"]),
     dict(slug="badanyang", name="받아냥", sub="Badanyang", img="wpt_bn12",
          desc=["말하면 받아 적는 고양이 노트 '받아냥'입니다.",
-               "쿠키·라떼·쪼꼬·모찌 고양이 네 마리가 녹음을 받아 적고 일기를 꾸며 줍니다."],
+               "말하는 동안 글자가 바로 뜨고, AI 정리와 퀴즈까지 이어집니다."],
          links=[("앱스토어에서 받기", "https://apps.apple.com/kr/app/id6829224958")],
          keywords=["받아냥", "badanyang"]),
     dict(slug="myosungjae", name="묘성재", sub="Myosungjae", img="wpt_my12",
@@ -154,12 +154,13 @@ footer{text-align:center;color:#8a7a72;font-size:14px;padding:0 16px 44px;line-h
 
 # 이름을 몰라도 키워드로 찾아올 수 있게, 캐릭터 페이지마다 검색어·설명·자주 묻는 질문을 넣습니다.
 HUB = {
-    "badanyang": dict(st="녹음 텍스트 변환 앱 받아냥, 강의 녹음·회의록 어플", h1="녹음 텍스트 변환 앱, 받아냥",
-        text=["강의나 회의를 녹음하면 글로 받아 적어 주는 앱이에요. 음성 메모나 영상 파일도 글로 바꿀 수 있어요.",
-              "고양이 쿠키·라떼·쪼꼬·모찌가 받아 적고, 노트와 일기도 같이 꾸며요."],
-        faq=[("이미 녹음해 둔 파일도 글로 바뀌나요?", "네. 음성 메모, 녹음 파일, 영상 파일을 불러올 수 있어요. 500MB, 1시간까지 돼요."),
-             ("무료로 쓸 수 있나요?", "받아쓰기는 매일 무료 시간이 있어요. 더 길게 쓰거나 AI 정리를 쓰려면 받아냥 플러스가 필요해요."),
-             ("영어 녹음도 되나요?", "말하는 언어와 번역할 언어를 고르면 원문과 번역을 같이 적어 줘요.")]),
+    "badanyang": dict(st="녹음 텍스트 변환 앱 받아냥, 강의 녹음·AI 정리·퀴즈", h1="녹음 텍스트 변환 앱, 받아냥", og="c_bn_1100.jpg",
+        text=["필기는 맡기고 듣기만 하세요. 말하는 동안 글자가 바로 뜨고, 강의·회의·인터뷰에 맞게 AI가 핵심만 정리해요.",
+              "들은 내용으로 퀴즈까지 풀 수 있어요. 번역, 일정, 일기도 한곳에 있어요."],
+        raw="필기는 맡기고 듣기만 하세요.\n말하면 바로 글로 적고,\n핵심 정리와 퀴즈까지 이어지는 앱이에요.\n\n[[./c_bn_1100.jpg]]\n\n[[./c_bn_1130.mp4]]\n\n■ 말하는 동안 글자가 바로 떠요\n\n[[./c_bn_1101.jpg]]\n\n녹음 버튼 하나면 시작돼요.\n지금 하는 말이 그 자리에서 글자로 보여요.\n중요한 순간엔 표시만 눌러 두세요.\n한 번에 1시간까지 녹음할 수 있어요.\n\n받아 적은 문장을 누르면\n그 부분부터 다시 들려요.\n\n■ 긴 녹음도 핵심만 남아요\n\n[[./c_bn_1102.jpg]]\n\n기본, 강의, 회의, 인터뷰, 시험 대비.\n다섯 가지 중에 고르면\n내용에 맞게 AI가 정리해요.\n\n정리본은 이미지로 바로 저장할 수 있어요.\n\n■ 들은 내용으로 퀴즈까지\n\n[[./c_bn_1111.jpg]]\n\n녹음한 내용으로 문제를 내고\n풀이까지 보여 줘요.\n암기카드로 넘기면서 외울 수도 있어요.\n\n■ 외국어는 번역까지 바로\n\n[[./c_bn_1112.jpg]]\n\n받아 적은 글 바로 밑에 번역이 나와요.\n\n■ 일정과 일기도 한곳에\n\n달력에서 날짜를 누르면\n그날 일정, 기록, 일기가 같이 보여요.",
+        faq=[("이미 녹음해 둔 파일도 글로 바뀌나요?", "네. 음성, 영상, 사진, PDF 파일을 불러올 수 있어요. 받아냥 플러스나 충전으로 쓰는 기능이에요."),
+             ("AI 정리랑 퀴즈는 어떻게 쓰나요?", "로그인한 뒤 받아냥 플러스나 AI 충전으로 쓸 수 있어요. 가격은 앱 안에서 볼 수 있어요."),
+             ("영어 녹음도 되나요?", "네. 받아 적은 글 바로 밑에 번역이 같이 나와요.")]),
     "tinofamille": dict(st="방치형 힐링 게임 티노네 방앗간, 공룡 떡집 키우기", h1="방치형 힐링 게임, 티노네 방앗간",
         text=["공룡 셋이 떡집을 하는 모바일 게임이에요. 재료만 채워 두면 꺼 둔 동안에도 떡을 쪄서 팔아요.",
               "손님 도감을 모으고, 가게를 꾸미고, 퍼즐 미니게임도 할 수 있어요."],
@@ -1037,6 +1038,8 @@ def main():
         others = [i for i in char_items if i[0] != f"/characters/{c['slug']}/"]
         hero = f'<img class="hero" src="/{c["image"]}" alt="{esc(hub["h1"])}">' if c["image"] else ""
         paras = "".join(f'<p class="body">{esc(d)}</p>' for d in hub["text"])
+        if hub.get("raw"):
+            hero, paras = "", render_body(hub["raw"], hub["h1"])
         faq = "<h2>자주 묻는 질문</h2>" + "".join(
             f'<p class="body"><b>{esc(q)}</b><br>{esc(a)}</p>' for q, a in hub["faq"])
         body = f"""<p class="crumb"><a href="/">홈</a> › <a href="/characters/">캐릭터</a> › {esc(c['name'])}</p>
@@ -1047,7 +1050,7 @@ def main():
 {faq}{rel}{wp_html}
 <h2>섬 친구들</h2>{cards(others)}"""
         urls.append((page(f"characters/{c['slug']}/", c["name"], desc, body,
-                          c["image"], "CreativeWork", st=hub["st"],
+                          hub.get("og") or c["image"], "CreativeWork", st=hub["st"],
                           crumbs=[("홈", "/"), ("캐릭터", "/characters/"), (c["name"], f"/characters/{c['slug']}/")]),
                      "", "0.9"))
 
