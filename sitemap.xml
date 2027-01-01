@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bloominghappy.studio/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://bloominghappy.studio/cr.jpg</image:loc></image:image>
@@ -395,6 +395,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/wpt_pn12.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_health_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
@@ -410,7 +411,6 @@
     <image:image><image:loc>https://bloominghappy.studio/x_hc01_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_hc02_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_hc03_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_hc04_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/wpt_pn01a.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/wpt_jj12a.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/wpt_tn12a.jpg</image:loc></image:image>
@@ -421,6 +421,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/wpt_cr12a.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
@@ -435,8 +437,6 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_anim_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_anim_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1218_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1217_anim_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/wpt_cr01a.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/wpt_jj12a.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/wpt_tn12a.jpg</image:loc></image:image>
@@ -468,6 +468,82 @@
     <image:image><image:loc>https://bloominghappy.studio/wpt_my12a.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://bloominghappy.studio/news/p0102_anim/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1202.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1203.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/news/p0102_tale6/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1202.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1203.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1204.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_101.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/news/p0102_happy/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1202.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1203.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/news/p0102_fit/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1202.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1203.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://bloominghappy.studio/news/p0102_req/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1003.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1006.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://bloominghappy.studio/news/p0101_anim/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
@@ -476,12 +552,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_anim_104.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_105.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p0101_tale5/</loc>
@@ -493,12 +569,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_tale_503.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_504.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_505.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_101.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p0101_happy/</loc>
@@ -508,12 +584,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1003.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p0101_sticker/</loc>
@@ -613,12 +689,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1003.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p0101_req/</loc>
@@ -630,12 +706,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_req_104.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_105.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1231_happy/</loc>
@@ -645,12 +721,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_902.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_903.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1231_fit/</loc>
@@ -660,12 +736,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_902.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_904.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1231_req/</loc>
@@ -676,12 +752,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_req_902.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_903.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_904.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1230_happy/</loc>
@@ -694,12 +770,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_happy_804.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_805.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_806.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1230_tale3/</loc>
@@ -710,12 +786,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_tale_302.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_303.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_304.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_101.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1230_jj/</loc>
@@ -742,12 +818,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_req_802.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_803.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_804.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1229_tino/</loc>
@@ -800,12 +876,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_702.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_703.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1229_sticker/</loc>
@@ -830,12 +906,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_702.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_703.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1229_fit/</loc>
@@ -845,12 +921,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_702.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_703.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1229_req/</loc>
@@ -859,12 +935,12 @@
     <priority>0.7</priority>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_702.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/health_13_daily-steps/</loc>
@@ -905,12 +981,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_tale_202.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_203.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_204.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_101.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1227_tale1/</loc>
@@ -921,12 +997,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_tale_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_103.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_104.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_201.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1228_anim/</loc>
@@ -937,12 +1013,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_anim_602.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_603.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_604.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1228_happy/</loc>
@@ -952,12 +1028,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_602.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_603.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1228_sticker/</loc>
@@ -999,12 +1075,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_602.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_603.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1227wall/</loc>
@@ -1030,7 +1106,7 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1227wall_17.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1227wall_18.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216wall_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1227_sticker/</loc>
@@ -1074,12 +1150,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_happy_522.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_523.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_524.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1227_anim/</loc>
@@ -1096,12 +1172,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_anim_508.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_509.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_510.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1226_anim/</loc>
@@ -1118,12 +1194,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_anim_408.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_409.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_410.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1226_sticker/</loc>
@@ -1198,12 +1274,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_req_408.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_409.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_410.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1225_anim/</loc>
@@ -1220,12 +1296,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1225_sticker/</loc>
@@ -1286,12 +1362,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1225_tino/</loc>
@@ -1367,12 +1443,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1225_happy/</loc>
@@ -1389,12 +1465,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_happy_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1224_sticker/</loc>
@@ -1433,12 +1509,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_anim_77.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_78.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_79.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1224_myo/</loc>
@@ -1477,12 +1553,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_fit_77.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_78.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_79.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1224_tino/</loc>
@@ -1558,12 +1634,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_happy_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_happy_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_happy_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1223_anim/</loc>
@@ -1580,12 +1656,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_anim_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_anim_r.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_anim_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1223_sticker/</loc>
@@ -1646,12 +1722,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1223_fit_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1223_tino/</loc>
@@ -1728,12 +1804,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_happy_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_happy_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_happy_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_601.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_521.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1222_anim/</loc>
@@ -1750,12 +1826,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_anim_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_anim_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_anim_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1222_sticker/</loc>
@@ -1816,12 +1892,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_fit_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_fit_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_fit_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1222_tino/</loc>
@@ -1897,12 +1973,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1222_req_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/health_01_nutrition-label/</loc>
@@ -2183,12 +2259,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_anim_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_anim_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_anim_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1221_sticker/</loc>
@@ -2306,12 +2382,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_req_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_req_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1221_req_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1218_anim/</loc>
@@ -2328,12 +2404,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_anim_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_anim_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_anim_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1218_sticker/</loc>
@@ -2394,12 +2470,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_fit_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_fit_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_fit_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1218_tino/</loc>
@@ -2475,12 +2551,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_req_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_req_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1218_req_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1217_anim/</loc>
@@ -2497,12 +2573,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_anim_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_anim_10.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_anim_r.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1217_sticker/</loc>
@@ -2563,12 +2639,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_fit_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_fit_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_fit_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1217_tino/</loc>
@@ -2644,12 +2720,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_req_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_req_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1217_req_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1216_anim/</loc>
@@ -2666,12 +2742,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_anim_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_anim_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_anim_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_anim_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1216_sticker/</loc>
@@ -2732,12 +2808,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_fit_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_fit_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_fit_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_601.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1225_fit_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_fit_70.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1216_tino/</loc>
@@ -2813,12 +2889,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_req_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_req_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_req_10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_401.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/x_p1225_req_01.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1216wall/</loc>
@@ -2836,11 +2912,11 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1216wall_09.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216wall_10.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1227wall_01.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_myo_1001.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/p1216open/</loc>
@@ -2857,12 +2933,12 @@
     <image:image><image:loc>https://bloominghappy.studio/x_p1216open_10.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216open_08.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216open_09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_sticker_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_myo_1001.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_health_1001.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/topic-character/</loc>
@@ -2874,6 +2950,7 @@
     <image:image><image:loc>https://bloominghappy.studio/c_req_701.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/x_p1216_req_01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_102.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
@@ -2889,6 +2966,7 @@
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_201.jpg</image:loc></image:image>
@@ -2899,6 +2977,7 @@
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
@@ -2987,7 +3066,7 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/wallpaper/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/wpb_my01a.webp</image:loc></image:image>
@@ -3007,7 +3086,7 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/characters/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/wpt_jj12a.jpg</image:loc></image:image>
@@ -3020,9 +3099,14 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/news/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_anim_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_tale_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_happy_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
+    <image:image><image:loc>https://bloominghappy.studio/c_req_1002.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_anim_106.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_tale_501.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_1001.jpg</image:loc></image:image>
@@ -3038,17 +3122,13 @@
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_801.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_tale_301.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_jj_801.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_tino_701.jpg</image:loc></image:image>
-    <image:image><image:loc>https://bloominghappy.studio/c_jj_701.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://bloominghappy.studio/happyfit/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://bloominghappy.studio/c_fit_1201.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_1001.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_901.jpg</image:loc></image:image>
     <image:image><image:loc>https://bloominghappy.studio/c_fit_701.jpg</image:loc></image:image>
@@ -3063,7 +3143,7 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/health/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/c_health_1001.jpg</image:loc></image:image>
@@ -3083,7 +3163,7 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/en/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/c_req_801.jpg</image:loc></image:image>
@@ -3102,7 +3182,7 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/en/tweed-jacket-pleated-skirt-outfit/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/c_happy_901.jpg</image:loc></image:image>
@@ -3112,7 +3192,7 @@
   </url>
   <url>
     <loc>https://bloominghappy.studio/en/cute-3d-food-commercial-bibimbap/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
