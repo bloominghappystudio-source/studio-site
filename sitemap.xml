@@ -3095,6 +3095,12 @@
     <image:image><image:loc>https://bloominghappy.studio/c_req_901.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://bloominghappy.studio/privacy/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://bloominghappy.studio/en/tweed-jacket-pleated-skirt-outfit/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
