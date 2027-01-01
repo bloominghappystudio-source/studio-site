@@ -318,7 +318,7 @@ def page(path, title, desc, body, image="", kind="WebPage", date="", st="", crum
 <main class="wrap"><article class="card">
 {body}
 </article></main>
-<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a> · <a href="/en/">English</a><br>{" · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SNS)}</footer>
+<footer>© 2026 {SITE}<br><a href="/">홈으로</a> · <a href="/wallpaper/">배경화면</a> · <a href="/characters/">캐릭터</a> · <a href="/news/">새소식</a> · <a href="/en/">English</a> · <a href="/privacy/">개인정보처리방침</a><br>{" · ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for n, u in SNS)}</footer>
 <script>(function(){{var a=[].slice.call(document.querySelectorAll('img.hero'));a.forEach(function(im,i){{im.style.scrollMarginTop='16px';if(i<a.length-1){{im.style.cursor='pointer';im.addEventListener('click',function(){{a[i+1].scrollIntoView({{behavior:'smooth',block:'start'}})}})}}}})}})();</script><script>(function(){{if(!/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line[/]|Threads|Barcelona|; wv[)]/i.test(navigator.userAgent))return;document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();location.href=a.href}},true)}})();</script></body>
 </html>
 """
@@ -1156,6 +1156,7 @@ def main():
         urls.append((page(path, title, desc, body, items[0][1] if items else "", st=st), latest, "0.9"))
 
     urls.append((english(), latest, "0.9"))
+    urls.append((BASE + "/privacy/", "", "0.3"))  # 직접 만든 페이지 (privacy/index.html)
     urls += english_posts(latest)
     # sitemap.xml
     urls[0] = (BASE + "/", latest, "1.0")
